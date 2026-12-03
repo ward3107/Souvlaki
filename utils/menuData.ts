@@ -35,6 +35,8 @@ export interface MenuItem {
   description?: LocalizedString;
   price: number; // shekels
   image?: string; // optional dish photo (front face of 3D card)
+  drinkForm?: 'can' | 'bottle' | 'keg' | 'glass';
+  imageCredit?: { author: string; url: string; license: string };
   variants?: Variant[];
   badges?: BadgeKey[];
 }
@@ -499,8 +501,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
     items: [
       {
         id: 'soft-drinks',
-        image:
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Glass_cola.jpg/960px-Glass_cola.jpg',
+        drinkForm: 'can',
         name: {
           en: 'Soft Drinks',
           he: 'משקאות קלים',
@@ -519,6 +520,13 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'water',
+        drinkForm: 'bottle',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/4/4b/Plastic_Water_Bottle.jpg',
+        imageCredit: {
+          author: 'Kykywinks',
+          url: 'https://commons.wikimedia.org/wiki/File:Plastic_Water_Bottle.jpg',
+          license: 'CC BY-SA 4.0',
+        },
         name: {
           en: 'Mineral Water',
           he: 'מים מינרליים',
@@ -543,6 +551,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
     items: [
       {
         id: 'beer',
+        drinkForm: 'glass',
         image: 'https://upload.wikimedia.org/wikipedia/commons/4/45/Glass_of_Beer.jpg',
         name: {
           en: 'Beer — ⅓ L',
@@ -555,6 +564,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'beer-half',
+        drinkForm: 'glass',
         image: 'https://upload.wikimedia.org/wikipedia/commons/4/45/Glass_of_Beer.jpg',
         name: {
           en: 'Beer — ½ L',
@@ -567,6 +577,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'beer-murphys',
+        drinkForm: 'bottle',
         name: {
           en: 'Murphy’s beer',
           he: 'בירה מרפיס',
@@ -578,7 +589,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'beer-paulaner',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/8/86/Paulaner_Hefe-Weissbier.JPG',
+        drinkForm: 'keg',
         name: {
           en: 'Paulaner beer',
           he: 'בירה פאולנר',
@@ -590,6 +601,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'beer-malt',
+        drinkForm: 'bottle',
         name: {
           en: 'Malt beer',
           he: 'בירה מאלט',
@@ -601,8 +613,9 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'wine-glass',
+        drinkForm: 'glass',
         image:
-          'https://upload.wikimedia.org/wikipedia/commons/b/bf/Drink_Glass_Wine_Wine_Glass_Alcohol_Wineglass.jpg',
+          'https://upload.wikimedia.org/wikipedia/commons/6/67/Glass_wine_white_background.jpg',
         name: {
           en: 'Wine — Glass',
           he: 'יין בכוס',
@@ -621,8 +634,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'wine-bottle',
-        image:
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Bottle_and_glass_of_red_wine.jpg/960px-Bottle_and_glass_of_red_wine.jpg',
+        drinkForm: 'bottle',
         name: {
           en: 'Wine — Bottle',
           he: 'בקבוק יין',
@@ -641,12 +653,20 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'whiskey',
+        drinkForm: 'glass',
         image: 'https://upload.wikimedia.org/wikipedia/commons/b/be/Glass_of_whisky.jpg',
-        name: { en: 'Whiskey', he: 'וויסקי', ar: 'ويسكي', ru: 'Виски', el: 'Ουίσκι' },
+        name: {
+          en: 'Black Label Whisky — Glass',
+          he: 'וויסקי בלאק ליבל – כוס',
+          ar: 'ويسكي بلاك ليبل — كأس',
+          ru: 'Black Label — бокал',
+          el: 'Black Label — ποτήρι',
+        },
         price: 30,
       },
       {
         id: 'ouzo',
+        drinkForm: 'bottle',
         name: {
           en: 'Ouzo — 700 ml',
           he: 'בקבוק אוזו (700 מ״ל)',
@@ -658,17 +678,19 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'ouzo-bottle',
+        drinkForm: 'bottle',
         name: {
-          en: 'Ouzo — bottle',
-          he: 'בקבוק אוזו',
-          ar: 'زجاجة أوزو',
-          ru: 'Бутылка узо',
-          el: 'Μπουκάλι ούζο',
+          en: 'Ouzo — Large Bottle',
+          he: 'בקבוק אוזו גדול',
+          ar: 'زجاجة أوزو كبيرة',
+          ru: 'Узо — большая бутылка',
+          el: 'Ούζο — μεγάλο μπουκάλι',
         },
         price: 250,
       },
       {
         id: 'black-label-700',
+        drinkForm: 'bottle',
         name: {
           en: 'Black Label — 700 ml',
           he: 'בלאק ליבל (700 מ״ל)',
@@ -680,12 +702,13 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'black-label-bottle',
+        drinkForm: 'bottle',
         name: {
-          en: 'Black Label',
-          he: 'בלאק ליבל',
-          ar: 'بلاك ليبل',
-          ru: 'Black Label',
-          el: 'Black Label',
+          en: 'Black Label — 1 L',
+          he: 'בלאק ליבל (ליטר)',
+          ar: 'بلاك ليبل (لتر)',
+          ru: 'Black Label (1 л)',
+          el: 'Black Label (1 L)',
         },
         price: 350,
       },

@@ -367,13 +367,13 @@ export default function Menu({ language, id = 'menu' }: MenuProps) {
   return (
     <section
       id={id}
-      className="relative px-4 pb-20 pt-12 md:pb-24 md:pt-16 bg-brand-cream-100 dark:bg-slate-900 overflow-hidden"
+      className="menu-aegean-surface relative px-4 pb-20 pt-12 md:pb-24 md:pt-16 overflow-hidden"
       dir={isRtl ? 'rtl' : 'ltr'}
     >
       <div className="relative max-w-6xl mx-auto">
         {/* Header */}
         <Reveal>
-          <div className="text-center mb-7">
+          <div className="menu-aegean-heading text-center mb-7">
             <h2 className="font-display text-4xl md:text-5xl font-semibold text-brand-blue-800 dark:text-white mb-2 tracking-tight">
               {titles.title}
             </h2>
@@ -451,7 +451,7 @@ export default function Menu({ language, id = 'menu' }: MenuProps) {
         ) : (
           <>
             {/* Category tabs (sticky) */}
-            <div className="mb-2 sticky top-16 md:top-20 z-20 -mx-4 border-y border-brand-blue-900/5 bg-brand-cream-100/95 px-4 py-3 shadow-[0_8px_24px_rgba(15,23,42,0.04)] backdrop-blur-xl dark:border-white/5 dark:bg-slate-900/95">
+            <div className="menu-aegean-tabs mb-2 sticky top-16 md:top-20 z-20 -mx-4 border-y border-brand-blue-900/10 px-4 py-3 backdrop-blur-xl dark:border-white/10">
               <div className="flex overflow-x-auto gap-1.5 pb-1 scrollbar-hide">
                 {categories.map((cat) => {
                   const Icon = cat.Icon;

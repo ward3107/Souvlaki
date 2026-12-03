@@ -487,3 +487,85 @@ html[data-effects='lite'] .gpu-stable {
   pointer-events: none;
   will-change: transform, opacity;
 }
+
+/* Aegean menu: warm limestone, ceramic geometry and soft studio lighting.
+   CSS-only decoration: no extra image requests or animated backgrounds. */
+.menu-aegean-surface {
+  background-color: #f7f0e4;
+  background-image:
+    radial-gradient(ellipse at 8% 2%, rgba(11, 95, 165, 0.09), transparent 36rem),
+    radial-gradient(ellipse at 92% 30%, rgba(192, 85, 43, 0.07), transparent 40rem),
+    repeating-linear-gradient(45deg, rgba(5, 45, 80, 0.025) 0 1px, transparent 1px 18px),
+    linear-gradient(145deg, #fdfbf6, #f2ead6 60%, #faf6ee);
+}
+.dark .menu-aegean-surface {
+  background-color: #111e30;
+  background-image:
+    radial-gradient(ellipse at 8% 2%, rgba(90, 150, 207, 0.15), transparent 36rem),
+    radial-gradient(ellipse at 92% 30%, rgba(192, 85, 43, 0.09), transparent 40rem),
+    repeating-linear-gradient(45deg, rgba(197, 220, 239, 0.035) 0 1px, transparent 1px 18px),
+    linear-gradient(145deg, #14263c, #101b2b 65%, #172538);
+}
+.menu-aegean-heading::before,
+.menu-aegean-heading::after {
+  content: '';
+  display: block;
+  width: min(12rem, 48%);
+  height: 9px;
+  margin-inline: auto;
+  opacity: 0.5;
+  background:
+    linear-gradient(90deg, transparent, rgba(11, 95, 165, 0.2), transparent),
+    repeating-linear-gradient(
+      90deg,
+      #0b5fa5 0 2px,
+      transparent 2px 7px,
+      #0b5fa5 7px 9px,
+      transparent 9px 16px
+    );
+  border-block: 1px solid rgba(11, 95, 165, 0.45);
+}
+.menu-aegean-heading::before {
+  margin-bottom: 1rem;
+}
+.menu-aegean-heading::after {
+  margin-top: 1rem;
+}
+.dark .menu-aegean-heading::before,
+.dark .menu-aegean-heading::after {
+  filter: brightness(1.8);
+}
+.menu-aegean-tabs {
+  background-color: rgba(250, 246, 238, 0.96);
+  box-shadow: 0 8px 24px rgba(5, 45, 80, 0.06);
+}
+.dark .menu-aegean-tabs {
+  background-color: rgba(17, 30, 48, 0.96);
+}
+.menu-aegean-card {
+  box-shadow:
+    0 2px 5px rgba(5, 45, 80, 0.05),
+    0 12px 28px rgba(82, 58, 32, 0.09);
+}
+@media (hover: hover) {
+  .menu-aegean-card:hover {
+    box-shadow:
+      0 3px 8px rgba(5, 45, 80, 0.08),
+      0 18px 36px rgba(82, 58, 32, 0.15);
+  }
+}
+.menu-packshot-surface,
+.menu-photo-surface {
+  background-color: #f4ecdd;
+  background-image:
+    radial-gradient(ellipse at 50% 24%, #fffdf8 0%, transparent 72%),
+    radial-gradient(ellipse at 50% 94%, rgba(127, 97, 57, 0.14), transparent 55%),
+    repeating-linear-gradient(135deg, rgba(132, 107, 70, 0.025) 0 1px, transparent 1px 8px),
+    linear-gradient(145deg, #faf4e7, #e9dcc5);
+}
+.menu-packshot-image {
+  mix-blend-mode: multiply;
+}
+.menu-empty-photo svg {
+  filter: drop-shadow(0 6px 10px rgba(5, 45, 80, 0.08));
+}
