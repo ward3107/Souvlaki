@@ -80,20 +80,80 @@ export const BADGE_LABELS: Record<BadgeKey, LocalizedString> = {
 export const FILTERABLE_BADGES: BadgeKey[] = ['popular', 'vegan', 'gf', 'spicy', 'new'];
 
 const PITA_VARIANTS: Variant[] = [
-  { id: 'chicken', label: { en: "Chicken", he: "עוף", ar: "دجاج", ru: "Курица", el: "Κοτόπουλο" } },
-  { id: 'kebab', label: { en: "Kebab", he: "קבב", ar: "كباب", ru: "Кебаб", el: "Κεμπάπ" }, extra: 5 },
-  { id: 'white-meat', label: { en: "White-meat skewers", he: "לבן שיפודים", ar: "أسياخ لحم أبيض", ru: "Шашлык из белого мяса", el: "Σουβλάκια λευκού κρέατος" }, extra: 5 },
-  { id: 'gyros', label: { en: "White-meat gyros", he: "לבן שווארמה (גירוס)", ar: "شاورما لحم أبيض (غيروس)", ru: "Гирос из белого мяса", el: "Γύρος λευκού κρέατος" }, extra: 10 },
-  { id: 'vegan', label: { en: "Vegan", he: "טבעוני", ar: "نباتي بالكامل", ru: "Веган", el: "Βίγκαν" }, extra: 5 },
-  { id: 'sausage', label: { en: "Sausage", he: "נקניקיות", ar: "نقانق", ru: "Сосиски", el: "Λουκάνικα" }, extra: 5 },
+  {
+    id: 'chicken',
+    label: { en: 'Chicken', he: 'עוף', ar: 'دجاج', ru: 'Курица', el: 'Κοτόπουλο' },
+  },
+  {
+    id: 'kebab',
+    label: { en: 'Kebab', he: 'קבב', ar: 'كباب', ru: 'Кебаб', el: 'Κεμπάπ' },
+    extra: 5,
+  },
+  {
+    id: 'white-meat',
+    label: {
+      en: 'White-meat skewers',
+      he: 'לבן שיפודים',
+      ar: 'أسياخ لحم أبيض',
+      ru: 'Шашлык из белого мяса',
+      el: 'Σουβλάκια λευκού κρέατος',
+    },
+    extra: 5,
+  },
+  {
+    id: 'gyros',
+    label: {
+      en: 'White-meat gyros',
+      he: 'לבן שווארמה (גירוס)',
+      ar: 'شاورما لحم أبيض (غيروس)',
+      ru: 'Гирос из белого мяса',
+      el: 'Γύρος λευκού κρέατος',
+    },
+    extra: 10,
+  },
+  {
+    id: 'vegan',
+    label: { en: 'Vegan', he: 'טבעוני', ar: 'نباتي بالكامل', ru: 'Веган', el: 'Βίγκαν' },
+    extra: 5,
+  },
+  {
+    id: 'sausage',
+    label: { en: 'Sausage', he: 'נקניקיות', ar: 'نقانق', ru: 'Сосиски', el: 'Λουκάνικα' },
+    extra: 5,
+  },
 ];
 
 const PLATE_VARIANTS: Variant[] = [
-  { id: 'chicken', label: { en: "Chicken", he: "עוף", ar: "دجاج", ru: "Курица", el: "Κοτόπουλο" } },
-  { id: 'kebab', label: { en: "Kebab", he: "קבב", ar: "كباب", ru: "Кебаб", el: "Κεμπάπ" }, extra: 15 },
-  { id: 'white-meat', label: { en: "White-meat skewers", he: "לבן שיפודים", ar: "أسياخ لحم أبيض", ru: "Шашлык из белого мяса", el: "Σουβλάκια λευκού κρέατος" }, extra: 15 },
-  { id: 'vegan', label: { en: "Vegan", he: "טבעוני", ar: "نباتي بالكامل", ru: "Веган", el: "Βίγκαν" }, extra: 15 },
-  { id: 'sausage', label: { en: "Sausage", he: "נקניקיות", ar: "نقانق", ru: "Сосиски", el: "Λουκάνικα" }, extra: 15 },
+  {
+    id: 'chicken',
+    label: { en: 'Chicken', he: 'עוף', ar: 'دجاج', ru: 'Курица', el: 'Κοτόπουλο' },
+  },
+  {
+    id: 'kebab',
+    label: { en: 'Kebab', he: 'קבב', ar: 'كباب', ru: 'Кебаб', el: 'Κεμπάπ' },
+    extra: 15,
+  },
+  {
+    id: 'white-meat',
+    label: {
+      en: 'White-meat skewers',
+      he: 'לבן שיפודים',
+      ar: 'أسياخ لحم أبيض',
+      ru: 'Шашлык из белого мяса',
+      el: 'Σουβλάκια λευκού κρέατος',
+    },
+    extra: 15,
+  },
+  {
+    id: 'vegan',
+    label: { en: 'Vegan', he: 'טבעוני', ar: 'نباتي بالكامل', ru: 'Веган', el: 'Βίγκαν' },
+    extra: 15,
+  },
+  {
+    id: 'sausage',
+    label: { en: 'Sausage', he: 'נקניקיות', ar: 'نقانق', ru: 'Сосиски', el: 'Λουκάνικα' },
+    extra: 15,
+  },
 ];
 
 const GLUTEN_FREE_PITA_VARIANTS: Variant[] = [
@@ -184,12 +244,24 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'laffa-kebab',
-        name: { en: "Kebab laffa", he: "לפה קבב", ar: "كباب بخبز لافا", ru: "Кебаб в лаффе", el: "Κεμπάπ σε λάφα" },
+        name: {
+          en: 'Kebab laffa',
+          he: 'לפה קבב',
+          ar: 'كباب بخبز لافا',
+          ru: 'Кебаб в лаффе',
+          el: 'Κεμπάπ σε λάφα',
+        },
         price: 55,
       },
       {
         id: 'laffa-gf',
-        name: { en: "Gluten-free laffa", he: "לפה ללא גלוטן", ar: "خبز لافا خالٍ من الغلوتين", ru: "Лаффа без глютена", el: "Λάφα χωρίς γλουτένη" },
+        name: {
+          en: 'Gluten-free laffa',
+          he: 'לפה ללא גלוטן',
+          ar: 'خبز لافا خالٍ من الغلوتين',
+          ru: 'Лаффа без глютена',
+          el: 'Λάφα χωρίς γλουτένη',
+        },
         price: 55,
         badges: ['gf'],
       },
@@ -262,14 +334,26 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'platter-couple',
         image: '/gallery/IMG-20251205-WA0037-400.webp',
-        name: { en: "Small platter", he: "פלטה קטנה", ar: "صينية صغيرة", ru: "Маленькое ассорти", el: "Μικρή ποικιλία" },
+        name: {
+          en: 'Small platter',
+          he: 'פלטה קטנה',
+          ar: 'صينية صغيرة',
+          ru: 'Маленькое ассорти',
+          el: 'Μικρή ποικιλία',
+        },
         price: 200,
         badges: ['popular'],
       },
       {
         id: 'platter-family',
         image: '/gallery/IMG-20251205-WA0038-400.webp',
-        name: { en: "Large platter", he: "פלטה גדולה", ar: "صينية كبيرة", ru: "Большое ассорти", el: "Μεγάλη ποικιλία" },
+        name: {
+          en: 'Large platter',
+          he: 'פלטה גדולה',
+          ar: 'صينية كبيرة',
+          ru: 'Большое ассорти',
+          el: 'Μεγάλη ποικιλία',
+        },
         price: 350,
       },
     ],
@@ -305,7 +389,13 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'pizza-medium',
-        name: { en: "Pizza Gyros — Medium", he: "פיצה גירוס בינונית", ar: "بيتزا غيروس متوسطة", ru: "Пицца гирос (средняя)", el: "Πίτσα με γύρο (μεσαία)" },
+        name: {
+          en: 'Pizza Gyros — Medium',
+          he: 'פיצה גירוס בינונית',
+          ar: 'بيتزا غيروس متوسطة',
+          ru: 'Пицца гирос (средняя)',
+          el: 'Πίτσα με γύρο (μεσαία)',
+        },
         price: 90,
       },
       {
@@ -385,7 +475,13 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'pita-pack',
-        name: { en: "Pack of pitas", he: "חבילת פיתות", ar: "عبوة خبز بيتا", ru: "Упаковка питы", el: "Πακέτο με πίτες" },
+        name: {
+          en: 'Pack of pitas',
+          he: 'חבילת פיתות',
+          ar: 'عبوة خبز بيتا',
+          ru: 'Упаковка питы',
+          el: 'Πακέτο με πίτες',
+        },
         price: 25,
       },
     ],
@@ -445,27 +541,57 @@ export const MENU_CATEGORIES: MenuCategory[] = [
     items: [
       {
         id: 'beer',
-        name: { en: "Beer — ⅓ L", he: "בירה שליש", ar: "بيرة ثلث لتر", ru: "Пиво ⅓ л", el: "Μπίρα ⅓ λίτρου" },
+        name: {
+          en: 'Beer — ⅓ L',
+          he: 'בירה שליש',
+          ar: 'بيرة ثلث لتر',
+          ru: 'Пиво ⅓ л',
+          el: 'Μπίρα ⅓ λίτρου',
+        },
         price: 17,
       },
       {
         id: 'beer-half',
-        name: { en: "Beer — ½ L", he: "בירה חצי", ar: "بيرة نصف لتر", ru: "Пиво ½ л", el: "Μπίρα ½ λίτρου" },
+        name: {
+          en: 'Beer — ½ L',
+          he: 'בירה חצי',
+          ar: 'بيرة نصف لتر',
+          ru: 'Пиво ½ л',
+          el: 'Μπίρα ½ λίτρου',
+        },
         price: 25,
       },
       {
         id: 'beer-murphys',
-        name: { en: "Murphy’s beer", he: "בירה מרפיס", ar: "بيرة مورفيز", ru: "Пиво Murphy’s", el: "Μπίρα Murphy’s" },
+        name: {
+          en: 'Murphy’s beer',
+          he: 'בירה מרפיס',
+          ar: 'بيرة مورفيز',
+          ru: 'Пиво Murphy’s',
+          el: 'Μπίρα Murphy’s',
+        },
         price: 30,
       },
       {
         id: 'beer-paulaner',
-        name: { en: "Paulaner beer", he: "בירה פאולנר", ar: "بيرة باولانر", ru: "Пиво Paulaner", el: "Μπίρα Paulaner" },
+        name: {
+          en: 'Paulaner beer',
+          he: 'בירה פאולנר',
+          ar: 'بيرة باولانر',
+          ru: 'Пиво Paulaner',
+          el: 'Μπίρα Paulaner',
+        },
         price: 25,
       },
       {
         id: 'beer-malt',
-        name: { en: "Malt beer", he: "בירה מאלט", ar: "بيرة مالت", ru: "Солодовое пиво", el: "Μπίρα βύνης" },
+        name: {
+          en: 'Malt beer',
+          he: 'בירה מאלט',
+          ar: 'بيرة مالت',
+          ru: 'Солодовое пиво',
+          el: 'Μπίρα βύνης',
+        },
         price: 16,
       },
       {
@@ -511,22 +637,46 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'ouzo',
-        name: { en: "Ouzo — 700 ml", he: "בקבוק אוזו (700 מ״ל)", ar: "زجاجة أوزو (700 مل)", ru: "Узо (700 мл)", el: "Ούζο (700 ml)" },
+        name: {
+          en: 'Ouzo — 700 ml',
+          he: 'בקבוק אוזו (700 מ״ל)',
+          ar: 'زجاجة أوزو (700 مل)',
+          ru: 'Узо (700 мл)',
+          el: 'Ούζο (700 ml)',
+        },
         price: 70,
       },
       {
         id: 'ouzo-bottle',
-        name: { en: "Ouzo — bottle", he: "בקבוק אוזו", ar: "زجاجة أوزو", ru: "Бутылка узо", el: "Μπουκάλι ούζο" },
+        name: {
+          en: 'Ouzo — bottle',
+          he: 'בקבוק אוזו',
+          ar: 'زجاجة أوزو',
+          ru: 'Бутылка узо',
+          el: 'Μπουκάλι ούζο',
+        },
         price: 250,
       },
       {
         id: 'black-label-700',
-        name: { en: "Black Label — 700 ml", he: "בלאק ליבל (700 מ״ל)", ar: "بلاك ليبل (700 مل)", ru: "Black Label (700 мл)", el: "Black Label (700 ml)" },
+        name: {
+          en: 'Black Label — 700 ml',
+          he: 'בלאק ליבל (700 מ״ל)',
+          ar: 'بلاك ليبل (700 مل)',
+          ru: 'Black Label (700 мл)',
+          el: 'Black Label (700 ml)',
+        },
         price: 100,
       },
       {
         id: 'black-label-bottle',
-        name: { en: "Black Label", he: "בלאק ליבל", ar: "بلاك ليبل", ru: "Black Label", el: "Black Label" },
+        name: {
+          en: 'Black Label',
+          he: 'בלאק ליבל',
+          ar: 'بلاك ليبل',
+          ru: 'Black Label',
+          el: 'Black Label',
+        },
         price: 350,
       },
     ],
