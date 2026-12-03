@@ -36,11 +36,15 @@ describe('customer-facing content quality', () => {
         expect(item.price).toBeGreaterThan(0);
 
         if (item.image) {
-          expect(item.image.startsWith('/')).toBe(true);
-          expect(
-            existsSync(resolve(process.cwd(), 'public', item.image.slice(1))),
-            `missing menu image: ${item.image}`
-          ).toBe(true);
+          if (item.image.startsWith('https://')) {
+            expect(new URL(item.image).hostname).toBe('upload.wikimedia.org');
+          } else {
+            expect(item.image.startsWith('/')).toBe(true);
+            expect(
+              existsSync(resolve(process.cwd(), 'public', item.image.slice(1))),
+              `missing menu image: ${item.image}`
+            ).toBe(true);
+          }
         }
 
         for (const variant of item.variants ?? []) {

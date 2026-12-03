@@ -499,6 +499,8 @@ export const MENU_CATEGORIES: MenuCategory[] = [
     items: [
       {
         id: 'soft-drinks',
+        image:
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Glass_cola.jpg/960px-Glass_cola.jpg',
         name: {
           en: 'Soft Drinks',
           he: 'משקאות קלים',
@@ -541,6 +543,8 @@ export const MENU_CATEGORIES: MenuCategory[] = [
     items: [
       {
         id: 'beer',
+        image:
+          'https://upload.wikimedia.org/wikipedia/commons/4/45/Glass_of_Beer.jpg',
         name: {
           en: 'Beer — ⅓ L',
           he: 'בירה שליש',
@@ -552,6 +556,8 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'beer-half',
+        image:
+          'https://upload.wikimedia.org/wikipedia/commons/4/45/Glass_of_Beer.jpg',
         name: {
           en: 'Beer — ½ L',
           he: 'בירה חצי',
@@ -574,6 +580,8 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'beer-paulaner',
+        image:
+          'https://upload.wikimedia.org/wikipedia/commons/8/86/Paulaner_Hefe-Weissbier.JPG',
         name: {
           en: 'Paulaner beer',
           he: 'בירה פאולנר',
@@ -596,6 +604,8 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'wine-glass',
+        image:
+          'https://upload.wikimedia.org/wikipedia/commons/b/bf/Drink_Glass_Wine_Wine_Glass_Alcohol_Wineglass.jpg',
         name: {
           en: 'Wine — Glass',
           he: 'יין בכוס',
@@ -614,6 +624,8 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'wine-bottle',
+        image:
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Bottle_and_glass_of_red_wine.jpg/960px-Bottle_and_glass_of_red_wine.jpg',
         name: {
           en: 'Wine — Bottle',
           he: 'בקבוק יין',
@@ -632,6 +644,8 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'whiskey',
+        image:
+          'https://upload.wikimedia.org/wikipedia/commons/b/be/Glass_of_whisky.jpg',
         name: { en: 'Whiskey', he: 'וויסקי', ar: 'ويسكي', ru: 'Виски', el: 'Ουίσκι' },
         price: 30,
       },

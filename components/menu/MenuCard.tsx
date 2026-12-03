@@ -35,6 +35,14 @@ export default function MenuCard({
   const desc = getLocalized(item.description, lang);
   const hasVariants = !!item.variants?.length;
   const basePrice = priceOverride ?? item.price;
+  const illustrative = item.image?.startsWith('https://upload.wikimedia.org/');
+  const illustrationLabel = {
+    en: 'Illustrative photo',
+    he: 'תמונה להמחשה',
+    ar: 'صورة توضيحية',
+    ru: 'Фото для иллюстрации',
+    el: 'Ενδεικτική φωτογραφία',
+  }[lang];
 
   useEffect(() => {
     if (!isFlipped) return;
@@ -54,7 +62,7 @@ export default function MenuCard({
   };
 
   return (
-    <div className="aspect-[4/5] sm:aspect-[3/4]">
+    <div data-testid={`menu-item-${item.id}`} className="aspect-[4/5] sm:aspect-[3/4]">
       <div className="relative w-full h-full [perspective:1400px]">
         <motion.div
           className="relative w-full h-full"
@@ -89,6 +97,7 @@ export default function MenuCard({
                   alt=""
                   loading="lazy"
                   decoding="async"
+                  referrerPolicy="no-referrer"
                   className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.025] ${
                     soldOut ? 'grayscale opacity-60' : ''
                   }`}
@@ -131,6 +140,11 @@ export default function MenuCard({
                   <ZoomIn className="h-4 w-4" aria-hidden="true" />
                   <span>{IMAGE_VIEW_LABEL[lang]}</span>
                 </button>
+              )}
+              {illustrative && (
+                <span className="absolute bottom-2 start-2 rounded-md bg-slate-950/80 px-2 py-1 text-[10px] text-white">
+                  {illustrationLabel}
+                </span>
               )}
               <div className="absolute bottom-2 end-2">
                 <span className="rounded-xl bg-white/95 px-2.5 py-1.5 text-xs sm:text-sm font-bold text-brand-blue-800 shadow-sm whitespace-nowrap">
@@ -236,7 +250,7 @@ export default function MenuCard({
       <MenuImageLightbox
         open={imageOpen}
         src={item.image}
-        name={name}
+        name={illustrative ? `${name} — ${illustrationLabel}` : name}
         lang={lang}
         onClose={() => setImageOpen(false)}
       />
