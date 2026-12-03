@@ -63,8 +63,9 @@ test.describe('Greek Souvlaki Website', () => {
     await page.goto('/menu');
 
     await page.getByRole('button', { name: 'Sides', exact: true }).click();
-    await page.getByRole('button', { name: /Fries — Tap for details/ }).click();
-    await page.getByRole('button', { name: 'Add', exact: true }).click();
+    const friesCard = page.getByTestId('menu-item-fries');
+    await friesCard.getByRole('button', { name: /Fries — Tap for details/ }).click();
+    await friesCard.getByRole('button', { name: 'Add', exact: true }).click();
     await expect(page.getByTestId('cart-announcement')).toContainText('Added to your order');
 
     await page.getByText('View order', { exact: true }).click();

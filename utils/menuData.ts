@@ -35,6 +35,8 @@ export interface MenuItem {
   description?: LocalizedString;
   price: number; // shekels
   image?: string; // optional dish photo (front face of 3D card)
+  drinkForm?: 'can' | 'bottle' | 'keg' | 'glass';
+  imageCredit?: { author: string; url: string; license: string };
   variants?: Variant[];
   badges?: BadgeKey[];
 }
@@ -80,6 +82,83 @@ export const BADGE_LABELS: Record<BadgeKey, LocalizedString> = {
 export const FILTERABLE_BADGES: BadgeKey[] = ['popular', 'vegan', 'gf', 'spicy', 'new'];
 
 const PITA_VARIANTS: Variant[] = [
+  {
+    id: 'chicken',
+    label: { en: 'Chicken', he: 'עוף', ar: 'دجاج', ru: 'Курица', el: 'Κοτόπουλο' },
+  },
+  {
+    id: 'kebab',
+    label: { en: 'Kebab', he: 'קבב', ar: 'كباب', ru: 'Кебаб', el: 'Κεμπάπ' },
+    extra: 5,
+  },
+  {
+    id: 'white-meat',
+    label: {
+      en: 'White-meat skewers',
+      he: 'לבן שיפודים',
+      ar: 'أسياخ لحم أبيض',
+      ru: 'Шашлык из белого мяса',
+      el: 'Σουβλάκια λευκού κρέατος',
+    },
+    extra: 5,
+  },
+  {
+    id: 'gyros',
+    label: {
+      en: 'White-meat gyros',
+      he: 'לבן שווארמה (גירוס)',
+      ar: 'شاورما لحم أبيض (غيروس)',
+      ru: 'Гирос из белого мяса',
+      el: 'Γύρος λευκού κρέατος',
+    },
+    extra: 10,
+  },
+  {
+    id: 'vegan',
+    label: { en: 'Vegan', he: 'טבעוני', ar: 'نباتي بالكامل', ru: 'Веган', el: 'Βίγκαν' },
+    extra: 5,
+  },
+  {
+    id: 'sausage',
+    label: { en: 'Sausage', he: 'נקניקיות', ar: 'نقانق', ru: 'Сосиски', el: 'Λουκάνικα' },
+    extra: 5,
+  },
+];
+
+const PLATE_VARIANTS: Variant[] = [
+  {
+    id: 'chicken',
+    label: { en: 'Chicken', he: 'עוף', ar: 'دجاج', ru: 'Курица', el: 'Κοτόπουλο' },
+  },
+  {
+    id: 'kebab',
+    label: { en: 'Kebab', he: 'קבב', ar: 'كباب', ru: 'Кебаб', el: 'Κεμπάπ' },
+    extra: 15,
+  },
+  {
+    id: 'white-meat',
+    label: {
+      en: 'White-meat skewers',
+      he: 'לבן שיפודים',
+      ar: 'أسياخ لحم أبيض',
+      ru: 'Шашлык из белого мяса',
+      el: 'Σουβλάκια λευκού κρέατος',
+    },
+    extra: 15,
+  },
+  {
+    id: 'vegan',
+    label: { en: 'Vegan', he: 'טבעוני', ar: 'نباتي بالكامل', ru: 'Веган', el: 'Βίγκαν' },
+    extra: 15,
+  },
+  {
+    id: 'sausage',
+    label: { en: 'Sausage', he: 'נקניקיות', ar: 'نقانق', ru: 'Сосиски', el: 'Λουκάνικα' },
+    extra: 15,
+  },
+];
+
+const GLUTEN_FREE_PITA_VARIANTS: Variant[] = [
   {
     id: 'chicken',
     label: { en: 'Chicken', he: 'עוף', ar: 'دجاج', ru: 'Курица', el: 'Κοτόπουλο' },
@@ -163,7 +242,30 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         },
         price: 40,
         badges: ['gf'],
-        variants: PITA_VARIANTS,
+        variants: GLUTEN_FREE_PITA_VARIANTS,
+      },
+      {
+        id: 'laffa-kebab',
+        name: {
+          en: 'Kebab laffa',
+          he: 'לפה קבב',
+          ar: 'كباب بخبز لافا',
+          ru: 'Кебаб в лаффе',
+          el: 'Κεμπάπ σε λάφα',
+        },
+        price: 55,
+      },
+      {
+        id: 'laffa-gf',
+        name: {
+          en: 'Gluten-free laffa',
+          he: 'לפה ללא גלוטן',
+          ar: 'خبز لافا خالٍ من الغلوتين',
+          ru: 'Лаффа без глютена',
+          el: 'Λάφα χωρίς γλουτένη',
+        },
+        price: 55,
+        badges: ['gf'],
       },
     ],
     addons: [
@@ -202,7 +304,8 @@ export const MENU_CATEGORIES: MenuCategory[] = [
           ru: 'Шашлык на выбор, домашний дзадзики и острый соус, помидор, лук, салат, золотистые чипсы.',
           el: 'Σουβλάκια της επιλογής σας, τζατζίκι και καυτερή σάλτσα, ντομάτα, κρεμμύδι, μαρούλι, χρυσές πατάτες.',
         },
-        price: 40,
+        price: 50,
+        variants: PLATE_VARIANTS,
       },
       {
         id: 'plate-gyros',
@@ -221,7 +324,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
           ru: 'Гирос из белого мяса медленного приготовления, дзадзики или острый, помидор, лук, салат, чипсы.',
           el: 'Γύρος λευκού κρέατος αργής ψήσης, τζατζίκι ή καυτερό, ντομάτα, κρεμμύδι, μαρούλι, πατάτες.',
         },
-        price: 50,
+        price: 70,
       },
     ],
   },
@@ -231,62 +334,29 @@ export const MENU_CATEGORIES: MenuCategory[] = [
     Icon: Beef,
     items: [
       {
-        id: 'platter-personal',
-        image: '/gallery/IMG-20251205-WA0036-400.webp',
-        name: {
-          en: 'Personal Platter',
-          he: 'מגש אישי',
-          ar: 'صينية فردية',
-          ru: 'Индивидуальный поднос',
-          el: 'Ατομική μερίδα',
-        },
-        description: {
-          en: 'Generous serving of white-meat gyros, golden chips, house tzatziki, fresh vegetables, traditional Greek salad. Serves 1-2.',
-          he: 'מנה נדיבה של גירוס בשר לבן, צ׳יפס זהוב, צזיקי הבית, ירקות טריים וסלט יווני. ל-1-2 סועדים.',
-          ar: 'حصة سخية من غيروس اللحم الأبيض، بطاطس مقرمشة، تزاتزيكي البيت، خضروات طازجة وسلطة يونانية تقليدية. لـ 1-2.',
-          ru: 'Щедрая порция гироса из белого мяса, золотистые чипсы, домашний дзадзики, свежие овощи и греческий салат. На 1-2 человек.',
-          el: 'Γενναιόδωρη μερίδα γύρου λευκού κρέατος, χρυσές πατάτες, τζατζίκι, φρέσκα λαχανικά και ελληνική σαλάτα. Για 1-2.',
-        },
-        price: 50,
-      },
-      {
         id: 'platter-couple',
         image: '/gallery/IMG-20251205-WA0037-400.webp',
         name: {
-          en: 'Couple Platter',
-          he: 'מגש זוגי',
-          ar: 'صينية زوجية',
-          ru: 'Парный поднос',
-          el: 'Μερίδα ζευγαριού',
+          en: 'Small platter',
+          he: 'פלטה קטנה',
+          ar: 'صينية صغيرة',
+          ru: 'Маленькое ассорти',
+          el: 'Μικρή ποικιλία',
         },
-        description: {
-          en: 'White-meat gyros + 2 skewers of your choice, chips, sauces, fresh vegetables and salads. Perfect for two.',
-          he: 'גירוס בשר לבן + 2 שיפודים לבחירה, צ׳יפס, רטבים, ירקות טריים וסלטים. מושלם לזוג.',
-          ar: 'غيروس لحم أبيض + سيخان من اختيارك، بطاطس، صلصات، خضروات وسلطات. مثالي لشخصين.',
-          ru: 'Гирос из белого мяса + 2 шашлыка на выбор, чипсы, соусы, свежие овощи и салаты. Идеально для двоих.',
-          el: 'Γύρος λευκού κρέατος + 2 σουβλάκια της επιλογής σας, πατάτες, σάλτσες, φρέσκα λαχανικά και σαλάτες. Τέλειο για δύο.',
-        },
-        price: 120,
+        price: 200,
         badges: ['popular'],
       },
       {
         id: 'platter-family',
         image: '/gallery/IMG-20251205-WA0038-400.webp',
         name: {
-          en: 'Family Platter',
-          he: 'מגש משפחתי',
-          ar: 'صينية عائلية',
-          ru: 'Семейный поднос',
-          el: 'Οικογενειακή μερίδα',
+          en: 'Large platter',
+          he: 'פלטה גדולה',
+          ar: 'صينية كبيرة',
+          ru: 'Большое ассорти',
+          el: 'Μεγάλη ποικιλία',
         },
-        description: {
-          en: 'White-meat gyros + 3 skewers, chips, sauces, fresh vegetables, salads, warm pitas. Feeds 4-5.',
-          he: 'גירוס בשר לבן + 3 שיפודים, צ׳יפס, רטבים, ירקות, סלטים ופיתות חמות. ל-4-5 סועדים.',
-          ar: 'غيروس لحم أبيض + 3 أسياخ، بطاطس، صلصات، خضروات، سلطات وبيتا دافئة. لـ 4-5 أشخاص.',
-          ru: 'Гирос из белого мяса + 3 шашлыка, чипсы, соусы, овощи, салаты и тёплые питы. На 4-5 человек.',
-          el: 'Γύρος λευκού κρέατος + 3 σουβλάκια, πατάτες, σάλτσες, λαχανικά, σαλάτες και ζεστές πίτες. Για 4-5.',
-        },
-        price: 170,
+        price: 350,
       },
     ],
   },
@@ -317,7 +387,18 @@ export const MENU_CATEGORIES: MenuCategory[] = [
           ru: 'Личная пицца с гиросом из белого мяса и золотистыми чипсами.',
           el: 'Ατομική πίτσα με γύρο λευκού κρέατος και χρυσές πατάτες.',
         },
-        price: 40,
+        price: 50,
+      },
+      {
+        id: 'pizza-medium',
+        name: {
+          en: 'Pizza Gyros — Medium',
+          he: 'פיצה גירוס בינונית',
+          ar: 'بيتزا غيروس متوسطة',
+          ru: 'Пицца гирос (средняя)',
+          el: 'Πίτσα με γύρο (μεσαία)',
+        },
+        price: 90,
       },
       {
         id: 'pizza-large',
@@ -335,7 +416,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
           ru: 'Большая пицца для компании с гиросом из белого мяса и золотистыми чипсами.',
           el: 'Μεγάλη πίτσα για μοίρασμα με γύρο λευκού κρέατος και χρυσές πατάτες.',
         },
-        price: 70,
+        price: 110,
       },
     ],
   },
@@ -360,7 +441,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
           ru: 'Помидоры, огурец, перец, лук, оливки каламата и фета — с лимоном и оливковым маслом.',
           el: 'Ντομάτα, αγγούρι, πιπεριά, κρεμμύδι, ελιές Καλαμών και φέτα — με λεμόνι και ελαιόλαδο.',
         },
-        price: 40,
+        price: 45,
       },
     ],
   },
@@ -394,6 +475,17 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         },
         price: 15,
       },
+      {
+        id: 'pita-pack',
+        name: {
+          en: 'Pack of pitas',
+          he: 'חבילת פיתות',
+          ar: 'عبوة خبز بيتا',
+          ru: 'Упаковка питы',
+          el: 'Πακέτο με πίτες',
+        },
+        price: 25,
+      },
     ],
   },
   {
@@ -409,6 +501,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
     items: [
       {
         id: 'soft-drinks',
+        drinkForm: 'can',
         name: {
           en: 'Soft Drinks',
           he: 'משקאות קלים',
@@ -423,10 +516,17 @@ export const MENU_CATEGORIES: MenuCategory[] = [
           ru: 'Кока-Кола, Кола Зеро, Фанта, Спрайт, виноградный напиток.',
           el: 'Coca-Cola, Cola Zero, Fanta, Sprite, Σταφύλι.',
         },
-        price: 7,
+        price: 10,
       },
       {
         id: 'water',
+        drinkForm: 'bottle',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/4/4b/Plastic_Water_Bottle.jpg',
+        imageCredit: {
+          author: 'Kykywinks',
+          url: 'https://commons.wikimedia.org/wiki/File:Plastic_Water_Bottle.jpg',
+          license: 'CC BY-SA 4.0',
+        },
         name: {
           en: 'Mineral Water',
           he: 'מים מינרליים',
@@ -451,24 +551,71 @@ export const MENU_CATEGORIES: MenuCategory[] = [
     items: [
       {
         id: 'beer',
+        drinkForm: 'glass',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/4/45/Glass_of_Beer.jpg',
         name: {
-          en: 'Drift Draft Beer',
-          he: 'בירה דריפט מהחבית',
-          ar: 'بيرة دريفت من البرميل',
-          ru: 'Разливное пиво Drift',
-          el: 'Μπύρα Drift από βαρέλι',
+          en: 'Beer — ⅓ L',
+          he: 'בירה שליש',
+          ar: 'بيرة ثلث لتر',
+          ru: 'Пиво ⅓ л',
+          el: 'Μπίρα ⅓ λίτρου',
         },
-        description: {
-          en: 'Our house draft, light and refreshing.',
-          he: 'הבירה של הבית, קלה ומרעננת.',
-          ar: 'بيرة البيت، خفيفة ومنعشة.',
-          ru: 'Наше домашнее пиво — лёгкое и освежающее.',
-          el: 'Η μπύρα του σπιτιού, ελαφριά και δροσιστική.',
+        price: 17,
+      },
+      {
+        id: 'beer-half',
+        drinkForm: 'glass',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/4/45/Glass_of_Beer.jpg',
+        name: {
+          en: 'Beer — ½ L',
+          he: 'בירה חצי',
+          ar: 'بيرة نصف لتر',
+          ru: 'Пиво ½ л',
+          el: 'Μπίρα ½ λίτρου',
         },
-        price: 15,
+        price: 25,
+      },
+      {
+        id: 'beer-murphys',
+        drinkForm: 'bottle',
+        name: {
+          en: 'Murphy’s beer',
+          he: 'בירה מרפיס',
+          ar: 'بيرة مورفيز',
+          ru: 'Пиво Murphy’s',
+          el: 'Μπίρα Murphy’s',
+        },
+        price: 30,
+      },
+      {
+        id: 'beer-paulaner',
+        drinkForm: 'keg',
+        name: {
+          en: 'Paulaner beer',
+          he: 'בירה פאולנר',
+          ar: 'بيرة باولانر',
+          ru: 'Пиво Paulaner',
+          el: 'Μπίρα Paulaner',
+        },
+        price: 25,
+      },
+      {
+        id: 'beer-malt',
+        drinkForm: 'bottle',
+        name: {
+          en: 'Malt beer',
+          he: 'בירה מאלט',
+          ar: 'بيرة مالت',
+          ru: 'Солодовое пиво',
+          el: 'Μπίρα βύνης',
+        },
+        price: 16,
       },
       {
         id: 'wine-glass',
+        drinkForm: 'glass',
+        image:
+          'https://upload.wikimedia.org/wikipedia/commons/6/67/Glass_wine_white_background.jpg',
         name: {
           en: 'Wine — Glass',
           he: 'יין בכוס',
@@ -487,6 +634,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'wine-bottle',
+        drinkForm: 'bottle',
         name: {
           en: 'Wine — Bottle',
           he: 'בקבוק יין',
@@ -505,26 +653,64 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'whiskey',
-        name: { en: 'Whiskey', he: 'וויסקי', ar: 'ويسكي', ru: 'Виски', el: 'Ουίσκι' },
+        drinkForm: 'glass',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/b/be/Glass_of_whisky.jpg',
+        name: {
+          en: 'Black Label Whisky — Glass',
+          he: 'וויסקי בלאק ליבל – כוס',
+          ar: 'ويسكي بلاك ليبل — كأس',
+          ru: 'Black Label — бокал',
+          el: 'Black Label — ποτήρι',
+        },
         price: 30,
       },
       {
         id: 'ouzo',
+        drinkForm: 'bottle',
         name: {
-          en: 'Ouzo Plomari',
-          he: 'אוזו פלומרי',
-          ar: 'أوزو بلوماري',
-          ru: 'Узо Пломари',
-          el: 'Ούζο Πλωμαρίου',
-        },
-        description: {
-          en: 'Traditional anise-flavoured Greek spirit. 200 ml bottle.',
-          he: 'משקה יווני מסורתי בטעם אניס. בקבוק 200 מ״ל.',
-          ar: 'مشروب يوناني تقليدي بنكهة اليانسون. زجاجة 200 مل.',
-          ru: 'Традиционный греческий напиток с анисом. Бутылка 200 мл.',
-          el: 'Παραδοσιακό ελληνικό ποτό με γεύση γλυκάνισου. Μπουκάλι 200 ml.',
+          en: 'Ouzo — 700 ml',
+          he: 'בקבוק אוזו (700 מ״ל)',
+          ar: 'زجاجة أوزو (700 مل)',
+          ru: 'Узо (700 мл)',
+          el: 'Ούζο (700 ml)',
         },
         price: 70,
+      },
+      {
+        id: 'ouzo-bottle',
+        drinkForm: 'bottle',
+        name: {
+          en: 'Ouzo — Large Bottle',
+          he: 'בקבוק אוזו גדול',
+          ar: 'زجاجة أوزو كبيرة',
+          ru: 'Узо — большая бутылка',
+          el: 'Ούζο — μεγάλο μπουκάλι',
+        },
+        price: 250,
+      },
+      {
+        id: 'black-label-700',
+        drinkForm: 'bottle',
+        name: {
+          en: 'Black Label — 700 ml',
+          he: 'בלאק ליבל (700 מ״ל)',
+          ar: 'بلاك ليبل (700 مل)',
+          ru: 'Black Label (700 мл)',
+          el: 'Black Label (700 ml)',
+        },
+        price: 100,
+      },
+      {
+        id: 'black-label-bottle',
+        drinkForm: 'bottle',
+        name: {
+          en: 'Black Label — 1 L',
+          he: 'בלאק ליבל (ליטר)',
+          ar: 'بلاك ليبل (لتر)',
+          ru: 'Black Label (1 л)',
+          el: 'Black Label (1 L)',
+        },
+        price: 350,
       },
     ],
   },

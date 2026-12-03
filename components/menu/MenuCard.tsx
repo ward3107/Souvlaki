@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Sandwich, ChevronRight, Plus, RotateCcw, ZoomIn } from 'lucide-react';
+import { Sandwich, CupSoda, ChevronRight, Plus, RotateCcw, ZoomIn } from 'lucide-react';
 import MenuImageLightbox from './MenuImageLightbox';
 import { IMAGE_VIEW_LABEL } from './imageLightboxLabels';
 import { motion } from 'framer-motion';
@@ -35,6 +35,19 @@ export default function MenuCard({
   const desc = getLocalized(item.description, lang);
   const hasVariants = !!item.variants?.length;
   const basePrice = priceOverride ?? item.price;
+  const illustrative = item.image?.startsWith('https://upload.wikimedia.org/');
+  const packshot = !!item.drinkForm;
+  const [failedImage, setFailedImage] = useState<string>();
+  const image = item.image !== failedImage ? item.image : undefined;
+  const placeholderIcon = item.drinkForm ? CupSoda : Sandwich;
+  const PlaceholderIcon = placeholderIcon;
+  const illustrationLabel = {
+    en: 'Illustrative photo',
+    he: 'תמונה להמחשה',
+    ar: 'صورة توضيحية',
+    ru: 'Фото для иллюстрации',
+    el: 'Ενδεικτική φωτογραφία',
+  }[lang];
 
   useEffect(() => {
     if (!isFlipped) return;
@@ -54,7 +67,7 @@ export default function MenuCard({
   };
 
   return (
-    <div className="aspect-[4/5] sm:aspect-[3/4]">
+    <div data-testid={`menu-item-${item.id}`} className="aspect-[4/5] sm:aspect-[3/4]">
       <div className="relative w-full h-full [perspective:1400px]">
         <motion.div
           className="relative w-full h-full"
@@ -65,7 +78,7 @@ export default function MenuCard({
           {/* FRONT — tap to flip to details */}
           <div
             inert={isFlipped}
-            className="group absolute inset-0 overflow-hidden rounded-3xl border border-brand-blue-900/10 bg-white text-start shadow-sm transition-shadow hover:shadow-soft dark:border-white/10 dark:bg-slate-800"
+            className="menu-aegean-card group absolute inset-0 overflow-hidden rounded-3xl border border-brand-blue-900/10 bg-white text-start transition-shadow dark:border-white/10 dark:bg-slate-800"
             style={{
               backfaceVisibility: 'hidden',
               WebkitBackfaceVisibility: 'hidden' as const,
@@ -82,21 +95,27 @@ export default function MenuCard({
               aria-label={`${name} — ${getLocalized(DETAILS_HINT, lang)}`}
               className="absolute inset-0 z-0 cursor-pointer rounded-3xl focus:outline-none focus:ring-2 focus:ring-inset focus:ring-brand-terracotta-400"
             />
-            <div className="pointer-events-none relative z-[1] h-[62%] overflow-hidden bg-brand-cream-200 dark:bg-slate-700">
-              {item.image ? (
+            <div
+              className={`pointer-events-none relative z-[1] h-[62%] overflow-hidden ${
+                packshot ? 'menu-packshot-surface' : 'menu-photo-surface'
+              }`}
+            >
+              {image ? (
                 <img
-                  src={item.image}
+                  src={image}
+                  onError={() => setFailedImage(image)}
                   alt=""
                   loading="lazy"
                   decoding="async"
-                  className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.025] ${
-                    soldOut ? 'grayscale opacity-60' : ''
-                  }`}
+                  referrerPolicy="no-referrer"
+                  className={`w-full h-full transition-transform duration-500 group-hover:scale-[1.025] ${
+                    packshot ? 'menu-packshot-image object-contain p-4 sm:p-6' : 'object-cover'
+                  } ${soldOut ? 'grayscale opacity-60' : ''}`}
                 />
               ) : (
-                <div className="w-full h-full flex items-center justify-center">
-                  <Sandwich
-                    className="w-12 h-12 text-brand-blue-200 dark:text-slate-500"
+                <div className="menu-empty-photo w-full h-full flex items-center justify-center">
+                  <PlaceholderIcon
+                    className="w-12 h-12 text-brand-blue-500/45"
                     aria-hidden="true"
                   />
                 </div>
@@ -118,7 +137,7 @@ export default function MenuCard({
                   <Badge key={b} kind={b} lang={lang} />
                 ))}
               </div>
-              {item.image && (
+              {image && (
                 <button
                   type="button"
                   onClick={(event) => {
@@ -131,6 +150,11 @@ export default function MenuCard({
                   <ZoomIn className="h-4 w-4" aria-hidden="true" />
                   <span>{IMAGE_VIEW_LABEL[lang]}</span>
                 </button>
+              )}
+              {illustrative && image && (
+                <span className="absolute bottom-2 start-2 rounded-md bg-slate-950/80 px-2 py-1 text-[10px] text-white">
+                  {illustrationLabel}
+                </span>
               )}
               <div className="absolute bottom-2 end-2">
                 <span className="rounded-xl bg-white/95 px-2.5 py-1.5 text-xs sm:text-sm font-bold text-brand-blue-800 shadow-sm whitespace-nowrap">
@@ -235,8 +259,10 @@ export default function MenuCard({
       </div>
       <MenuImageLightbox
         open={imageOpen}
-        src={item.image}
-        name={name}
+        src={image}
+        packshot={packshot}
+        credit={item.imageCredit}
+        name={illustrative ? `${name} — ${illustrationLabel}` : name}
         lang={lang}
         onClose={() => setImageOpen(false)}
       />
