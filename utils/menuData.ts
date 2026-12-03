@@ -543,8 +543,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
     items: [
       {
         id: 'beer',
-        image:
-          'https://upload.wikimedia.org/wikipedia/commons/4/45/Glass_of_Beer.jpg',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/4/45/Glass_of_Beer.jpg',
         name: {
           en: 'Beer — ⅓ L',
           he: 'בירה שליש',
@@ -556,8 +555,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'beer-half',
-        image:
-          'https://upload.wikimedia.org/wikipedia/commons/4/45/Glass_of_Beer.jpg',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/4/45/Glass_of_Beer.jpg',
         name: {
           en: 'Beer — ½ L',
           he: 'בירה חצי',
@@ -580,8 +578,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'beer-paulaner',
-        image:
-          'https://upload.wikimedia.org/wikipedia/commons/8/86/Paulaner_Hefe-Weissbier.JPG',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/8/86/Paulaner_Hefe-Weissbier.JPG',
         name: {
           en: 'Paulaner beer',
           he: 'בירה פאולנר',
@@ -644,8 +641,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'whiskey',
-        image:
-          'https://upload.wikimedia.org/wikipedia/commons/b/be/Glass_of_whisky.jpg',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/b/be/Glass_of_whisky.jpg',
         name: { en: 'Whiskey', he: 'וויסקי', ar: 'ويسكي', ru: 'Виски', el: 'Ουίσκι' },
         price: 30,
       },
