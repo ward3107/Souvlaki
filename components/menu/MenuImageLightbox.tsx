@@ -11,12 +11,16 @@ export default function MenuImageLightbox({
   name,
   lang,
   onClose,
+  packshot,
+  credit,
 }: {
   open: boolean;
   src?: string;
   name: string;
   lang: Lang;
   onClose: () => void;
+  packshot?: boolean;
+  credit?: { author: string; url: string; license: string };
 }) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -75,10 +79,22 @@ export default function MenuImageLightbox({
           src={src}
           alt={name}
           referrerPolicy="no-referrer"
-          className="max-h-[82vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl"
+          className={`max-h-[82vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl ${
+            packshot ? 'bg-white p-6' : ''
+          }`}
         />
         <figcaption className="mt-3 rounded-full bg-black/55 px-4 py-2 text-center text-sm font-semibold text-white">
           {name}
+          {credit && (
+            <a
+              className="block text-xs underline"
+              href={credit.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {credit.author} · {credit.license}
+            </a>
+          )}
         </figcaption>
       </motion.figure>
     </motion.div>,

@@ -116,6 +116,20 @@ describe('customer-facing content quality', () => {
     });
   });
 
+  it('keeps drink presentation and approved serving sizes consistent', () => {
+    const drinks = MENU_CATEGORIES.filter((c) => ['drinks', 'alcohol'].includes(c.id)).flatMap(
+      (c) => c.items
+    );
+    const byId = (id: string) => drinks.find((item) => item.id === id);
+    expect(drinks.every((item) => item.drinkForm)).toBe(true);
+    expect(byId('soft-drinks')?.drinkForm).toBe('can');
+    expect(byId('beer-paulaner')?.drinkForm).toBe('keg');
+    expect(byId('whiskey')?.drinkForm).toBe('glass');
+    expect(byId('whiskey')?.name.en).toContain('Black Label');
+    expect(byId('black-label-bottle')?.name.en).toContain('1 L');
+    expect(byId('ouzo-bottle')?.name.en).toContain('Large Bottle');
+  });
+
   it('does not attach misleading dish photos', () => {
     const items = MENU_CATEGORIES.flatMap((category) => category.items);
     const byId = (id: string) => items.find((item) => item.id === id);
