@@ -54,6 +54,64 @@ describe('customer-facing content quality', () => {
     }
   });
 
+  it('matches the December 2026 menu prices', () => {
+    const items = MENU_CATEGORIES.flatMap((category) => category.items);
+    const byId = (id: string) => items.find((item) => item.id === id)!;
+    const prices: Record<string, number> = {
+      'pita-souvlaki': 30,
+      'plate-souvlaki': 50,
+      'plate-gyros': 70,
+      'platter-couple': 200,
+      'platter-family': 350,
+      'pizza-small': 50,
+      'pizza-medium': 90,
+      'pizza-large': 110,
+      'greek-salad': 45,
+      'laffa-kebab': 55,
+      'laffa-gf': 55,
+      'pita-pack': 25,
+      'soft-drinks': 10,
+      water: 5,
+      beer: 17,
+      'beer-half': 25,
+      'beer-murphys': 30,
+      'beer-paulaner': 25,
+      'beer-malt': 16,
+      'wine-bottle': 100,
+      ouzo: 70,
+      'ouzo-bottle': 250,
+      'black-label-700': 100,
+      'black-label-bottle': 350,
+    };
+
+    for (const [id, price] of Object.entries(prices)) {
+      expect(byId(id)?.price, id).toBe(price);
+    }
+
+    const variantPrices = (id: string) => {
+      const item = byId(id);
+      return Object.fromEntries(
+        (item.variants ?? []).map((variant) => [variant.id, item.price + (variant.extra ?? 0)])
+      );
+    };
+
+    expect(variantPrices('pita-souvlaki')).toEqual({
+      chicken: 30,
+      kebab: 35,
+      'white-meat': 35,
+      gyros: 40,
+      vegan: 35,
+      sausage: 35,
+    });
+    expect(variantPrices('plate-souvlaki')).toEqual({
+      chicken: 50,
+      kebab: 65,
+      'white-meat': 65,
+      vegan: 65,
+      sausage: 65,
+    });
+  });
+
   it('does not attach misleading dish photos', () => {
     const items = MENU_CATEGORIES.flatMap((category) => category.items);
     const byId = (id: string) => items.find((item) => item.id === id);
