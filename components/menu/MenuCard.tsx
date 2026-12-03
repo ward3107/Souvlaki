@@ -78,7 +78,7 @@ export default function MenuCard({
           {/* FRONT — tap to flip to details */}
           <div
             inert={isFlipped}
-            className="group absolute inset-0 overflow-hidden rounded-3xl border border-brand-blue-900/10 bg-white text-start shadow-sm transition-shadow hover:shadow-soft dark:border-white/10 dark:bg-slate-800"
+            className="menu-aegean-card group absolute inset-0 overflow-hidden rounded-3xl border border-brand-blue-900/10 bg-white text-start transition-shadow dark:border-white/10 dark:bg-slate-800"
             style={{
               backfaceVisibility: 'hidden',
               WebkitBackfaceVisibility: 'hidden' as const,
@@ -97,7 +97,7 @@ export default function MenuCard({
             />
             <div
               className={`pointer-events-none relative z-[1] h-[62%] overflow-hidden ${
-                packshot ? 'bg-white' : 'bg-brand-cream-200 dark:bg-slate-700'
+                packshot ? 'menu-packshot-surface' : 'menu-photo-surface'
               }`}
             >
               {image ? (
@@ -109,15 +109,13 @@ export default function MenuCard({
                   decoding="async"
                   referrerPolicy="no-referrer"
                   className={`w-full h-full transition-transform duration-500 group-hover:scale-[1.025] ${
-                    packshot ? 'object-contain p-4 sm:p-6' : 'object-cover'
-                  } ${
-                    soldOut ? 'grayscale opacity-60' : ''
-                  }`}
+                    packshot ? 'menu-packshot-image object-contain p-4 sm:p-6' : 'object-cover'
+                  } ${soldOut ? 'grayscale opacity-60' : ''}`}
                 />
               ) : (
-                <div className="w-full h-full flex items-center justify-center">
+                <div className="menu-empty-photo w-full h-full flex items-center justify-center">
                   <PlaceholderIcon
-                    className="w-12 h-12 text-brand-blue-200 dark:text-slate-500"
+                    className="w-12 h-12 text-brand-blue-500/45"
                     aria-hidden="true"
                   />
                 </div>

@@ -80,7 +80,7 @@ export default function MenuImageLightbox({
           alt={name}
           referrerPolicy="no-referrer"
           className={`max-h-[82vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl ${
-            packshot ? 'bg-white p-6' : ''
+            packshot ? 'menu-packshot-surface p-6' : ''
           }`}
         />
         <figcaption className="mt-3 rounded-full bg-black/55 px-4 py-2 text-center text-sm font-semibold text-white">

@@ -614,7 +614,8 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'wine-glass',
         drinkForm: 'glass',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/6/67/Glass_wine_white_background.jpg',
+        image:
+          'https://upload.wikimedia.org/wikipedia/commons/6/67/Glass_wine_white_background.jpg',
         name: {
           en: 'Wine — Glass',
           he: 'יין בכוס',
