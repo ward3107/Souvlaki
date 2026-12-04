@@ -47,6 +47,7 @@ export default function MenuCard({
   const packshot = !!item.drinkForm;
   const [failedImage, setFailedImage] = useState<string>();
   const image = item.image !== failedImage ? item.image : undefined;
+  const textOnly = packshot && !image;
   const illustrationLabel = {
     en: 'Illustrative photo',
     he: 'תמונה להמחשה',
@@ -86,7 +87,11 @@ export default function MenuCard({
   };
 
   return (
-    <div ref={cardRef} data-testid={`menu-item-${item.id}`} className="menu-dish">
+    <div
+      ref={cardRef}
+      data-testid={`menu-item-${item.id}`}
+      className={`menu-dish${textOnly ? ' menu-dish-text-only' : ''}`}
+    >
       <div className="relative w-full h-full [perspective:1400px]">
         <motion.div
           className="relative w-full h-full"
@@ -115,57 +120,67 @@ export default function MenuCard({
               aria-label={`${name} — ${getLocalized(DETAILS_HINT, lang)}`}
               className="menu-dish-open"
             />
-            <div className={`menu-dish-media${packshot && image ? ' menu-dish-packshot' : ''}`}>
-              {image ? (
-                <img
-                  src={image}
-                  onError={() => setFailedImage(image)}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  className={`w-full h-full ${
-                    packshot ? 'object-contain p-3 sm:p-5' : 'object-cover'
-                  } ${soldOut ? 'grayscale opacity-60' : ''}`}
-                />
-              ) : (
-                <div className="menu-dish-icon">
-                  <CategoryIcon aria-hidden="true" strokeWidth={1.5} />
+            {!textOnly && (
+              <div className={`menu-dish-media${packshot ? ' menu-dish-packshot' : ''}`}>
+                {image ? (
+                  <img
+                    src={image}
+                    onError={() => setFailedImage(image)}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className={`w-full h-full ${
+                      packshot ? 'menu-dish-product-image' : 'object-cover'
+                    } ${soldOut ? 'grayscale opacity-60' : ''}`}
+                  />
+                ) : (
+                  <div className="menu-dish-icon">
+                    <CategoryIcon aria-hidden="true" strokeWidth={1.5} />
+                  </div>
+                )}
+                {soldOut && (
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/30">
+                    <span className="rounded-full bg-slate-900/90 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
+                      {SOLD_OUT_LABEL[lang]}
+                    </span>
+                  </div>
+                )}
+                <div className="absolute top-2 end-2 flex flex-col items-end gap-1">
+                  {item.badges?.slice(0, 2).map((b) => (
+                    <Badge key={b} kind={b} lang={lang} />
+                  ))}
                 </div>
-              )}
-              {soldOut && (
-                <div className="absolute inset-0 flex items-center justify-center bg-black/30">
-                  <span className="rounded-full bg-slate-900/90 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
-                    {SOLD_OUT_LABEL[lang]}
+                {image && (
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      setImageOpen(true);
+                    }}
+                    aria-label={`${IMAGE_VIEW_LABEL[lang]} — ${name}`}
+                    className="menu-dish-zoom"
+                  >
+                    <ZoomIn className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                )}
+                {illustrative && image && (
+                  <span className="absolute bottom-2 start-2 rounded-md bg-slate-950/80 px-2 py-1 text-[10px] text-white">
+                    {illustrationLabel}
                   </span>
-                </div>
-              )}
-              <div className="absolute top-2 end-2 flex flex-col items-end gap-1">
-                {item.badges?.slice(0, 2).map((b) => (
-                  <Badge key={b} kind={b} lang={lang} />
-                ))}
+                )}
               </div>
-              {image && (
-                <button
-                  type="button"
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    setImageOpen(true);
-                  }}
-                  aria-label={`${IMAGE_VIEW_LABEL[lang]} — ${name}`}
-                  className="menu-dish-zoom"
-                >
-                  <ZoomIn className="h-4 w-4" aria-hidden="true" />
-                </button>
-              )}
-              {illustrative && image && (
-                <span className="absolute bottom-2 start-2 rounded-md bg-slate-950/80 px-2 py-1 text-[10px] text-white">
-                  {illustrationLabel}
-                </span>
-              )}
-            </div>
+            )}
             <div className="menu-dish-caption">
               <h4 className="menu-dish-name font-display">{name}</h4>
+              {textOnly && (soldOut || !!item.badges?.length) && (
+                <div className="flex flex-wrap items-center gap-1">
+                  {soldOut && <span className="text-sm font-semibold">{SOLD_OUT_LABEL[lang]}</span>}
+                  {item.badges?.slice(0, 2).map((b) => (
+                    <Badge key={b} kind={b} lang={lang} />
+                  ))}
+                </div>
+              )}
               <div className="menu-dish-footer">
                 <span className="menu-dish-price">
                   {hasVariants && `${getLocalized(FROM_LABEL, lang)} `}

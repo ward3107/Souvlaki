@@ -529,11 +529,13 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'water',
         drinkForm: 'bottle',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/4/4b/Plastic_Water_Bottle.jpg',
+        image: '/beverages/water-evian-500.webp',
+        imageIllustrative: true,
         imageCredit: {
-          author: 'Kykywinks',
-          url: 'https://commons.wikimedia.org/wiki/File:Plastic_Water_Bottle.jpg',
+          author: 'James Tamim',
+          url: 'https://commons.wikimedia.org/wiki/File:Evian_Bottle.jpg',
           license: 'CC BY-SA 4.0',
+          licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
         },
         name: {
           en: 'Mineral Water',
@@ -560,12 +562,13 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'beer',
         drinkForm: 'glass',
-        image: '/beverages/beer-third.webp',
+        image: '/beverages/beer-pils-studio.webp',
         imageIllustrative: true,
         imageCredit: {
-          author: 'Kristofer2',
-          url: 'https://commons.wikimedia.org/wiki/File:Glass_of_Beer.jpg',
-          license: 'Public domain',
+          author: 'Csar-Fotografie / Pixabay',
+          url: 'https://pixabay.com/photos/beer-glass-isolated-beer-pils-food-2766590/',
+          license: 'Pixabay Content License',
+          licenseUrl: 'https://pixabay.com/service/license-summary/',
         },
         name: {
           en: 'Beer — ⅓ L',
@@ -579,13 +582,13 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'beer-half',
         drinkForm: 'glass',
-        image: '/beverages/beer-half.webp',
+        image: '/beverages/beer-mug-studio.webp',
         imageIllustrative: true,
         imageCredit: {
-          author: 'AxtImHause',
-          url: 'https://commons.wikimedia.org/wiki/File:Glass_beer_mug_full.jpg',
-          license: 'CC BY 4.0',
-          licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+          author: 'AlLes / Pixabay',
+          url: 'https://pixabay.com/photos/beer-beer-mug-foam-thirst-binge-1669298/',
+          license: 'Pixabay Content License',
+          licenseUrl: 'https://pixabay.com/service/license-summary/',
         },
         name: {
           en: 'Beer — ½ L',
@@ -599,14 +602,6 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'beer-murphys',
         drinkForm: 'bottle',
-        image: '/beverages/murphys-stout.webp',
-        imageIllustrative: true,
-        imageCredit: {
-          author: 'FakirNL',
-          url: 'https://commons.wikimedia.org/wiki/File:Murphy%27s_Irish_Stout_(2).jpg',
-          license: 'CC BY-SA 3.0',
-          licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
-        },
         name: {
           en: 'Murphy’s beer',
           he: 'בירה מרפיס',
@@ -643,8 +638,13 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'wine-glass',
         drinkForm: 'glass',
-        image:
-          'https://upload.wikimedia.org/wikipedia/commons/6/67/Glass_wine_white_background.jpg',
+        image: '/beverages/wine-glass-studio.webp',
+        imageIllustrative: true,
+        imageCredit: {
+          author: 'Paolo Neo',
+          url: 'https://commons.wikimedia.org/wiki/File:Glass_wine_white_background.jpg',
+          license: 'Public domain',
+        },
         name: {
           en: 'Wine — Glass',
           he: 'יין בכוס',
@@ -683,12 +683,13 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'whiskey',
         drinkForm: 'glass',
-        image: '/beverages/whisky-glass.webp',
+        image: '/beverages/whisky-studio.webp',
         imageIllustrative: true,
         imageCredit: {
-          author: 'Chris huh',
-          url: 'https://commons.wikimedia.org/wiki/File:Glass_of_whisky.jpg',
-          license: 'Public domain',
+          author: 'Benjamin Thompson',
+          url: 'https://commons.wikimedia.org/wiki/File:A_Glass_of_Whiskey_on_the_Rocks.jpg',
+          license: 'CC BY 3.0',
+          licenseUrl: 'https://creativecommons.org/licenses/by/3.0/',
         },
         name: {
           en: 'Black Label Whisky — Glass',
@@ -702,7 +703,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'ouzo',
         drinkForm: 'bottle',
-        image: '/beverages/ouzo-700.webp',
+        image: '/beverages/ouzo-plomari-studio-700.webp',
         imageIllustrative: true,
         imageCredit: {
           author: 'prepperapp / Open Food Facts',
@@ -722,14 +723,6 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'ouzo-bottle',
         drinkForm: 'bottle',
-        image: '/beverages/ouzo-large.webp',
-        imageIllustrative: true,
-        imageCredit: {
-          author: 'Open Food Facts contributors',
-          url: 'https://world.openfoodfacts.org/product/5202413010019',
-          license: 'CC BY-SA 3.0',
-          licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
-        },
         name: {
           en: 'Ouzo — Large Bottle',
           he: 'בקבוק אוזו גדול',
@@ -742,13 +735,6 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'black-label-700',
         drinkForm: 'bottle',
-        image: '/beverages/black-label-700.webp',
-        imageCredit: {
-          author: 'kiliweb / Open Food Facts',
-          url: 'https://world.openfoodfacts.org/product/5000267173177',
-          license: 'CC BY-SA 3.0',
-          licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
-        },
         name: {
           en: 'Black Label — 700 ml',
           he: 'בלאק ליבל (700 מ״ל)',
@@ -761,13 +747,6 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'black-label-bottle',
         drinkForm: 'bottle',
-        image: '/beverages/black-label-1l.webp',
-        imageCredit: {
-          author: '5m4u9 / Open Food Facts',
-          url: 'https://world.openfoodfacts.org/product/5000267023601',
-          license: 'CC BY-SA 3.0',
-          licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
-        },
         name: {
           en: 'Black Label — 1 L',
           he: 'בלאק ליבל (ליטר)',
