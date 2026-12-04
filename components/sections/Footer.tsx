@@ -22,19 +22,19 @@ const WhatsAppGlyph = ({ className = 'w-6 h-6' }: { className?: string }) => (
 
 export default function Footer({ lang, onOpenLegal }: Props) {
   return (
-    <footer className="bg-gray-900 text-gray-300 pt-12 pb-44 border-t border-gray-800">
-      <div className="container mx-auto px-4">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-8 mb-8">
-          <div className="text-center md:text-start">
-            <div className="flex items-center justify-center md:justify-start gap-2 mb-2">
+    <footer className="site-footer border-t border-gray-800 bg-gray-900 text-gray-300">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+        <div className="grid items-center justify-items-center gap-3 md:grid-cols-[minmax(0,1fr)_auto] md:justify-items-start md:gap-5">
+          <div className="min-w-0 text-center md:text-start">
+            <div className="mb-1 flex items-center justify-center gap-2 md:justify-start">
               <img
                 src="/favicon.png"
                 alt="Greek Souvlaki Logo"
                 loading="lazy"
                 decoding="async"
-                className="w-14 h-14 rounded-full object-cover"
+                className="h-9 w-9 rounded-full object-cover"
               />
-              <span className="font-display text-2xl font-semibold text-white">Greek Souvlaki</span>
+              <span className="font-display text-lg font-semibold text-white">Greek Souvlaki</span>
             </div>
             <p className="opacity-70 text-sm">
               {tx(
@@ -46,94 +46,95 @@ export default function Footer({ lang, onOpenLegal }: Props) {
                 'Αυθεντικές ελληνικές γεύσεις στην καρδιά του Καφρ Γιασίφ.'
               )}
             </p>
+            <div className="mt-2 flex justify-center gap-2 md:justify-start">
+              <a
+                href={BUSINESS_INFO.whatsapp.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => track('click_whatsapp', { location: 'footer' })}
+                className="group flex h-11 w-11 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-green-600"
+                aria-label={tx(
+                  lang,
+                  'דברו איתנו ב-WhatsApp',
+                  'Chat with us on WhatsApp',
+                  'تحدثوا معنا عبر واتساب',
+                  'Напишите нам в WhatsApp',
+                  'Μιλήστε μαζί μας στο WhatsApp'
+                )}
+              >
+                <WhatsAppGlyph className="h-5 w-5" />
+              </a>
+              <a
+                href={BUSINESS_INFO.social.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex h-11 w-11 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-blue-600"
+                aria-label={tx(
+                  lang,
+                  'בקרו בעמוד ה-Facebook שלנו',
+                  'Visit our Facebook page',
+                  'زوروا صفحتنا على Facebook',
+                  'Откройте нашу страницу в Facebook',
+                  'Επισκεφθείτε τη σελίδα μας στο Facebook'
+                )}
+              >
+                <FacebookIcon
+                  className="h-5 w-5 transition-transform group-hover:scale-110"
+                  aria-hidden="true"
+                />
+              </a>
+              <a
+                href={BUSINESS_INFO.social.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex h-11 w-11 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-pink-600"
+                aria-label={tx(
+                  lang,
+                  'בקרו בעמוד ה-Instagram שלנו',
+                  'Visit our Instagram page',
+                  'زوروا صفحتنا على Instagram',
+                  'Откройте нашу страницу в Instagram',
+                  'Επισκεφθείτε τη σελίδα μας στο Instagram'
+                )}
+              >
+                <InstagramIcon
+                  className="h-5 w-5 transition-transform group-hover:scale-110"
+                  aria-hidden="true"
+                />
+              </a>
+            </div>
           </div>
-
-          <div className="flex gap-4">
-            <a
-              href={BUSINESS_INFO.whatsapp.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => track('click_whatsapp', { location: 'footer' })}
-              className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-green-600 transition-colors group"
-              aria-label={tx(
-                lang,
-                'דברו איתנו ב-WhatsApp',
-                'Chat with us on WhatsApp',
-                'تحدثوا معنا عبر واتساب',
-                'Напишите нам в WhatsApp',
-                'Μιλήστε μαζί μας στο WhatsApp'
-              )}
-            >
-              <WhatsAppGlyph />
-            </a>
-            <a
-              href={BUSINESS_INFO.social.facebookUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-blue-600 transition-colors group"
-              aria-label={tx(
-                lang,
-                'בקרו בעמוד ה-Facebook שלנו',
-                'Visit our Facebook page',
-                'زوروا صفحتنا على Facebook',
-                'Откройте нашу страницу в Facebook',
-                'Επισκεφθείτε τη σελίδα μας στο Facebook'
-              )}
-            >
-              <FacebookIcon
-                className="w-6 h-6 group-hover:scale-110 transition-transform"
-                aria-hidden="true"
-              />
-            </a>
-            <a
-              href={BUSINESS_INFO.social.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-pink-600 transition-colors group"
-              aria-label={tx(
-                lang,
-                'בקרו בעמוד ה-Instagram שלנו',
-                'Visit our Instagram page',
-                'زوروا صفحتنا على Instagram',
-                'Откройте нашу страницу в Instagram',
-                'Επισκεφθείτε τη σελίδα μας στο Instagram'
-              )}
-            >
-              <InstagramIcon
-                className="w-6 h-6 group-hover:scale-110 transition-transform"
-                aria-hidden="true"
-              />
-            </a>
-          </div>
+          <BuilderSignature lang={lang} />
         </div>
 
-        <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+        <div className="mt-3 flex min-h-16 flex-col items-center justify-center gap-1 border-t border-gray-800 pt-2 text-center text-xs md:min-h-12 md:flex-row md:flex-wrap md:justify-between md:text-start">
           <p className="text-gray-400">{t(lang, 'footer_copyright')}</p>
-          <div className="flex gap-4 flex-wrap justify-center md:justify-end items-center">
+          <div className="flex flex-wrap items-center justify-center gap-x-1 md:justify-end">
             <button
+              type="button"
               onClick={() => onOpenLegal('/legal/terms-of-use.md')}
-              className="text-gray-300 hover:text-brand-blue-300 hover:underline transition-all cursor-pointer font-medium px-2 py-1 rounded hover:bg-gray-800/50"
+              className="min-h-8 rounded px-2 font-medium text-gray-300 hover:bg-gray-800/50 hover:text-white hover:underline"
             >
               {t(lang, 'footer_terms')}
             </button>
-            <span className="text-gray-600">•</span>
             <button
+              type="button"
               onClick={() => onOpenLegal('/legal/privacy-policy.md')}
-              className="text-gray-300 hover:text-brand-blue-300 hover:underline transition-all cursor-pointer font-medium px-2 py-1 rounded hover:bg-gray-800/50"
+              className="min-h-8 rounded px-2 font-medium text-gray-300 hover:bg-gray-800/50 hover:text-white hover:underline"
             >
               {t(lang, 'footer_privacy')}
             </button>
-            <span className="text-gray-600">•</span>
             <button
+              type="button"
               onClick={() => onOpenLegal('/legal/accessibility-statement.md')}
-              className="text-gray-300 hover:text-brand-blue-300 hover:underline transition-all cursor-pointer font-medium px-2 py-1 rounded hover:bg-gray-800/50"
+              className="min-h-8 rounded px-2 font-medium text-gray-300 hover:bg-gray-800/50 hover:text-white hover:underline"
             >
               {t(lang, 'footer_accessibility')}
             </button>
-            <span className="text-gray-600">•</span>
             <button
+              type="button"
               onClick={() => window.dispatchEvent(new CustomEvent('openRatingWidget'))}
-              className="text-gray-300 hover:text-brand-blue-300 hover:underline transition-all cursor-pointer font-medium px-2 py-1 rounded hover:bg-gray-800/50"
+              className="min-h-8 rounded px-2 font-medium text-gray-300 hover:bg-gray-800/50 hover:text-white hover:underline"
             >
               {tx(lang, 'דרגו אותנו', 'Rate us', 'قيّمنا', 'Оценить', 'Αξιολογήστε')}
             </button>
@@ -142,7 +143,6 @@ export default function Footer({ lang, onOpenLegal }: Props) {
                 visible link. */}
           </div>
         </div>
-        <BuilderSignature lang={lang} />
       </div>
     </footer>
   );

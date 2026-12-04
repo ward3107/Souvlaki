@@ -488,6 +488,16 @@ html[data-effects='lite'] .gpu-stable {
   will-change: transform, opacity;
 }
 
+.site-footer {
+  padding-block: 1.125rem max(5rem, calc(env(safe-area-inset-bottom) + 3.75rem));
+}
+
+@media (min-width: 640px) {
+  .site-footer {
+    padding-block-end: max(7rem, calc(env(safe-area-inset-bottom) + 3.75rem));
+  }
+}
+
 /* A compact taverna menu with a category board and a dedicated drinks shelf. */
 .menu-page {
   --menu-background: #f5f8f5;
@@ -500,7 +510,7 @@ html[data-effects='lite'] .gpu-stable {
   --menu-action: #a44227;
   background: var(--menu-background);
   color: var(--menu-ink);
-  padding: clamp(1.25rem, 4vw, 3.5rem) clamp(0.875rem, 3vw, 2rem) 7rem;
+  padding: clamp(1.25rem, 4vw, 3.5rem) clamp(0.875rem, 3vw, 2rem) clamp(2rem, 4vw, 3rem);
 }
 .dark .menu-page {
   --menu-background: #10201a;
