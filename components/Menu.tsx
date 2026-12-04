@@ -17,7 +17,6 @@ import { recordOrder } from '../utils/orders';
 import { fetchMenuItems, buildMergedCategories, dbAvailabilityOverrides } from '../utils/menuStore';
 import {
   SECTION_TITLES,
-  SCROLL_HINT,
   SEARCH_PLACEHOLDER,
   NO_RESULTS,
   RESULTS_LABEL,
@@ -363,6 +362,7 @@ export default function Menu({ language, id = 'menu' }: MenuProps) {
     );
   };
   const CategoryIcon = active.Icon;
+  const isDrinkCategory = !isFiltering && (active.id === 'alcohol' || active.id === 'drinks');
   const visibleItems = isFiltering
     ? filteredItems
     : active.items.map((item) => ({ item, category: active }));
@@ -371,26 +371,23 @@ export default function Menu({ language, id = 'menu' }: MenuProps) {
     <section id={id} className="menu-page" dir={isRtl ? 'rtl' : 'ltr'}>
       <div className="menu-page-inner">
         <header className="menu-hero">
-          <div className="menu-hero-copy">
+          <div className="menu-hero-heading">
             <h2 className="menu-hero-title font-display">{titles.title}</h2>
             <p>{titles.subtitle}</p>
-            <div className="menu-search">
-              <Search aria-hidden="true" />
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={SEARCH_PLACEHOLDER[lang]}
-                aria-label={SEARCH_PLACEHOLDER[lang]}
-              />
-            </div>
           </div>
-          <div className="menu-hero-plate" aria-hidden="true">
-            <img src="/gallery/IMG-20251205-WA0034-400.webp" alt="" decoding="async" />
+          <div className="menu-search">
+            <Search aria-hidden="true" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={SEARCH_PLACEHOLDER[lang]}
+              aria-label={SEARCH_PLACEHOLDER[lang]}
+            />
           </div>
         </header>
 
-        <div className={`menu-workspace${isFiltering ? ' menu-workspace-search' : ''}`}>
+        <div className="menu-workspace">
           {!isFiltering && (
             <nav className="menu-categories" aria-label={titles.title}>
               <div className="menu-category-list">
@@ -409,7 +406,6 @@ export default function Menu({ language, id = 'menu' }: MenuProps) {
                   );
                 })}
               </div>
-              <p className="menu-category-hint">{SCROLL_HINT[lang]}</p>
             </nav>
           )}
 
@@ -442,7 +438,7 @@ export default function Menu({ language, id = 'menu' }: MenuProps) {
             {visibleItems.length === 0 && isFiltering ? (
               <p className="menu-empty-results">{NO_RESULTS[lang]}</p>
             ) : (
-              <div className="menu-dish-grid">
+              <div className={`menu-dish-grid${isDrinkCategory ? ' menu-drink-grid' : ''}`}>
                 {visibleItems.map(({ item, category }) =>
                   renderCard(item, category, `${isFiltering ? 'search' : category.id}-${item.id}`)
                 )}

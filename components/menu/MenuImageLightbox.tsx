@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { motion } from 'framer-motion';
-import type { Lang } from '../../utils/menuData';
+import type { Lang, MenuImageCredit } from '../../utils/menuData';
 import { IMAGE_LIGHTBOX_LABELS } from './imageLightboxLabels';
 
 export default function MenuImageLightbox({
@@ -20,7 +20,7 @@ export default function MenuImageLightbox({
   lang: Lang;
   onClose: () => void;
   packshot?: boolean;
-  credit?: { author: string; url: string; license: string };
+  credit?: MenuImageCredit;
 }) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -80,20 +80,30 @@ export default function MenuImageLightbox({
           alt={name}
           referrerPolicy="no-referrer"
           className={`max-h-[82vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl ${
-            packshot ? 'menu-packshot-surface p-6' : ''
+            packshot ? 'bg-white p-4 sm:p-6' : ''
           }`}
         />
         <figcaption className="mt-3 rounded-full bg-black/55 px-4 py-2 text-center text-sm font-semibold text-white">
           {name}
           {credit && (
-            <a
-              className="block text-xs underline"
-              href={credit.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {credit.author} · {credit.license}
-            </a>
+            <div className="text-xs" dir="ltr">
+              <a className="underline" href={credit.url} target="_blank" rel="noopener noreferrer">
+                {credit.author}
+              </a>
+              {' · '}
+              {credit.licenseUrl ? (
+                <a
+                  className="underline"
+                  href={credit.licenseUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {credit.license}
+                </a>
+              ) : (
+                credit.license
+              )}
+            </div>
           )}
         </figcaption>
       </motion.figure>

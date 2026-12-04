@@ -42,7 +42,8 @@ export default function MenuCard({
   const desc = getLocalized(item.description, lang);
   const hasVariants = !!item.variants?.length;
   const basePrice = priceOverride ?? item.price;
-  const illustrative = item.image?.startsWith('https://upload.wikimedia.org/');
+  const illustrative =
+    item.imageIllustrative ?? item.image?.startsWith('https://upload.wikimedia.org/');
   const packshot = !!item.drinkForm;
   const [failedImage, setFailedImage] = useState<string>();
   const image = item.image !== failedImage ? item.image : undefined;
