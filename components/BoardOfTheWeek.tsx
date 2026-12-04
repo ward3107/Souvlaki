@@ -74,7 +74,7 @@ export default function BoardOfTheWeek({ lang }: { lang: Language }) {
         'Блюдо недели',
         'Το πιάτο της εβδομάδας'
       )}
-      className="relative overflow-hidden bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 py-20 md:py-28"
+      className="relative overflow-hidden bg-linear-to-b from-slate-950 via-slate-900 to-slate-950 py-20 md:py-28"
     >
       {/* Warm ambient glow */}
       <div
@@ -100,7 +100,7 @@ export default function BoardOfTheWeek({ lang }: { lang: Language }) {
               <img
                 src={special.image_url}
                 alt={title}
-                className="aspect-[4/3] w-full object-cover"
+                className="aspect-4/3 w-full object-cover"
                 loading="lazy"
               />
               {/* subtle inner sheen */}
@@ -110,13 +110,13 @@ export default function BoardOfTheWeek({ lang }: { lang: Language }) {
                 aria-hidden="true"
               />
               {badge && (
-                <span className="absolute start-4 top-4 rounded-full bg-emerald-500/95 px-3 py-1 text-xs font-bold text-white shadow-lg">
+                <span className="absolute inset-s-4 top-4 rounded-full bg-emerald-500/95 px-3 py-1 text-xs font-bold text-white shadow-lg">
                   {badge}
                 </span>
               )}
             </div>
           ) : (
-            <div className="flex aspect-[4/3] w-full items-center justify-center rounded-3xl bg-white/5 text-white/30 ring-1 ring-white/10">
+            <div className="flex aspect-4/3 w-full items-center justify-center rounded-3xl bg-white/5 text-white/30 ring-1 ring-white/10">
               <Sparkles className="h-10 w-10" aria-hidden="true" />
             </div>
           )}
@@ -161,7 +161,7 @@ export default function BoardOfTheWeek({ lang }: { lang: Language }) {
             <button
               type="button"
               onClick={share}
-              className="inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur transition-colors hover:bg-white/20 active:scale-95"
+              className="inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20 active:scale-95"
             >
               <Share2 className="h-4 w-4" aria-hidden="true" />
               {tx(lang, 'שיתוף', 'Share', 'مشاركة', 'Поделиться', 'Κοινοποίηση')}

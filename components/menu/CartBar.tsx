@@ -18,7 +18,7 @@ export default function CartBar({
   const itemWord = count === 1 ? ITEM_LABEL[lang] : ITEMS_LABEL[lang];
   return (
     <div
-      className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-[60] w-[min(92vw,30rem)]"
+      className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-60 w-[min(92vw,30rem)]"
       dir={isRtl ? 'rtl' : 'ltr'}
     >
       <button

@@ -48,7 +48,7 @@ export default function BuiltInEditor({
                       onBlur={(e) => onChangePrice(item.id, e.target.value, item.price)}
                       placeholder={String(item.price)}
                       aria-label={tx(lang, 'מחיר', 'Price', 'السعر', 'Цена', 'Τιμή')}
-                      className="w-20 rounded-lg border border-white/10 bg-slate-800 px-2 py-1.5 text-center text-sm text-white focus:outline-none focus:ring-2 focus:ring-brand-blue-400"
+                      className="w-20 rounded-lg border border-white/10 bg-slate-800 px-2 py-1.5 text-center text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-brand-blue-400"
                     />
                   </label>
                   <button

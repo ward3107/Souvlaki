@@ -22,7 +22,7 @@ export default function Hero({ lang }: HeroProps) {
           />
           <div className="absolute inset-0 z-0 pointer-events-none">
             <div
-              className="absolute -inset-[10%] hero-fog pointer-events-none"
+              className="absolute inset-[-10%] hero-fog pointer-events-none"
               style={{
                 background:
                   'radial-gradient(ellipse at 30% 40%, rgba(255,255,255,0.22), transparent 60%), radial-gradient(ellipse at 70% 60%, rgba(11,95,165,0.20), transparent 55%)',
@@ -31,7 +31,7 @@ export default function Hero({ lang }: HeroProps) {
               }}
             />
             <div
-              className="absolute -inset-[15%] hero-spotlight pointer-events-none"
+              className="absolute inset-[-15%] hero-spotlight pointer-events-none"
               style={{
                 background:
                   'radial-gradient(ellipse 50% 40% at 50% 30%, rgba(255,210,140,0.45), rgba(255,180,90,0.15) 40%, transparent 70%)',

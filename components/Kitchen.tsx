@@ -532,7 +532,7 @@ export default function Kitchen({ lang }: { lang: Language }) {
               onChange={(e) => setNewName(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && startOrder()}
               autoComplete="off"
-              className="w-full rounded-xl bg-slate-800 border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-brand-terracotta-400"
+              className="w-full rounded-xl bg-slate-800 border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-white/30 focus:outline-hidden focus:ring-2 focus:ring-brand-terracotta-400"
               placeholder={tx(
                 lang,
                 'לדוגמה: מוחמד',
@@ -551,7 +551,7 @@ export default function Kitchen({ lang }: { lang: Language }) {
                   key={m}
                   type="button"
                   onClick={() => setNewMin(m)}
-                  className={`min-w-[3rem] rounded-full px-3 py-1.5 text-sm font-semibold transition-colors ${
+                  className={`min-w-12 rounded-full px-3 py-1.5 text-sm font-semibold transition-colors ${
                     newMin === m
                       ? 'bg-brand-terracotta-400 text-white'
                       : 'bg-slate-800 text-white/70 hover:bg-slate-700'

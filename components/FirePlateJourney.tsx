@@ -110,7 +110,7 @@ function StageLayer({
         )}
       </motion.div>
       {/* Cinematic scrim — richens the image and keeps captions legible. */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/40" />
+      <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/35 to-black/40" />
     </motion.div>
   );
 }
@@ -255,7 +255,7 @@ export default function FirePlateJourney({ lang }: Props) {
         {STAGES.map((stage) => (
           <figure
             key={stage.src}
-            className="relative overflow-hidden rounded-2xl bg-black aspect-[4/3]"
+            className="relative overflow-hidden rounded-2xl bg-black aspect-4/3"
           >
             <img
               src={stage.kind === 'video' ? stage.poster : stage.src}
@@ -265,7 +265,7 @@ export default function FirePlateJourney({ lang }: Props) {
               className="absolute inset-0 h-full w-full object-cover"
             />
             <div
-              className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent"
+              className="absolute inset-0 bg-linear-to-t from-black/90 via-black/10 to-transparent"
               aria-hidden="true"
             />
             <figcaption className="absolute inset-x-0 bottom-0 p-6 font-display text-2xl font-semibold text-white">

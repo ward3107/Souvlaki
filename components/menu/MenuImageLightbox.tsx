@@ -49,7 +49,7 @@ export default function MenuImageLightbox({
       role="dialog"
       aria-modal="true"
       aria-label={`${labels.title}: ${name}`}
-      className="fixed inset-0 z-[1000] flex items-center justify-center bg-slate-950/90 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-1000 flex items-center justify-center bg-slate-950/90 p-4 backdrop-blur-xs"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -65,7 +65,7 @@ export default function MenuImageLightbox({
         type="button"
         onClick={onClose}
         aria-label={labels.close}
-        className="absolute end-4 top-4 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white/95 text-slate-900 shadow-lg transition hover:bg-white focus:outline-none focus:ring-2 focus:ring-white"
+        className="absolute inset-e-4 top-4 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white/95 text-slate-900 shadow-lg transition hover:bg-white focus:outline-hidden focus:ring-2 focus:ring-white"
       >
         <X className="h-6 w-6" aria-hidden="true" />
       </button>

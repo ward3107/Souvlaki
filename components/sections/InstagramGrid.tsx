@@ -190,7 +190,7 @@ function PhotoCard({ img, link }: { img: string; link: string }) {
           decoding="async"
           className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
           <div className="absolute bottom-3 left-3 flex items-center gap-2 text-white">
             <Heart className="w-5 h-5 fill-white" />
             <InstagramIcon className="w-5 h-5" />

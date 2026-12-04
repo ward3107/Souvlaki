@@ -1,6 +1,69 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss' source(none);
+
+@source './index.html';
+@source './*.{js,ts,jsx,tsx}';
+@source './components';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-heebo: Heebo, sans-serif;
+  --font-rubik: Rubik, sans-serif;
+  --font-display: Fraunces, Playfair Display, Georgia, serif;
+
+  --color-brand-blue-50: #e8f1f9;
+  --color-brand-blue-100: #c5dcef;
+  --color-brand-blue-200: #8fb9df;
+  --color-brand-blue-300: #5a96cf;
+  --color-brand-blue-400: #2c77bc;
+  --color-brand-blue-500: #0b5fa5;
+  --color-brand-blue-600: #094e89;
+  --color-brand-blue-700: #073d6c;
+  --color-brand-blue-800: #052d50;
+  --color-brand-blue-900: #031d34;
+
+  --color-brand-cream-50: #fdfbf6;
+  --color-brand-cream-100: #faf6ee;
+  --color-brand-cream-200: #f2ead6;
+  --color-brand-cream-300: #e8dcbe;
+  --color-brand-cream-400: #d9c798;
+
+  --color-brand-terracotta-50: #fbefe8;
+  --color-brand-terracotta-100: #f5d7c5;
+  --color-brand-terracotta-200: #eaae8a;
+  --color-brand-terracotta-300: #dd8550;
+  --color-brand-terracotta-400: #c0552b;
+  --color-brand-terracotta-500: #9c4421;
+  --color-brand-terracotta-600: #7a3519;
+
+  --color-brand-ink-50: #f5f5f5;
+  --color-brand-ink-900: #1a1a1a;
+
+  --shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.06);
+  --shadow-lift: 0 8px 24px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-pop: 0 24px 48px rgba(15, 23, 42, 0.16), 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+/* Preserve the previous defaults where templates rely on Tailwind's base styles. */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
 
 /* Respect user's motion preferences */
 @media (prefers-reduced-motion: reduce) {

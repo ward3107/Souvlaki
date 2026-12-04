@@ -22,7 +22,7 @@ export default function GreekKeyThread() {
       <div className="absolute inset-0 rounded-full bg-brand-blue-900/10 dark:bg-white/10" />
       {/* Gold-to-blue fill that grows from the top with scroll progress */}
       <motion.div
-        className="absolute inset-x-0 top-0 h-full origin-top rounded-full bg-gradient-to-b from-[#C79A3A] via-[#C0552B] to-[#0B5FA5]"
+        className="absolute inset-x-0 top-0 h-full origin-top rounded-full bg-linear-to-b from-[#C79A3A] via-[#C0552B] to-[#0B5FA5]"
         style={{ scaleY }}
       />
     </div>

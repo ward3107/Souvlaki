@@ -78,7 +78,7 @@ export default function InstallPrompt({ lang }: { lang: Language }) {
     <>
       {offline && (
         <div
-          className="fixed inset-x-0 top-0 z-[9998] flex items-center justify-center gap-2 bg-slate-800 px-4 py-1.5 text-center text-xs font-medium text-white"
+          className="fixed inset-x-0 top-0 z-9998 flex items-center justify-center gap-2 bg-slate-800 px-4 py-1.5 text-center text-xs font-medium text-white"
           role="status"
           dir={isRtl ? 'rtl' : 'ltr'}
         >
@@ -96,7 +96,7 @@ export default function InstallPrompt({ lang }: { lang: Language }) {
 
       {showInstall && (
         <div
-          className="fixed bottom-4 left-1/2 z-[70] w-[min(92vw,26rem)] -translate-x-1/2 [body.cart-active_&]:hidden"
+          className="fixed bottom-4 left-1/2 z-70 w-[min(92vw,26rem)] -translate-x-1/2 [body.cart-active_&]:hidden"
           dir={isRtl ? 'rtl' : 'ltr'}
         >
           <div className="flex items-center gap-3 rounded-2xl border border-black/5 bg-white p-3 shadow-lift dark:border-white/10 dark:bg-slate-800">

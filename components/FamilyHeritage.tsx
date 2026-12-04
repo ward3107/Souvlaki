@@ -25,7 +25,7 @@ export default function FamilyHeritage({ lang }: { lang: Language }) {
         src="/video/family-recipes.mp4"
         poster="/video/family-recipes-poster.jpg"
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/45 to-black/75" />
+      <div className="absolute inset-0 bg-linear-to-b from-black/70 via-black/45 to-black/75" />
 
       <div className="relative z-10 text-center px-6 max-w-3xl">
         <motion.p

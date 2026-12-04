@@ -84,7 +84,7 @@ const CookieBanner: React.FC<CookieBannerProps> = ({ language }) => {
 
   return (
     <div
-      className={`fixed bottom-0 left-0 right-0 z-[9999] p-3 sm:p-4 ${isRtl ? 'rtl' : 'ltr'}`}
+      className={`fixed bottom-0 left-0 right-0 z-9999 p-3 sm:p-4 ${isRtl ? 'rtl' : 'ltr'}`}
       role="dialog"
       aria-label={tx(
         language,

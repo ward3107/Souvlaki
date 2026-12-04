@@ -93,10 +93,10 @@ export default function OpeningHours({ language = 'en' }: OpeningHoursProps) {
     <div className="relative bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-xl border-2 border-green-200 dark:border-green-900">
       {/* Header */}
       <div className="flex items-center gap-3 mb-6">
-        <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center shadow-lg">
+        <div className="w-12 h-12 bg-linear-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center shadow-lg">
           <Clock className="w-6 h-6 text-white" />
         </div>
-        <h3 className="text-2xl font-bold bg-gradient-to-r from-green-600 to-emerald-600 dark:from-green-400 dark:to-emerald-400 bg-clip-text text-transparent">
+        <h3 className="text-2xl font-bold bg-linear-to-r from-green-600 to-emerald-600 dark:from-green-400 dark:to-emerald-400 bg-clip-text text-transparent">
           {titleText}
         </h3>
       </div>
@@ -111,7 +111,7 @@ export default function OpeningHours({ language = 'en' }: OpeningHoursProps) {
         {isOpen ? (
           // OPEN NOW - Make it POP!
           <div className="flex justify-center">
-            <div className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-green-500 to-emerald-600 text-white font-bold tracking-wider uppercase text-lg rounded-2xl shadow-lg">
+            <div className="inline-flex items-center gap-3 px-8 py-4 bg-linear-to-r from-green-500 to-emerald-600 text-white font-bold tracking-wider uppercase text-lg rounded-2xl shadow-lg">
               <span className="inline-flex h-3 w-3 rounded-full bg-white" aria-hidden="true" />
               <span>{statusText}</span>
             </div>

@@ -84,11 +84,11 @@ export default function CartSheet({
       dir={isRtl ? 'rtl' : 'ltr'}
     >
       <div
-        className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+        className="absolute inset-0 bg-black/50 backdrop-blur-xs"
         onClick={onClose}
         aria-hidden="true"
       />
-      <div className="relative flex max-h-[min(92dvh,48rem)] w-full flex-col rounded-t-2xl bg-white shadow-lift dark:bg-slate-900 md:w-[28rem] md:rounded-2xl">
+      <div className="relative flex max-h-[min(92dvh,48rem)] w-full flex-col rounded-t-2xl bg-white shadow-lift dark:bg-slate-900 md:w-md md:rounded-2xl">
         <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200 dark:border-slate-700">
           <h3 className="font-display text-xl font-semibold text-gray-900 dark:text-white">
             {YOUR_ORDER_LABEL[lang]}
@@ -207,7 +207,7 @@ export default function CartSheet({
               maxLength={80}
               aria-invalid={showNameError || undefined}
               aria-describedby={showNameError ? 'cart-name-error' : undefined}
-              className={`w-full px-4 py-2.5 rounded-xl border bg-white dark:bg-slate-800 text-gray-900 dark:text-white text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-terracotta-300 ${
+              className={`w-full px-4 py-2.5 rounded-xl border bg-white dark:bg-slate-800 text-gray-900 dark:text-white text-sm placeholder:text-gray-400 focus:outline-hidden focus:ring-2 focus:ring-brand-terracotta-300 ${
                 showNameError ? 'border-red-500' : 'border-gray-300 dark:border-slate-600'
               }`}
             />
@@ -227,7 +227,7 @@ export default function CartSheet({
               aria-label={NOTE_LABEL[lang]}
               maxLength={240}
               rows={2}
-              className="w-full resize-none rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-terracotta-300 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+              className="w-full resize-none rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-hidden focus:ring-2 focus:ring-brand-terracotta-300 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
             />
             <div className="flex items-center gap-2">
               <button

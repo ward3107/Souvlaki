@@ -136,7 +136,7 @@ export default function DishForm({
         <select
           value={d.category}
           onChange={(e) => setD((p) => ({ ...p, category: e.target.value }))}
-          className="mb-3 w-full rounded-lg border border-white/10 bg-slate-800 px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-brand-blue-400"
+          className="mb-3 w-full rounded-lg border border-white/10 bg-slate-800 px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-brand-blue-400"
         >
           {CATEGORIES.map((c) => (
             <option key={c.id} value={c.id}>
@@ -166,7 +166,7 @@ export default function DishForm({
           placeholder={
             tx(lang, 'שם המנה', 'Dish name', 'اسم الطبق', 'Название', 'Όνομα') + ` (${editLang})`
           }
-          className="mb-2 w-full rounded-lg border border-white/10 bg-slate-800 px-3 py-2 text-sm text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-brand-blue-400"
+          className="mb-2 w-full rounded-lg border border-white/10 bg-slate-800 px-3 py-2 text-sm text-white placeholder-white/30 focus:outline-hidden focus:ring-2 focus:ring-brand-blue-400"
         />
         <textarea
           value={d.description[editLang]}
@@ -175,7 +175,7 @@ export default function DishForm({
           placeholder={
             tx(lang, 'תיאור', 'Description', 'الوصف', 'Описание', 'Περιγραφή') + ` (${editLang})`
           }
-          className="mb-3 w-full rounded-lg border border-white/10 bg-slate-800 px-3 py-2 text-sm text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-brand-blue-400"
+          className="mb-3 w-full rounded-lg border border-white/10 bg-slate-800 px-3 py-2 text-sm text-white placeholder-white/30 focus:outline-hidden focus:ring-2 focus:ring-brand-blue-400"
         />
 
         {/* Price */}
@@ -187,7 +187,7 @@ export default function DishForm({
           min={0}
           value={d.price}
           onChange={(e) => setD((p) => ({ ...p, price: e.target.value }))}
-          className="mb-3 w-32 rounded-lg border border-white/10 bg-slate-800 px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-brand-blue-400"
+          className="mb-3 w-32 rounded-lg border border-white/10 bg-slate-800 px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-brand-blue-400"
         />
 
         {/* Badges */}

@@ -83,7 +83,7 @@ export default function LocalAdmin({ lang }: { lang: Language }) {
             }}
             onKeyDown={(e) => e.key === 'Enter' && submitPin()}
             placeholder="PIN"
-            className="w-full rounded-xl border border-white/10 bg-slate-800 px-4 py-2.5 text-center text-lg tracking-widest text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-brand-terracotta-400"
+            className="w-full rounded-xl border border-white/10 bg-slate-800 px-4 py-2.5 text-center text-lg tracking-widest text-white placeholder-white/30 focus:outline-hidden focus:ring-2 focus:ring-brand-terracotta-400"
           />
           {pinError && (
             <p className="mt-2 text-sm text-red-400">

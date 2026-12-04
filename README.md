@@ -226,7 +226,7 @@ Souvlaki/
 ├── 📄 constants.ts               # Translations, menu items, FAQs
 ├── 📄 types.ts                   # TypeScript type definitions
 ├── 📄 vite.config.ts             # Vite configuration with plugins
-├── 📄 tailwind.config.js         # Tailwind CSS configuration
+├── 📄 index.css                  # Tailwind theme, sources, and global styles
 ├── 📄 vercel.json                # Vercel deployment config
 └── 📄 package.json               # Dependencies and scripts
 ```

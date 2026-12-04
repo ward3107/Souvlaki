@@ -15,7 +15,7 @@ export default function InstagramCTA({ lang }: Props) {
     <section className="py-16 bg-brand-terracotta-400 relative overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center justify-center w-20 h-20 bg-white/15 backdrop-blur-sm rounded-full mb-6">
+          <div className="inline-flex items-center justify-center w-20 h-20 bg-white/15 backdrop-blur-xs rounded-full mb-6">
             <Camera className="w-10 h-10 text-white" />
           </div>
           <h2 className="font-display text-4xl md:text-5xl font-semibold text-white mb-6 tracking-tight">
@@ -54,7 +54,7 @@ export default function InstagramCTA({ lang }: Props) {
               href={BUSINESS_INFO.social.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-white/15 backdrop-blur-sm text-white rounded-full font-medium border border-white/30 hover:bg-white/25 transition-all duration-300"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-white/15 backdrop-blur-xs text-white rounded-full font-medium border border-white/30 hover:bg-white/25 transition-all duration-300"
             >
               <InstagramIcon className="w-5 h-5" />
               <span>{BUSINESS_INFO.social.instagramHandle}</span>
@@ -133,7 +133,7 @@ function CameraShareButton({ lang }: { lang: Language }) {
         <div
           role="status"
           aria-live="polite"
-          className="mt-2 text-sm text-white/95 bg-black/20 backdrop-blur-sm px-4 py-2 rounded-full"
+          className="mt-2 text-sm text-white/95 bg-black/20 backdrop-blur-xs px-4 py-2 rounded-full"
         >
           {status}
         </div>
@@ -234,7 +234,7 @@ function CameraModal({ lang, onClose, onCapture }: CameraModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] bg-black/95 flex flex-col"
+      className="fixed inset-0 z-100 bg-black/95 flex flex-col"
       role="dialog"
       aria-modal="true"
     >
@@ -242,7 +242,7 @@ function CameraModal({ lang, onClose, onCapture }: CameraModalProps) {
         type="button"
         onClick={onClose}
         aria-label={closeLabel}
-        className="absolute top-4 end-4 z-10 p-3 rounded-full bg-white/15 hover:bg-white/25 text-white transition"
+        className="absolute top-4 inset-e-4 z-10 p-3 rounded-full bg-white/15 hover:bg-white/25 text-white transition"
       >
         <X className="w-6 h-6" />
       </button>

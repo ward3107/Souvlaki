@@ -112,28 +112,28 @@ export default function Footer({ lang, onOpenLegal }: Props) {
           <div className="flex gap-4 flex-wrap justify-center md:justify-end items-center">
             <button
               onClick={() => onOpenLegal('/legal/terms-of-use.md')}
-              className="text-gray-300 hover:text-brand-blue-300 hover:underline transition-all cursor-pointer font-medium px-2 py-1 rounded hover:bg-gray-800/50"
+              className="text-gray-300 hover:text-brand-blue-300 hover:underline transition-all cursor-pointer font-medium px-2 py-1 rounded-sm hover:bg-gray-800/50"
             >
               {t(lang, 'footer_terms')}
             </button>
             <span className="text-gray-600">•</span>
             <button
               onClick={() => onOpenLegal('/legal/privacy-policy.md')}
-              className="text-gray-300 hover:text-brand-blue-300 hover:underline transition-all cursor-pointer font-medium px-2 py-1 rounded hover:bg-gray-800/50"
+              className="text-gray-300 hover:text-brand-blue-300 hover:underline transition-all cursor-pointer font-medium px-2 py-1 rounded-sm hover:bg-gray-800/50"
             >
               {t(lang, 'footer_privacy')}
             </button>
             <span className="text-gray-600">•</span>
             <button
               onClick={() => onOpenLegal('/legal/accessibility-statement.md')}
-              className="text-gray-300 hover:text-brand-blue-300 hover:underline transition-all cursor-pointer font-medium px-2 py-1 rounded hover:bg-gray-800/50"
+              className="text-gray-300 hover:text-brand-blue-300 hover:underline transition-all cursor-pointer font-medium px-2 py-1 rounded-sm hover:bg-gray-800/50"
             >
               {t(lang, 'footer_accessibility')}
             </button>
             <span className="text-gray-600">•</span>
             <button
               onClick={() => window.dispatchEvent(new CustomEvent('openRatingWidget'))}
-              className="text-gray-300 hover:text-brand-blue-300 hover:underline transition-all cursor-pointer font-medium px-2 py-1 rounded hover:bg-gray-800/50"
+              className="text-gray-300 hover:text-brand-blue-300 hover:underline transition-all cursor-pointer font-medium px-2 py-1 rounded-sm hover:bg-gray-800/50"
             >
               {tx(lang, 'דרגו אותנו', 'Rate us', 'قيّمنا', 'Оценить', 'Αξιολογήστε')}
             </button>
