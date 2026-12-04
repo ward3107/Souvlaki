@@ -32,7 +32,7 @@ export default function About({ lang }: Props) {
             <div className="flex-1 space-y-6">
               <h2 className="font-display text-4xl md:text-5xl font-semibold text-gray-900 dark:text-white mb-4 tracking-tight relative inline-block">
                 {t(lang, 'about_title')}
-                <span className="absolute -bottom-2 start-0 w-1/2 h-1 bg-brand-terracotta-400 rounded-full"></span>
+                <span className="absolute -bottom-2 inset-s-0 w-1/2 h-1 bg-brand-terracotta-400 rounded-full"></span>
               </h2>
               <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
                 {t(lang, 'about_content_1')}
@@ -66,7 +66,7 @@ export default function About({ lang }: Props) {
             </div>
             <div className="flex-1 relative">
               <AboutImage />
-              <div className="absolute top-10 -end-6 w-full h-full bg-brand-blue-50 dark:bg-brand-blue-900/20 rounded-2xl -z-0"></div>
+              <div className="absolute top-10 -inset-e-6 w-full h-full bg-brand-blue-50 dark:bg-brand-blue-900/20 rounded-2xl z-0"></div>
             </div>
           </div>
         </Reveal>

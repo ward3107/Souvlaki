@@ -64,7 +64,7 @@ export default function Contact({ lang }: Props) {
                 <a
                   href={BUSINESS_INFO.phone.href}
                   onClick={() => track('click_call', { location: 'contact' })}
-                  className="group flex items-center gap-3 p-4 bg-gradient-to-r from-brand-blue-50 to-brand-blue-100 dark:from-brand-blue-900/20 dark:to-brand-blue-800/20 rounded-xl border-2 border-brand-blue-200 dark:border-brand-blue-800 hover:border-brand-blue-400 transition-all duration-300 hover:scale-[1.02] hover:shadow-lift"
+                  className="group flex items-center gap-3 p-4 bg-linear-to-r from-brand-blue-50 to-brand-blue-100 dark:from-brand-blue-900/20 dark:to-brand-blue-800/20 rounded-xl border-2 border-brand-blue-200 dark:border-brand-blue-800 hover:border-brand-blue-400 transition-all duration-300 hover:scale-[1.02] hover:shadow-lift"
                 >
                   <div className="w-12 h-12 bg-brand-blue-500 rounded-xl flex items-center justify-center text-white shrink-0 group-hover:scale-110 group-hover:rotate-12 transition-transform duration-300">
                     <Phone className="w-6 h-6" />
@@ -91,7 +91,7 @@ export default function Contact({ lang }: Props) {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => track('click_whatsapp', { location: 'contact' })}
-                  className="group flex items-center gap-3 p-4 bg-gradient-to-r from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20 rounded-xl border-2 border-green-200 dark:border-green-800 hover:border-green-400 transition-all duration-300 hover:scale-[1.02] hover:shadow-lift"
+                  className="group flex items-center gap-3 p-4 bg-linear-to-r from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20 rounded-xl border-2 border-green-200 dark:border-green-800 hover:border-green-400 transition-all duration-300 hover:scale-[1.02] hover:shadow-lift"
                 >
                   <div className="w-12 h-12 bg-green-600 rounded-xl flex items-center justify-center text-white shrink-0 group-hover:scale-110 group-hover:rotate-12 transition-transform duration-300">
                     <WhatsAppGlyph />
@@ -117,7 +117,7 @@ export default function Contact({ lang }: Props) {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => track('click_directions', { provider: 'waze' })}
-                  className="group flex items-center gap-3 p-4 bg-gradient-to-r from-brand-terracotta-50 to-brand-terracotta-100 dark:from-brand-terracotta-400/15 dark:to-brand-terracotta-400/20 rounded-xl border-2 border-brand-terracotta-200 dark:border-brand-terracotta-400/40 hover:border-brand-terracotta-400 transition-all duration-300 hover:scale-[1.02] hover:shadow-lift"
+                  className="group flex items-center gap-3 p-4 bg-linear-to-r from-brand-terracotta-50 to-brand-terracotta-100 dark:from-brand-terracotta-400/15 dark:to-brand-terracotta-400/20 rounded-xl border-2 border-brand-terracotta-200 dark:border-brand-terracotta-400/40 hover:border-brand-terracotta-400 transition-all duration-300 hover:scale-[1.02] hover:shadow-lift"
                 >
                   <div className="w-12 h-12 bg-brand-terracotta-400 rounded-xl flex items-center justify-center text-white shrink-0 group-hover:scale-110 group-hover:rotate-12 transition-transform duration-300">
                     <Navigation className="w-6 h-6" />
@@ -164,7 +164,7 @@ export default function Contact({ lang }: Props) {
               className="w-full h-full absolute inset-0 grayscale group-hover:grayscale-0 transition-all duration-700 ease-in-out"
               title="Google Maps Location"
             />
-            <div className="absolute bottom-4 left-4 right-4 p-4 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm rounded-xl opacity-0 group-hover:opacity-100 transition-opacity flex justify-between items-center shadow-lift transform translate-y-2 group-hover:translate-y-0 duration-300">
+            <div className="absolute bottom-4 left-4 right-4 p-4 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xs rounded-xl opacity-0 group-hover:opacity-100 transition-opacity flex justify-between items-center shadow-lift transform translate-y-2 group-hover:translate-y-0 duration-300">
               <div>
                 <p className="font-bold text-gray-900 dark:text-white">Greek Souvlaki</p>
                 <div className="flex text-yellow-500 text-xs">★★★★★ (4.9)</div>

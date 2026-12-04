@@ -38,7 +38,7 @@ export default function Admin({ lang }: { lang: Language }) {
         </p>
         <a
           href="/"
-          className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-white/10 px-5 py-2.5 text-sm font-semibold transition hover:bg-white/15 focus:outline-none focus:ring-2 focus:ring-white"
+          className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-white/10 px-5 py-2.5 text-sm font-semibold transition hover:bg-white/15 focus:outline-hidden focus:ring-2 focus:ring-white"
         >
           {tx(lang, 'חזרה לאתר', 'Back to site', 'العودة للموقع', 'Вернуться на сайт', 'Επιστροφή')}
         </a>

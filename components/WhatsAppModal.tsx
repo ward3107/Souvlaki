@@ -34,7 +34,7 @@ export default function WhatsAppModal({ lang, open, onClose }: WhatsAppModalProp
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[9998] bg-black/50 flex items-end sm:items-center justify-center p-4">
+    <div className="fixed inset-0 z-9998 bg-black/50 flex items-end sm:items-center justify-center p-4">
       <button
         type="button"
         className="absolute inset-0 cursor-default"
@@ -54,7 +54,7 @@ export default function WhatsAppModal({ lang, open, onClose }: WhatsAppModalProp
           'Συνέχεια στο WhatsApp'
         )}
         tabIndex={-1}
-        className={`relative z-10 max-w-sm w-full rounded-2xl shadow-2xl p-6 outline-none ${isRtl ? 'rtl' : 'ltr'}`}
+        className={`relative z-10 max-w-sm w-full rounded-2xl shadow-2xl p-6 outline-hidden ${isRtl ? 'rtl' : 'ltr'}`}
         style={{ backgroundColor: '#1a1a2e', borderTop: '3px solid #F5A623' }}
       >
         <p

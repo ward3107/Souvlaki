@@ -109,7 +109,7 @@ export default function Lightbox({ lang, index, images, onClose, onChange }: Pro
         <X className="w-8 h-8" aria-hidden="true" />
       </button>
 
-      <div className="absolute top-4 left-4 text-white bg-black/50 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-medium">
+      <div className="absolute top-4 left-4 text-white bg-black/50 backdrop-blur-xs px-3 py-1 rounded-full text-sm font-medium">
         {index + 1} / {images.length}
       </div>
 

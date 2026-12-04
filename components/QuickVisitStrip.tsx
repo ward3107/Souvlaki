@@ -9,7 +9,7 @@ import { localizedPublicPath } from '../utils/seo';
 export default function QuickVisitStrip({ lang }: { lang: Language }) {
   const isRtl = isRtlLang(lang);
   const actionClass =
-    'flex min-h-20 flex-col items-center justify-center gap-1.5 rounded-2xl border border-brand-blue-900/10 bg-white px-3 py-4 text-center text-brand-blue-900 shadow-sm transition-colors hover:border-brand-terracotta-300 hover:bg-brand-cream-50 dark:border-white/10 dark:bg-slate-800 dark:text-white';
+    'flex min-h-20 flex-col items-center justify-center gap-1.5 rounded-2xl border border-brand-blue-900/10 bg-white px-3 py-4 text-center text-brand-blue-900 shadow-xs transition-colors hover:border-brand-terracotta-300 hover:bg-brand-cream-50 dark:border-white/10 dark:bg-slate-800 dark:text-white';
 
   return (
     <section

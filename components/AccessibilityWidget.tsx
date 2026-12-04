@@ -126,7 +126,7 @@ const AccessibilityWidget: React.FC<AccessibilityWidgetProps> = ({ language }) =
           reachable (IS 5568) — it collapses to this tab, never disappears. */}
       <button
         onClick={() => setIsOpen(true)}
-        className={`fixed top-1/2 -translate-y-1/2 z-[70] w-8 h-14 bg-brand-blue-500 hover:bg-brand-blue-600 text-white flex items-center justify-center shadow-lg transition-all focus:outline-none focus:ring-4 focus:ring-blue-300 ${
+        className={`fixed top-1/2 -translate-y-1/2 z-70 w-8 h-14 bg-brand-blue-500 hover:bg-brand-blue-600 text-white flex items-center justify-center shadow-lg transition-all focus:outline-hidden focus:ring-4 focus:ring-blue-300 ${
           isRtl ? 'right-0 rounded-l-xl' : 'left-0 rounded-r-xl'
         } ${isOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
         aria-label="Open accessibility menu"
@@ -138,7 +138,7 @@ const AccessibilityWidget: React.FC<AccessibilityWidgetProps> = ({ language }) =
       {/* Full panel */}
       {isOpen && (
         <div
-          className={`fixed top-1/2 -translate-y-1/2 z-[70] w-[calc(100vw-1rem)] max-w-xs sm:w-80 sm:max-w-none bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-gray-200 dark:border-slate-700 p-3 sm:p-4 space-y-3 sm:space-y-4 max-h-[85vh] overflow-y-auto scrollbar-thin ${
+          className={`fixed top-1/2 -translate-y-1/2 z-70 w-[calc(100vw-1rem)] max-w-xs sm:w-80 sm:max-w-none bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-gray-200 dark:border-slate-700 p-3 sm:p-4 space-y-3 sm:space-y-4 max-h-[85vh] overflow-y-auto scrollbar-thin ${
             isRtl ? 'right-2 sm:right-4' : 'left-2 sm:left-4'
           }`}
           role="dialog"
@@ -152,7 +152,7 @@ const AccessibilityWidget: React.FC<AccessibilityWidgetProps> = ({ language }) =
             <div className="flex items-center gap-2">
               <button
                 onClick={reset}
-                className="text-sm text-red-500 hover:text-red-700 flex items-center gap-1 bg-red-50 dark:bg-red-900/20 px-2 py-1 rounded"
+                className="text-sm text-red-500 hover:text-red-700 flex items-center gap-1 bg-red-50 dark:bg-red-900/20 px-2 py-1 rounded-sm"
                 aria-label="Reset all accessibility settings"
               >
                 <RotateCcw className="w-3 h-3" aria-hidden="true" />
@@ -174,14 +174,14 @@ const AccessibilityWidget: React.FC<AccessibilityWidgetProps> = ({ language }) =
             <div className="flex gap-2">
               <button
                 onClick={() => adjustFontSize(-10)}
-                className="flex-1 bg-gray-100 dark:bg-slate-700 p-2 rounded hover:bg-gray-200 dark:hover:bg-slate-600 font-bold text-lg"
+                className="flex-1 bg-gray-100 dark:bg-slate-700 p-2 rounded-sm hover:bg-gray-200 dark:hover:bg-slate-600 font-bold text-lg"
                 aria-label="Decrease text size"
               >
                 A-
               </button>
               <button
                 onClick={() => adjustFontSize(10)}
-                className="flex-1 bg-gray-100 dark:bg-slate-700 p-2 rounded hover:bg-gray-200 dark:hover:bg-slate-600 font-bold text-lg"
+                className="flex-1 bg-gray-100 dark:bg-slate-700 p-2 rounded-sm hover:bg-gray-200 dark:hover:bg-slate-600 font-bold text-lg"
                 aria-label="Increase text size"
               >
                 A+

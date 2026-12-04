@@ -153,7 +153,7 @@ const LegalDocument: React.FC<LegalDocumentProps> = ({ language, documentPath, o
 
   if (loading) {
     return (
-      <div className="fixed inset-0 z-[100] min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-slate-900 dark:to-slate-800 flex items-center justify-center">
+      <div className="fixed inset-0 z-100 min-h-screen bg-linear-to-br from-gray-50 to-gray-100 dark:from-slate-900 dark:to-slate-800 flex items-center justify-center">
         <div className="text-center">
           <div className="relative">
             <div className="animate-spin rounded-full h-16 w-16 border-4 border-gray-200 dark:border-slate-700 border-t-blue-600 mx-auto"></div>
@@ -204,7 +204,7 @@ const LegalDocument: React.FC<LegalDocumentProps> = ({ language, documentPath, o
 
   return (
     <div
-      className={`fixed inset-0 z-[100] min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 overflow-y-auto ${isRtl ? 'rtl' : 'ltr'}`}
+      className={`fixed inset-0 z-100 min-h-screen bg-linear-to-br from-gray-50 via-white to-gray-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 overflow-y-auto ${isRtl ? 'rtl' : 'ltr'}`}
     >
       {/* Animated background decoration */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -213,7 +213,7 @@ const LegalDocument: React.FC<LegalDocumentProps> = ({ language, documentPath, o
       </div>
 
       {/* Header */}
-      <header className="sticky top-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-gray-200 dark:border-slate-700 shadow-sm">
+      <header className="sticky top-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-gray-200 dark:border-slate-700 shadow-xs">
         <div className="container mx-auto px-4 h-20 flex items-center justify-between">
           <button
             onClick={onClose}
@@ -233,7 +233,7 @@ const LegalDocument: React.FC<LegalDocumentProps> = ({ language, documentPath, o
 
           {/* Document Title */}
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl flex items-center justify-center text-white shadow-lg">
+            <div className="w-12 h-12 bg-linear-to-br from-blue-600 to-purple-600 rounded-xl flex items-center justify-center text-white shadow-lg">
               {getDocumentIcon()}
             </div>
             <h1 className="text-xl font-bold text-gray-900 dark:text-white hidden sm:block">
@@ -256,13 +256,13 @@ const LegalDocument: React.FC<LegalDocumentProps> = ({ language, documentPath, o
         {/* Decorative card */}
         <article className="relative bg-white dark:bg-slate-800 rounded-3xl shadow-2xl border border-gray-200 dark:border-slate-700 overflow-hidden">
           {/* Gradient top border */}
-          <div className="h-2 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600"></div>
+          <div className="h-2 bg-linear-to-r from-blue-600 via-purple-600 to-pink-600"></div>
 
           <div className="p-8 md:p-12">
             {/* Fallback Notice */}
             {isFallback && getFallbackNotice() && (
               <div className="mb-8 p-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl flex items-start gap-3">
-                <AlertCircle className="w-5 h-5 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
+                <AlertCircle className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                 <div>
                   <p className="font-semibold text-amber-800 dark:text-amber-300 text-sm">
                     {getFallbackNotice()?.title}
@@ -279,7 +279,7 @@ const LegalDocument: React.FC<LegalDocumentProps> = ({ language, documentPath, o
               components={{
                 h1: ({ node, children, ...props }) => (
                   <h1
-                    className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400 mb-8 pb-6 border-b-2 border-gray-200 dark:border-slate-700"
+                    className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400 mb-8 pb-6 border-b-2 border-gray-200 dark:border-slate-700"
                     {...props}
                   >
                     {children}
@@ -290,7 +290,7 @@ const LegalDocument: React.FC<LegalDocumentProps> = ({ language, documentPath, o
                     className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mt-12 mb-6 flex items-center gap-3"
                     {...props}
                   >
-                    <span className="w-8 h-1 bg-gradient-to-b from-blue-600 to-purple-600 rounded-full"></span>
+                    <span className="w-8 h-1 bg-linear-to-b from-blue-600 to-purple-600 rounded-full"></span>
                     {children}
                   </h2>
                 ),
@@ -325,7 +325,7 @@ const LegalDocument: React.FC<LegalDocumentProps> = ({ language, documentPath, o
                     className="flex items-start gap-3 text-gray-700 dark:text-gray-300 leading-relaxed"
                     {...props}
                   >
-                    <span className="w-2 h-2 bg-gradient-to-b from-blue-600 to-purple-600 rounded-full mt-2 flex-shrink-0"></span>
+                    <span className="w-2 h-2 bg-linear-to-b from-blue-600 to-purple-600 rounded-full mt-2 shrink-0"></span>
                     <span>{children}</span>
                   </li>
                 ),
@@ -350,7 +350,7 @@ const LegalDocument: React.FC<LegalDocumentProps> = ({ language, documentPath, o
                 ),
                 thead: ({ node, children, ...props }) => (
                   <thead
-                    className="bg-gradient-to-r from-blue-600 to-purple-600 text-white"
+                    className="bg-linear-to-r from-blue-600 to-purple-600 text-white"
                     {...props}
                   >
                     {children}
@@ -384,7 +384,7 @@ const LegalDocument: React.FC<LegalDocumentProps> = ({ language, documentPath, o
                 ),
                 blockquote: ({ node, children, ...props }) => (
                   <blockquote
-                    className="border-l-4 border-blue-600 pl-6 py-4 my-6 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-r-xl italic text-gray-700 dark:text-gray-300"
+                    className="border-l-4 border-blue-600 pl-6 py-4 my-6 bg-linear-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-r-xl italic text-gray-700 dark:text-gray-300"
                     {...props}
                   >
                     {children}
@@ -418,14 +418,14 @@ const LegalDocument: React.FC<LegalDocumentProps> = ({ language, documentPath, o
           </div>
 
           {/* Gradient bottom border */}
-          <div className="h-2 bg-gradient-to-r from-pink-600 via-purple-600 to-blue-600"></div>
+          <div className="h-2 bg-linear-to-r from-pink-600 via-purple-600 to-blue-600"></div>
         </article>
 
         {/* Back button at bottom */}
         <div className="mt-12 text-center">
           <button
             onClick={onClose}
-            className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-bold text-lg rounded-2xl transition-all transform hover:scale-105 shadow-xl shadow-blue-600/30"
+            className="inline-flex items-center gap-3 px-8 py-4 bg-linear-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-bold text-lg rounded-2xl transition-all transform hover:scale-105 shadow-xl shadow-blue-600/30"
           >
             <ArrowLeft className="w-5 h-5" />
             <span>

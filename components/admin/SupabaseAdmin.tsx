@@ -138,7 +138,7 @@ export default function SupabaseAdmin({ lang }: { lang: Language }) {
               setAuthError(false);
             }}
             placeholder={tx(lang, 'אימייל', 'Email', 'البريد', 'Email', 'Email')}
-            className="mb-2 w-full rounded-xl border border-white/10 bg-slate-800 px-4 py-2.5 text-sm text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-brand-terracotta-400"
+            className="mb-2 w-full rounded-xl border border-white/10 bg-slate-800 px-4 py-2.5 text-sm text-white placeholder-white/30 focus:outline-hidden focus:ring-2 focus:ring-brand-terracotta-400"
           />
           <input
             type="password"
@@ -150,7 +150,7 @@ export default function SupabaseAdmin({ lang }: { lang: Language }) {
             }}
             onKeyDown={(e) => e.key === 'Enter' && signIn()}
             placeholder={tx(lang, 'סיסמה', 'Password', 'كلمة المرور', 'Пароль', 'Κωδικός')}
-            className="w-full rounded-xl border border-white/10 bg-slate-800 px-4 py-2.5 text-sm text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-brand-terracotta-400"
+            className="w-full rounded-xl border border-white/10 bg-slate-800 px-4 py-2.5 text-sm text-white placeholder-white/30 focus:outline-hidden focus:ring-2 focus:ring-brand-terracotta-400"
           />
           {authError && (
             <p className="mt-2 text-sm text-red-400">

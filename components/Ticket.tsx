@@ -213,7 +213,7 @@ export default function Ticket({ lang }: { lang: Language }) {
           <div className="text-[10px] uppercase tracking-widest text-black/60">
             {tx(lang, 'לקוח', 'Customer', 'الزبون', 'Клиент', 'Πελάτης')}
           </div>
-          <div className="font-bold text-2xl leading-tight mt-0.5 break-words">
+          <div className="font-bold text-2xl leading-tight mt-0.5 wrap-break-word">
             {order.n || '—'}
           </div>
         </div>
@@ -224,7 +224,7 @@ export default function Ticket({ lang }: { lang: Language }) {
           {order.items.map((it, i) => (
             <div key={i} className="flex items-start justify-between gap-2 text-sm">
               <span className="font-bold tabular-nums shrink-0">{it.q}×</span>
-              <span className="flex-1 text-start leading-snug break-words">
+              <span className="flex-1 text-start leading-snug wrap-break-word">
                 {it.n}
                 {it.v ? <span className="text-black/70"> — {it.v}</span> : null}
               </span>
@@ -234,11 +234,11 @@ export default function Ticket({ lang }: { lang: Language }) {
         </div>
 
         {order.note && (
-          <div className="mt-3 rounded border-2 border-black px-2 py-2">
+          <div className="mt-3 rounded-sm border-2 border-black px-2 py-2">
             <div className="text-[10px] font-bold uppercase tracking-widest">
               {tx(lang, 'הערה', 'Note', 'ملاحظة', 'Комментарий', 'Σημείωση')}
             </div>
-            <div className="mt-0.5 whitespace-pre-wrap break-words text-sm font-bold">
+            <div className="mt-0.5 whitespace-pre-wrap wrap-break-word text-sm font-bold">
               {order.note}
             </div>
           </div>

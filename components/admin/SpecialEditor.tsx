@@ -187,7 +187,7 @@ export default function SpecialEditor({ lang }: { lang: Language }) {
           tx(lang, 'כותרת המנה', 'Dish title', 'عنوان الطبق', 'Заголовок', 'Τίτλος') +
           ` (${editLang})`
         }
-        className="mb-2 w-full rounded-lg border border-white/10 bg-slate-800 px-3 py-2 text-sm text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-brand-blue-400"
+        className="mb-2 w-full rounded-lg border border-white/10 bg-slate-800 px-3 py-2 text-sm text-white placeholder-white/30 focus:outline-hidden focus:ring-2 focus:ring-brand-blue-400"
       />
       <textarea
         value={description[editLang]}
@@ -196,7 +196,7 @@ export default function SpecialEditor({ lang }: { lang: Language }) {
         placeholder={
           tx(lang, 'תיאור', 'Description', 'الوصف', 'Описание', 'Περιγραφή') + ` (${editLang})`
         }
-        className="mb-2 w-full rounded-lg border border-white/10 bg-slate-800 px-3 py-2 text-sm text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-brand-blue-400"
+        className="mb-2 w-full rounded-lg border border-white/10 bg-slate-800 px-3 py-2 text-sm text-white placeholder-white/30 focus:outline-hidden focus:ring-2 focus:ring-brand-blue-400"
       />
       <input
         value={badge[editLang]}
@@ -205,7 +205,7 @@ export default function SpecialEditor({ lang }: { lang: Language }) {
           tx(lang, 'תווית (למשל "חדש")', 'Ribbon (e.g. "New")', 'شارة', 'Метка', 'Ετικέτα') +
           ` (${editLang})`
         }
-        className="mb-3 w-full rounded-lg border border-white/10 bg-slate-800 px-3 py-2 text-sm text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-brand-blue-400"
+        className="mb-3 w-full rounded-lg border border-white/10 bg-slate-800 px-3 py-2 text-sm text-white placeholder-white/30 focus:outline-hidden focus:ring-2 focus:ring-brand-blue-400"
       />
 
       <label className="mb-1 block text-xs text-white/50">
@@ -223,7 +223,7 @@ export default function SpecialEditor({ lang }: { lang: Language }) {
         min={0}
         value={price}
         onChange={(e) => setPrice(e.target.value)}
-        className="mb-3 w-32 rounded-lg border border-white/10 bg-slate-800 px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-brand-blue-400"
+        className="mb-3 w-32 rounded-lg border border-white/10 bg-slate-800 px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-brand-blue-400"
       />
 
       {/* Photo */}

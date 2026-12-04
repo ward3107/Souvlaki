@@ -387,7 +387,7 @@ export default function Menu({ language, id = 'menu' }: MenuProps) {
         <div className="mb-4 max-w-2xl mx-auto">
           <div className="relative">
             <Search
-              className="absolute top-1/2 -translate-y-1/2 start-4 w-4 h-4 text-gray-400"
+              className="absolute top-1/2 -translate-y-1/2 inset-s-4 w-4 h-4 text-gray-400"
               aria-hidden="true"
             />
             <input
@@ -396,7 +396,7 @@ export default function Menu({ language, id = 'menu' }: MenuProps) {
               onChange={(e) => setQuery(e.target.value)}
               placeholder={SEARCH_PLACEHOLDER[lang]}
               aria-label={SEARCH_PLACEHOLDER[lang]}
-              className="w-full min-h-12 ps-11 pe-4 py-3 rounded-2xl border border-brand-blue-900/10 dark:border-white/10 bg-white dark:bg-slate-800 text-gray-900 dark:text-white text-base shadow-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-terracotta-300"
+              className="w-full min-h-12 ps-11 pe-4 py-3 rounded-2xl border border-brand-blue-900/10 dark:border-white/10 bg-white dark:bg-slate-800 text-gray-900 dark:text-white text-base shadow-xs placeholder:text-gray-400 focus:outline-hidden focus:ring-2 focus:ring-brand-terracotta-300"
             />
           </div>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
@@ -489,7 +489,7 @@ export default function Menu({ language, id = 'menu' }: MenuProps) {
                 )}
               </div>
               {active.addons && active.addons.length > 0 && (
-                <div className="mt-8 bg-white dark:bg-slate-800 rounded-2xl border border-gray-200/70 dark:border-slate-700 px-6 md:px-8 py-2 shadow-sm">
+                <div className="mt-8 bg-white dark:bg-slate-800 rounded-2xl border border-gray-200/70 dark:border-slate-700 px-6 md:px-8 py-2 shadow-xs">
                   <AddOnsList addons={active.addons} lang={lang} />
                 </div>
               )}
@@ -523,7 +523,7 @@ export default function Menu({ language, id = 'menu' }: MenuProps) {
 
       <div
         data-testid="cart-announcement"
-        className={`pointer-events-none fixed left-1/2 z-[65] w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-full bg-emerald-700 px-4 py-2 text-center text-sm font-semibold text-white shadow-lift transition-all duration-200 bottom-[calc(max(1rem,env(safe-area-inset-bottom))+4.5rem)] ${
+        className={`pointer-events-none fixed left-1/2 z-65 w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-full bg-emerald-700 px-4 py-2 text-center text-sm font-semibold text-white shadow-lift transition-all duration-200 bottom-[calc(max(1rem,env(safe-area-inset-bottom))+4.5rem)] ${
           cartAnnouncement ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'
         }`}
         role="status"

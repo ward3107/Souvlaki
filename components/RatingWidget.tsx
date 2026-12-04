@@ -273,7 +273,7 @@ export default function RatingWidget({ language, isRtl }: RatingWidgetProps) {
   return (
     <>
       {open && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:justify-start p-4 sm:p-6 bg-black/30 backdrop-blur-sm animate-fade-in">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:justify-start p-4 sm:p-6 bg-black/30 backdrop-blur-xs animate-fade-in">
           <button
             type="button"
             className="absolute inset-0 cursor-default"
@@ -348,7 +348,7 @@ export default function RatingWidget({ language, isRtl }: RatingWidgetProps) {
                   onChange={(e) => setComment(e.target.value)}
                   placeholder={tt(language, 'low_placeholder')}
                   rows={4}
-                  className="mt-4 w-full rounded-xl border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-900 px-3 py-2 text-sm text-gray-900 dark:text-gray-100 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-blue-500 focus:border-transparent resize-none"
+                  className="mt-4 w-full rounded-xl border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-900 px-3 py-2 text-sm text-gray-900 dark:text-gray-100 placeholder:text-gray-400 focus:outline-hidden focus:ring-2 focus:ring-brand-blue-500 focus:border-transparent resize-none"
                 />
                 <div className="mt-4 flex gap-2 justify-end">
                   <button

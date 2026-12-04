@@ -331,7 +331,7 @@ const ShareModal: React.FC<ShareModalProps> = ({ lang, open, onClose }) => {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
       <button
         type="button"
         className="absolute inset-0 cursor-default"
@@ -340,7 +340,7 @@ const ShareModal: React.FC<ShareModalProps> = ({ lang, open, onClose }) => {
       />
       <div
         ref={modalRef}
-        className="relative z-10 bg-white dark:bg-slate-800 rounded-2xl shadow-2xl max-w-md w-full p-4 sm:p-6 outline-none max-h-[90vh] overflow-y-auto"
+        className="relative z-10 bg-white dark:bg-slate-800 rounded-2xl shadow-2xl max-w-md w-full p-4 sm:p-6 outline-hidden max-h-[90vh] overflow-y-auto"
         aria-modal="true"
         role="dialog"
         aria-labelledby="share-modal-title"

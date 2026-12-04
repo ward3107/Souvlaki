@@ -131,7 +131,7 @@ export default function Header({ lang, setLang, theme, setTheme }: HeaderProps) 
               <Globe className="w-5 h-5" aria-hidden="true" />
             </button>
             {isLangDropdownOpen && (
-              <div className="absolute top-full end-0 mt-2 w-32 bg-white dark:bg-slate-800 rounded-lg shadow-xl border border-gray-100 dark:border-slate-700 py-2 z-50">
+              <div className="absolute top-full inset-e-0 mt-2 w-32 bg-white dark:bg-slate-800 rounded-lg shadow-xl border border-gray-100 dark:border-slate-700 py-2 z-50">
                 {Object.values(Language).map((l) => (
                   <button
                     key={l}

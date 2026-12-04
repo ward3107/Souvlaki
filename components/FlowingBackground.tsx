@@ -64,7 +64,7 @@ export default function FlowingBackground({
       {/* Outer layer owns the vertical scroll-parallax (framer sets transform). */}
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-y-[10%] inset-x-0 overflow-hidden"
+        className="pointer-events-none absolute inset-y-[-10%] inset-x-0 overflow-hidden"
         style={{ y, opacity }}
       >
         {/* Inner layer flows horizontally via a compositor-friendly transform
