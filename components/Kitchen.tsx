@@ -486,8 +486,7 @@ export default function Kitchen({ lang }: { lang: Language }) {
               {tx(lang, 'היום', 'Today', 'اليوم', 'Сегодня', 'Σήμερα')}
             </span>
             <span className="font-semibold">
-              {todayStats.count}{' '}
-              {tx(lang, 'הושלמו', 'served', 'قُدِّمت', 'подано', 'σερβιρίστηκαν')}
+              {todayStats.count} {tx(lang, 'הושלמו', 'served', 'قُدِّمت', 'подано', 'σερβιρίστηκαν')}
             </span>
             <span className="text-white/25">·</span>
             <span className="text-white/50">
