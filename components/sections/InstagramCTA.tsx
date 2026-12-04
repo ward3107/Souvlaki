@@ -233,11 +233,7 @@ function CameraModal({ lang, onClose, onCapture }: CameraModalProps) {
   };
 
   return (
-    <div
-      className="fixed inset-0 z-100 bg-black/95 flex flex-col"
-      role="dialog"
-      aria-modal="true"
-    >
+    <div className="fixed inset-0 z-100 bg-black/95 flex flex-col" role="dialog" aria-modal="true">
       <button
         type="button"
         onClick={onClose}
