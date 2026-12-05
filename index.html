@@ -327,14 +327,21 @@
     <link rel="preconnect" href="https://maps.google.com" crossorigin />
 
     <!-- Preload critical resources -->
-    <link rel="preload" href="/gallery/hero-bg-1280w.webp" as="image" fetchpriority="high" />
+    <link
+      id="home-hero-preload"
+      rel="preload"
+      as="image"
+      imagesrcset="/gallery/souvlaki-pita.webp 640w, /gallery/souvlaki-pita-large.webp 1280w"
+      imagesizes="(max-width: 767px) calc(100vw - 28px), (max-width: 1308px) 55vw, 700px"
+      fetchpriority="high"
+    />
     <link rel="preload" href="/favicon.png" as="image" />
 
     <!-- Google Fonts with font-display: optional to prevent CLS -->
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&family=Rubik:wght@400;500;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&display=optional"
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&family=Rubik:wght@400;500;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&display=optional"
       rel="stylesheet"
     />
 

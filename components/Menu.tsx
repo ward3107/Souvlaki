@@ -38,6 +38,7 @@ import MenuCard from './menu/MenuCard';
 import CartBar from './menu/CartBar';
 import CartSheet from './menu/CartSheet';
 import AddOnsList from './menu/AddOnsList';
+import './menu/aegean-menu.css';
 
 interface MenuProps {
   language: Language;
@@ -45,7 +46,12 @@ interface MenuProps {
 }
 
 export default function Menu({ language, id = 'menu' }: MenuProps) {
-  const [activeId, setActiveId] = useState<string>(MENU_CATEGORIES[0].id);
+  const [activeId, setActiveId] = useState(() => {
+    const requested = new URLSearchParams(window.location.search).get('category');
+    return (
+      MENU_CATEGORIES.find((category) => category.id === requested)?.id ?? MENU_CATEGORIES[0].id
+    );
+  });
   const [cart, setCart] = useState<CartLine[]>(() => loadCart());
   const [cartOpen, setCartOpen] = useState(false);
   const [customerName, setCustomerName] = useState('');
@@ -369,9 +375,9 @@ export default function Menu({ language, id = 'menu' }: MenuProps) {
     : active.items.map((item) => ({ item, category: active }));
 
   return (
-    <section id={id} className="menu-page" dir={isRtl ? 'rtl' : 'ltr'}>
+    <section id={id} className="menu-page menu-page--aegean" dir={isRtl ? 'rtl' : 'ltr'}>
       <div className="menu-page-inner">
-        <header className="menu-hero">
+        <div className="menu-hero">
           <div className="menu-hero-heading">
             <h2 className="menu-hero-title font-display">{titles.title}</h2>
             <p>{titles.subtitle}</p>
@@ -386,7 +392,7 @@ export default function Menu({ language, id = 'menu' }: MenuProps) {
               aria-label={SEARCH_PLACEHOLDER[lang]}
             />
           </div>
-        </header>
+        </div>
 
         <div className="menu-workspace">
           {!isFiltering && (
@@ -479,7 +485,7 @@ export default function Menu({ language, id = 'menu' }: MenuProps) {
 
       <div
         data-testid="cart-announcement"
-        className={`pointer-events-none fixed left-1/2 z-[65] w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-full bg-emerald-700 px-4 py-2 text-center text-sm font-semibold text-white shadow-lift transition-all duration-200 bottom-[calc(max(1rem,env(safe-area-inset-bottom))+4.5rem)] ${
+        className={`menu-order-announcement pointer-events-none fixed left-1/2 z-[65] w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-full px-4 py-2 text-center text-sm font-semibold text-white shadow-lift transition-all duration-200 bottom-[calc(max(1rem,env(safe-area-inset-bottom))+4.5rem)] ${
           cartAnnouncement ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'
         }`}
         role="status"

@@ -1,0 +1,233 @@
+.souvlaki-site {
+  --site-ink: #101e36;
+  --site-secondary: #475a75;
+  --site-surface: #fff;
+  --site-background: #f7faff;
+  --site-line: #dce7f4;
+  --site-accent: #0754c7;
+  --site-accent-hover: #0648ab;
+  --site-card-shadow: 0 1px 2px #162e5510, 0 10px 28px #162e550d;
+  min-height: 100vh;
+  background: var(--site-background);
+  color: var(--site-ink);
+}
+
+.dark .souvlaki-site {
+  --site-ink: #f3f7ff;
+  --site-secondary: #bdcbe0;
+  --site-surface: #18253a;
+  --site-background: #0f172a;
+  --site-line: #2b3d56;
+  --site-accent: #2067d0;
+  --site-accent-hover: #1759be;
+  --site-card-shadow: 0 2px 3px #0003, 0 10px 26px #0002;
+}
+
+.souvlaki-home-intro {
+  background: linear-gradient(180deg, var(--site-background), var(--site-surface) 170px);
+}
+
+.home-shell {
+  width: min(1280px, calc(100% - 28px));
+  margin-inline: auto;
+}
+
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 3rem);
+  padding-block: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.home-hero-copy {
+  text-align: center;
+}
+
+.home-hero h1,
+.home-featured h2,
+.home-dish h3 {
+  font-family: Heebo, Rubik, Arial, sans-serif;
+}
+
+.home-hero h1 {
+  font-size: clamp(2.5625rem, 5.2vw, 5rem);
+  line-height: 1.04;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.home-hero p {
+  margin-top: 0.5rem;
+  color: var(--site-secondary);
+  font-size: clamp(1.2rem, 2.45vw, 2rem);
+  font-weight: 500;
+}
+
+.home-menu-button {
+  display: inline-grid;
+  min-height: 3.25rem;
+  min-width: min(14rem, 100%);
+  margin-top: clamp(1rem, 2vw, 1.75rem);
+  place-items: center;
+  border-radius: 999px;
+  background: var(--site-accent);
+  box-shadow: 0 3px 6px #063c951c;
+  padding: 0.55rem 1.5rem;
+  color: #fff;
+  font-size: clamp(1.125rem, 1.6vw, 1.4rem);
+  font-weight: 750;
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.home-menu-button:hover,
+.souvlaki-whatsapp:hover {
+  background: var(--site-accent-hover);
+}
+
+.home-menu-button:focus-visible,
+.home-dish:focus-visible,
+.souvlaki-whatsapp:focus-visible {
+  outline: 3px solid var(--site-accent);
+  outline-offset: 3px;
+}
+
+.home-hero-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.69;
+  object-fit: cover;
+  object-position: center 60%;
+  border-radius: clamp(1rem, 1.7vw, 1.6rem);
+  background: var(--site-background);
+  box-shadow: var(--site-card-shadow);
+}
+
+.home-featured {
+  padding-block: clamp(1.1rem, 2.8vw, 1.95rem) clamp(2rem, 5vw, 4rem);
+  border-top: 1px solid var(--site-line);
+}
+
+.home-featured h2 {
+  margin-bottom: clamp(0.7rem, 1.65vw, 1.15rem);
+  font-size: clamp(1.625rem, 3.25vw, 2.75rem);
+  line-height: 1.14;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.home-featured-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+
+.home-dish {
+  display: grid;
+  min-width: 0;
+  overflow: hidden;
+  padding: 5px;
+  border: 1px solid var(--site-line);
+  border-radius: clamp(1rem, 1.6vw, 1.35rem);
+  background: var(--site-surface);
+  box-shadow: var(--site-card-shadow);
+  transition:
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.home-dish:hover {
+  border-color: color-mix(in srgb, var(--site-accent) 36%, var(--site-line));
+  box-shadow:
+    0 2px 4px #162e5512,
+    0 12px 28px #162e551a;
+}
+
+.home-dish img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.13;
+  object-fit: cover;
+  object-position: center 52%;
+  border-radius: calc(clamp(1rem, 1.6vw, 1.35rem) - 6px);
+  background: var(--site-background);
+}
+
+.home-dish-copy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  min-width: 0;
+  padding: 0.7rem 0.7rem 0.4rem;
+}
+
+.home-dish h3 {
+  font-size: clamp(1rem, 2vw, 1.525rem);
+  line-height: 1.15;
+  font-weight: 780;
+}
+
+.home-dish-price {
+  flex: none;
+  color: var(--site-secondary);
+  font-size: clamp(0.9rem, 1.35vw, 1.15rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.souvlaki-whatsapp {
+  background: var(--site-accent);
+  box-shadow:
+    0 2px 5px #05255720,
+    0 8px 20px #05255720;
+}
+
+@media (max-width: 767px) {
+  .home-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 1.35rem 1rem;
+  }
+
+  .home-hero h1 {
+    font-size: clamp(2.25rem, 9.6vw, 3.8rem);
+  }
+
+  .home-menu-button {
+    min-height: 2.875rem;
+    min-width: min(14rem, 75%);
+  }
+
+  .home-hero-photo {
+    aspect-ratio: 1.66;
+  }
+
+  .home-featured-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
+  }
+
+  .home-dish {
+    grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.02fr);
+    min-height: 5.75rem;
+  }
+
+  .home-dish img {
+    height: 100%;
+    max-height: 8rem;
+    aspect-ratio: 1.58;
+  }
+
+  .home-dish-copy {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.4rem 0.8rem;
+  }
+}

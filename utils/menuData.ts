@@ -173,7 +173,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
     items: [
       {
         id: 'pita-souvlaki',
-        image: '/gallery/IMG-20251205-WA0032-400.webp',
+        image: '/gallery/souvlaki-pita.webp',
         name: {
           en: 'Souvlaki Pita',
           he: 'פיתה סובלאקי',
@@ -234,7 +234,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'plate-gyros',
-        image: '/gallery/IMG-20251205-WA0035-400.webp',
+        image: '/gallery/gyros-plate.webp',
         name: {
           en: 'Gyros Plate',
           he: 'צלחת גירוס',

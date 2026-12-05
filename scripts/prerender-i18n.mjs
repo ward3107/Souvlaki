@@ -353,6 +353,7 @@ function buildPage(shell, lang, page) {
       /\s*<script id="faq-schema" type="application\/ld\+json">[\s\S]*?<\/script>/,
       ''
     );
+    html = html.replace(/\s*<link\s+id="home-hero-preload"[^>]*>/, '');
   }
   const pageSchemas =
     `<script id="webpage-schema" type="application/ld+json">${webPageSchema(c, lang, page, url)}</script>` +
