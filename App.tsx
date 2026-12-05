@@ -79,7 +79,7 @@ const GALLERY_IMAGES = [
   '/gallery/IMG-20251205-WA0052-400.webp',
   '/gallery/IMG-20251205-WA0053-400.webp',
   '/gallery/IMG-20251205-WA0054-400.webp',
-  '/gallery/IMG-20251205-WA0055-400.webp',
+  '/gallery/terrace-diners.jpg',
   '/gallery/IMG-20251205-WA0056-400.webp',
   '/gallery/IMG-20251205-WA0057-400.webp',
   '/gallery/IMG-20251205-WA0058-400.webp',
