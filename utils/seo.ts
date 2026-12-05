@@ -19,27 +19,27 @@ export const MENU_SEO: Record<Language, { title: string; description: string }> 
   [Language.EN]: {
     title: 'Greek Souvlaki Menu | Kafr Yasif',
     description:
-      'View the Greek Souvlaki Kafr Yasif menu: pita souvlaki from ₪30, gyros, platters, salads, vegan and gluten-free options. Order via WhatsApp.',
+      'View the Greek Souvlaki Kafr Yasif menu: pita souvlaki from ₪30, gyros, platters, salads, and vegan options. Order via WhatsApp.',
   },
   [Language.HE]: {
     title: 'תפריט סובלאקי יווני | כפר יאסיף',
     description:
-      'צפו בתפריט סובלאקי יווני כפר יאסיף: סובלאקי בפיתה החל מ־30 ₪, גירוס, מגשים, סלטים ואפשרויות טבעוניות וללא גלוטן. הזמנה בוואטסאפ.',
+      'צפו בתפריט סובלאקי יווני כפר יאסיף: סובלאקי בפיתה החל מ־30 ₪, גירוס, מגשים, סלטים ואפשרויות טבעוניות. הזמנה בוואטסאפ.',
   },
   [Language.AR]: {
     title: 'قائمة سوفلاكي يوناني | كفر ياسيف',
     description:
-      'تصفّحوا قائمة سوفلاكي يوناني كفر ياسيف: سوفلاكي في بيتا من 30 شيكل، جيروس، صوانٍ، سلطات وخيارات نباتية وخالية من الغلوتين. الطلب عبر واتساب.',
+      'تصفّحوا قائمة سوفلاكي يوناني كفر ياسيف: سوفلاكي في بيتا من 30 شيكل، جيروس، صوانٍ، سلطات وخيارات نباتية. الطلب عبر واتساب.',
   },
   [Language.RU]: {
     title: 'Меню Greek Souvlaki | Кафр-Ясиф',
     description:
-      'Меню Greek Souvlaki в Кафр-Ясифе: сувлаки в пите от ₪30, гирос, блюда на компанию, салаты, веганские и безглютеновые варианты. Заказ в WhatsApp.',
+      'Меню Greek Souvlaki в Кафр-Ясифе: сувлаки в пите от ₪30, гирос, блюда на компанию, салаты и веганские варианты. Заказ в WhatsApp.',
   },
   [Language.EL]: {
     title: 'Μενού Greek Souvlaki | Καφρ Γιασίφ',
     description:
-      'Δείτε το μενού του Greek Souvlaki στο Καφρ Γιασίφ: σουβλάκι σε πίτα από ₪30, γύρος, ποικιλίες, σαλάτες, βίγκαν και χωρίς γλουτένη επιλογές. Παραγγελία στο WhatsApp.',
+      'Δείτε το μενού του Greek Souvlaki στο Καφρ Γιασίφ: σουβλάκι σε πίτα από ₪30, γύρος, ποικιλίες, σαλάτες και βίγκαν επιλογές. Παραγγελία στο WhatsApp.',
   },
 };
 

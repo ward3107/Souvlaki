@@ -93,7 +93,8 @@ describe('customer-facing content quality', () => {
       expect(byId(id)?.price, id).toBe(price);
     }
 
-    expect(items.some((item) => item.id === 'laffa-gf')).toBe(false);
+    expect(byId('laffa-gf')).toBeUndefined();
+    expect(byId('pita-gf')).toBeUndefined();
     expect(MENU_CATEGORIES.find((category) => category.id === 'plates')?.items).toContainEqual(
       byId('laffa-kebab')
     );
@@ -148,7 +149,6 @@ describe('customer-facing content quality', () => {
     const items = MENU_CATEGORIES.flatMap((category) => category.items);
     const byId = (id: string) => items.find((item) => item.id === id);
 
-    expect(byId('pita-gf')?.image).toBeUndefined();
     expect(byId('pizza-small')?.image).toBeUndefined();
     expect(byId('pizza-large')?.image).toBeUndefined();
     expect(byId('greek-salad')?.image).toBeUndefined();

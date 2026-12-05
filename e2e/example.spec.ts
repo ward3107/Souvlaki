@@ -100,7 +100,7 @@ test.describe('Greek Souvlaki Website', () => {
     });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/he/menu');
-    const card = page.getByTestId('menu-item-pita-gf');
+    const card = page.getByTestId('menu-item-pita-souvlaki');
     const front = card.locator('.menu-dish-open');
     const back = card.locator('.menu-dish-back');
     await page.setViewportSize({ width: 390, height: 667 });
@@ -114,7 +114,7 @@ test.describe('Greek Souvlaki Website', () => {
       await page.setViewportSize(viewport);
       await expect(card).toHaveAttribute('data-flipped', 'true');
       await expect(page.getByRole('dialog')).toHaveCount(0);
-      await expect(back.locator('.menu-dish-variant')).toHaveCount(7);
+      await expect(back.locator('.menu-dish-variant')).toHaveCount(6);
       // WebKit rounds the intersection of transformed text to fractional device pixels.
       await expect(back.getByText('תוספת שיפוד נוסף')).toBeInViewport({ ratio: 0.999 });
       await expect
@@ -142,7 +142,7 @@ test.describe('Greek Souvlaki Website', () => {
     await expect(card).toHaveAttribute('data-flipped', 'false');
     await front.press('Enter');
     await back.locator('.menu-dish-variant').last().click();
-    await expect(page.getByTestId('cart-announcement')).toContainText('סטייק');
+    await expect(page.getByTestId('cart-announcement')).toContainText('נקניקיות');
   });
 
   test('localized menu routes keep their language and page identity', async ({ page }) => {

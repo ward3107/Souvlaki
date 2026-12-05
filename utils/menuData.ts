@@ -165,45 +165,6 @@ const PLATE_VARIANTS: Variant[] = [
   },
 ];
 
-const GLUTEN_FREE_PITA_VARIANTS: Variant[] = [
-  {
-    id: 'chicken',
-    label: { en: 'Chicken', he: 'עוף', ar: 'دجاج', ru: 'Курица', el: 'Κοτόπουλο' },
-  },
-  {
-    id: 'white-meat',
-    label: { en: 'White meat', he: 'בשר לבן', ar: 'لحم أبيض', ru: 'Белое мясо', el: 'Λευκό κρέας' },
-  },
-  {
-    id: 'kebab',
-    label: {
-      en: 'Lamb kebab',
-      he: 'קבב טלה',
-      ar: 'كباب لحم ضأن',
-      ru: 'Кебаб из ягнёнка',
-      el: 'Κεμπάπ αρνί',
-    },
-  },
-  {
-    id: 'sausage',
-    label: { en: 'Sausage', he: 'נקניקיות', ar: 'سجق', ru: 'Сосиски', el: 'Λουκάνικα' },
-  },
-  {
-    id: 'vegan',
-    label: { en: 'Vegan', he: 'טבעוני', ar: 'نباتي بالكامل', ru: 'Веган', el: 'Βίγκαν' },
-  },
-  {
-    id: 'gyros',
-    label: { en: 'Gyros', he: 'גירוס', ar: 'غيروس', ru: 'Гирос', el: 'Γύρος' },
-    extra: 5,
-  },
-  {
-    id: 'steak',
-    label: { en: 'Steak', he: 'סטייק', ar: 'ستيك', ru: 'Стейк', el: 'Μπριζόλα' },
-    extra: 5,
-  },
-];
-
 export const MENU_CATEGORIES: MenuCategory[] = [
   {
     id: 'pita',
@@ -230,26 +191,6 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         price: 30,
         badges: ['popular'],
         variants: PITA_VARIANTS,
-      },
-      {
-        id: 'pita-gf',
-        name: {
-          en: 'Souvlaki Pita — Gluten-Free',
-          he: 'פיתה סובלאקי ללא גלוטן',
-          ar: 'بيتا سوفلاكي خالية من الغلوتين',
-          ru: 'Пита сувлаки без глютена',
-          el: 'Πίτα σουβλάκι χωρίς γλουτένη',
-        },
-        description: {
-          en: 'Gluten-free pita with skewer of choice, house tzatziki or spicy, fresh vegetables and chips.',
-          he: 'פיתה ללא גלוטן עם שיפוד לבחירה, צזיקי או חריף, ירקות טריים וצ׳יפס.',
-          ar: 'بيتا خالية من الغلوتين مع سيخ حسب الاختيار، تزاتزيكي أو حار، خضروات طازجة وبطاطس.',
-          ru: 'Пита без глютена с шашлыком на выбор, дзадзики или острый соус, свежие овощи и чипсы.',
-          el: 'Πίτα χωρίς γλουτένη με σουβλάκι επιλογής, τζατζίκι ή καυτερό, φρέσκα λαχανικά και πατάτες.',
-        },
-        price: 40,
-        badges: ['gf'],
-        variants: GLUTEN_FREE_PITA_VARIANTS,
       },
     ],
     addons: [
