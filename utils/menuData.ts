@@ -529,13 +529,13 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'water',
         drinkForm: 'bottle',
-        image: '/beverages/water-evian-500.webp',
+        image: '/beverages/water-mei-eden-500.webp',
         imageIllustrative: true,
         imageCredit: {
-          author: 'James Tamim',
-          url: 'https://commons.wikimedia.org/wiki/File:Evian_Bottle.jpg',
-          license: 'CC BY-SA 4.0',
-          licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+          author: 'lanskaya / Open Food Facts',
+          url: 'https://world.openfoodfacts.org/product/7290000688077',
+          license: 'CC BY-SA 3.0 · background edited',
+          licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
         },
         name: {
           en: 'Mineral Water',
@@ -664,12 +664,12 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'wine-bottle',
         drinkForm: 'bottle',
-        image: '/beverages/wine-bottle-studio.webp',
+        image: '/beverages/wine-bottle-no-label.webp',
         imageIllustrative: true,
         imageCredit: {
           author: 'Viña Pedrosa – Bodegas Hnos. Pérez Pascuas',
           url: 'https://commons.wikimedia.org/wiki/File:Cepa_Gavil%C3%A1n_Crianza.jpg',
-          license: 'CC BY-SA 4.0',
+          license: 'CC BY-SA 4.0 · front label removed',
           licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
         },
         name: {

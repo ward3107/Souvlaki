@@ -11,11 +11,10 @@ the enlarged view. Mark example servings and unconfirmed brands as illustrative.
 - Whisky glass: [A Glass of Whiskey on the Rocks](https://commons.wikimedia.org/wiki/File:A_Glass_of_Whiskey_on_the_Rocks.jpg), Benjamin Thompson, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Illustrative serving for Black Label.
 - Ouzo: [Plomari 700 mL](https://world.openfoodfacts.org/product/5202413007019), [product photo 6](https://images.openfoodfacts.org/images/products/520/241/300/7019/6.jpg), prepperapp / Open Food Facts, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Illustrative Greek ouzo on white.
 - Wine glass: [Glass wine white background](https://commons.wikimedia.org/wiki/File:Glass_wine_white_background.jpg), Paolo Neo, public domain.
-- Wine bottle: [Cepa Gavilán Crianza](https://commons.wikimedia.org/wiki/File:Cepa_Gavil%C3%A1n_Crianza.jpg), Viña Pedrosa – Bodegas Hnos. Pérez Pascuas, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Illustrative house wine bottle.
-- Water: [Evian bottle 500 mL](https://commons.wikimedia.org/wiki/File:Evian_Bottle.jpg), James Tamim, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). A labelled small bottle, illustrative.
+- Wine bottle: [Cepa Gavilán Crianza](https://commons.wikimedia.org/wiki/File:Cepa_Gavil%C3%A1n_Crianza.jpg), Viña Pedrosa – Bodegas Hnos. Pérez Pascuas, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The front label was removed with ImageGen for the illustrative house wine photo. The adapted photo uses the same license.
+- Water: [Mei Eden 500 mL](https://world.openfoodfacts.org/product/7290000688077), [product photo 7](https://images.openfoodfacts.org/images/products/729/000/068/8077/7.jpg), lanskaya / Open Food Facts, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The background of the illustrative photo was edited with ImageGen. The adapted photo uses the same license.
 
-Local copies in `public/beverages` were resized and encoded as WebP. The source composition
-was retained.
+Local copies in `public/beverages` were resized and encoded as WebP.
 
 The Black Label products are shown as text while studio photos are pending. The distributor's
 [700 mL photo](https://cbcsales.co.il/wp-content/uploads/2025/03/5000267024202.png) and
