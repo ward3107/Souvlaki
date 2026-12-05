@@ -162,7 +162,7 @@ export default function MenuCard({
                     decoding="async"
                     referrerPolicy="no-referrer"
                     className={`w-full h-full ${
-                      packshot ? 'menu-dish-product-image' : 'object-cover'
+                      packshot ? 'menu-dish-product-image' : 'menu-dish-food-image object-cover'
                     } ${soldOut ? 'grayscale opacity-60' : ''}`}
                   />
                 ) : (

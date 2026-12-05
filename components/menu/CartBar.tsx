@@ -24,7 +24,7 @@ export default function CartBar({
       <button
         type="button"
         onClick={onOpen}
-        className="w-full min-h-14 flex items-center justify-between gap-3 px-5 py-3 rounded-2xl border border-white/15 bg-brand-blue-800 hover:bg-brand-blue-700 text-white shadow-lift transition-colors active:scale-[0.99]"
+        className="menu-order-button w-full min-h-14 flex items-center justify-between gap-3 px-5 py-3 rounded-2xl border border-white/15 text-white shadow-lift transition-colors active:scale-[0.99]"
       >
         <span className="inline-flex items-center gap-2">
           <ShoppingBag className="w-5 h-5" aria-hidden="true" />

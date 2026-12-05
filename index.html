@@ -327,7 +327,14 @@
     <link rel="preconnect" href="https://maps.google.com" crossorigin />
 
     <!-- Preload critical resources -->
-    <link rel="preload" href="/gallery/hero-bg-1280w.webp" as="image" fetchpriority="high" />
+    <link
+      id="home-hero-preload"
+      rel="preload"
+      as="image"
+      imagesrcset="/gallery/souvlaki-pita.webp 640w, /gallery/souvlaki-pita-large.webp 1280w"
+      imagesizes="(max-width: 767px) calc(100vw - 28px), (max-width: 1308px) 55vw, 700px"
+      fetchpriority="high"
+    />
     <link rel="preload" href="/favicon.png" as="image" />
 
     <!-- Google Fonts with font-display: optional to prevent CLS -->
