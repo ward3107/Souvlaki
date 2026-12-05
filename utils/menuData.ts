@@ -664,6 +664,14 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'wine-bottle',
         drinkForm: 'bottle',
+        image: '/beverages/wine-bottle-studio.webp',
+        imageIllustrative: true,
+        imageCredit: {
+          author: 'Viña Pedrosa – Bodegas Hnos. Pérez Pascuas',
+          url: 'https://commons.wikimedia.org/wiki/File:Cepa_Gavil%C3%A1n_Crianza.jpg',
+          license: 'CC BY-SA 4.0',
+          licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        },
         name: {
           en: 'Wine — Bottle',
           he: 'בקבוק יין',
