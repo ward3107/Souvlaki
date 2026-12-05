@@ -72,7 +72,6 @@ describe('customer-facing content quality', () => {
       'pizza-large': 110,
       'greek-salad': 50,
       'laffa-kebab': 55,
-      'laffa-gf': 55,
       'pita-pack': 25,
       'soft-drinks': 10,
       water: 5,
@@ -94,6 +93,11 @@ describe('customer-facing content quality', () => {
       expect(byId(id)?.price, id).toBe(price);
     }
 
+    expect(items.some((item) => item.id === 'laffa-gf')).toBe(false);
+    expect(MENU_CATEGORIES.find((category) => category.id === 'plates')?.items).toContainEqual(
+      byId('laffa-kebab')
+    );
+
     const variantPrices = (id: string) => {
       const item = byId(id);
       return Object.fromEntries(
@@ -114,7 +118,7 @@ describe('customer-facing content quality', () => {
       kebab: 60,
       'white-meat': 60,
       vegan: 55,
-      sausage: 65,
+      sausage: 50,
     });
   });
 
