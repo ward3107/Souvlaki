@@ -13,8 +13,8 @@ the enlarged view. Mark example servings and unconfirmed brands as illustrative.
 - Wine glass: [Glass wine white background](https://commons.wikimedia.org/wiki/File:Glass_wine_white_background.jpg), Paolo Neo, public domain.
 - Wine bottle: [Cepa Gavilán Crianza](https://commons.wikimedia.org/wiki/File:Cepa_Gavil%C3%A1n_Crianza.jpg), Viña Pedrosa – Bodegas Hnos. Pérez Pascuas, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The front label was removed with ImageGen for the illustrative house wine photo. The adapted photo uses the same license.
 - Water: [Mei Eden 500 mL](https://world.openfoodfacts.org/product/7290000688077), [product photo 7](https://images.openfoodfacts.org/images/products/729/000/068/8077/7.jpg), lanskaya / Open Food Facts, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The background of the illustrative photo was edited with ImageGen. The adapted photo uses the same license.
-- Black Label 700 mL and 1 L: CBC Israel [700 mL photo](https://cbcsales.co.il/wp-content/uploads/2025/03/5000267024202.png) and [1 L photo](https://cbcsales.co.il/wp-content/uploads/2025/03/5000267023601.png). Supplier product photos with existing transparency.
-- Large ouzo: [Plomari 1 L](https://www.weinundbar.de/de/product/402102), Weinundbar. Illustrative product photo with its background removed using ImageGen. The menu's large-bottle volume remains unspecified.
+- Black Label 200 mL and 700 mL: [Gopuff 200 mL bottle](https://www.gopuff.com/p/johnnie-walker-black-label-200ml-80-proof/p11970) and [CBC Israel 700 mL bottle](https://cbcsales.co.il/wp-content/uploads/2025/03/5000267024202.png). Supplier photos with original transparency.
+- Ouzo 200 mL: [Plomari 200 mL](https://www.greekflavours.com/products/ouzo-plomari-40-vol-200ml-arvanitis), Greek Flavours. Illustrative product photo with the background removed using ImageGen.
 - Murphy's: [branded stout glass](https://www.leszitounes.com/verre-a-biere/verre-murphy-s/verre-a-biere-murphy-s-0-25-cl.html), Les Zitounes. Illustrative product photo with existing transparency.
 - Malt beer: [Nesher Malt bottle](https://m.pricez.co.il/ProductPictures/7290006764478.jpg), Pricez. Illustrative product photo with its background removed using ImageGen.
 
@@ -32,12 +32,10 @@ claimed for those photos.
 - Soft drinks: illustrative [Coca-Cola Classic can](https://rusfood.co.il/wp-content/uploads/2023/06/7290001594056-optimized.png), Rusfood. Background removed with ImageGen.
 - Water: small bottle.
 - Murphy's: a single branded glass, marked illustrative.
-- Paulaner: draught beer shown in a [filled Paulaner glass](https://www.tabernabelga.pt/files/paulaner-presso50cl.png), Taberna Belga. Illustrative serving photo with the original transparency.
+- Paulaner: a single [Weissbier bottle](https://www.paulaner.com/our-products/weissbier/) from Paulaner Brauerei München, with the brewery's original transparency.
 - Malt beer: bottle.
 - Beer third / half: separate unbranded glass photos, marked illustrative.
 - Wine bottle: generic bottle, no specific brand required.
-- Ouzo: 700 ml bottle; large bottle greater than 700 ml (exact volume unspecified).
-- Black Label: whisky in glass; 700 ml bottle; 1 L bottle.
+- Ouzo: 200 ml and 700 ml bottles.
+- Black Label: whisky in glass; 200 ml and 700 ml bottles.
 - Wine glass: generic wine glass.
-
-The larger Ouzo bottle has no confirmed serving volume.
