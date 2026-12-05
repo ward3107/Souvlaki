@@ -162,7 +162,6 @@ const PLATE_VARIANTS: Variant[] = [
   {
     id: 'sausage',
     label: { en: 'Sausage', he: 'נקניקיות', ar: 'نقانق', ru: 'Сосиски', el: 'Λουκάνικα' },
-    extra: 15,
   },
 ];
 
@@ -252,29 +251,6 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         badges: ['gf'],
         variants: GLUTEN_FREE_PITA_VARIANTS,
       },
-      {
-        id: 'laffa-kebab',
-        name: {
-          en: 'Kebab laffa',
-          he: 'לפה קבב',
-          ar: 'كباب بخبز لافا',
-          ru: 'Кебаб в лаффе',
-          el: 'Κεμπάπ σε λάφα',
-        },
-        price: 55,
-      },
-      {
-        id: 'laffa-gf',
-        name: {
-          en: 'Gluten-free laffa',
-          he: 'לפה ללא גלוטן',
-          ar: 'خبز لافا خالٍ من الغلوتين',
-          ru: 'Лаффа без глютена',
-          el: 'Λάφα χωρίς γλουτένη',
-        },
-        price: 55,
-        badges: ['gf'],
-      },
     ],
     addons: [
       {
@@ -333,6 +309,17 @@ export const MENU_CATEGORIES: MenuCategory[] = [
           el: 'Γύρος λευκού κρέατος αργής ψήσης, τζατζίκι ή καυτερό, ντομάτα, κρεμμύδι, μαρούλι, πατάτες.',
         },
         price: 70,
+      },
+      {
+        id: 'laffa-kebab',
+        name: {
+          en: 'Kebab laffa',
+          he: 'לאפה קבב',
+          ar: 'كباب بخبز لافا',
+          ru: 'Кебаб в лаффе',
+          el: 'Κεμπάπ σε λάφα',
+        },
+        price: 55,
       },
     ],
   },
