@@ -103,6 +103,8 @@ test.describe('Greek Souvlaki Website', () => {
     const card = page.getByTestId('menu-item-pita-gf');
     const front = card.locator('.menu-dish-open');
     const back = card.locator('.menu-dish-back');
+    await page.setViewportSize({ width: 390, height: 667 });
+    await front.click();
     for (const viewport of [
       { width: 320, height: 480 },
       { width: 390, height: 667 },
@@ -110,7 +112,6 @@ test.describe('Greek Souvlaki Website', () => {
       { width: 1280, height: 720 },
     ]) {
       await page.setViewportSize(viewport);
-      await front.click();
       await expect(card).toHaveAttribute('data-flipped', 'true');
       await expect(page.getByRole('dialog')).toHaveCount(0);
       await expect(back.locator('.menu-dish-variant')).toHaveCount(7);
@@ -135,9 +136,9 @@ test.describe('Greek Souvlaki Website', () => {
           })
         )
         .toBe(true);
-      await back.locator('.menu-dish-return').click();
-      await expect(card).toHaveAttribute('data-flipped', 'false');
     }
+    await back.locator('.menu-dish-return').click();
+    await expect(card).toHaveAttribute('data-flipped', 'false');
     await front.press('Enter');
     await back.locator('.menu-dish-variant').last().click();
     await expect(page.getByTestId('cart-announcement')).toContainText('סטייק');

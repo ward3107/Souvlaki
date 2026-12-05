@@ -66,12 +66,28 @@ export default function MenuCard({
   }[lang];
 
   useLayoutEffect(() => {
-    if (isFlipped)
-      cardRef.current?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+    const card = cardRef.current;
+    if (!isFlipped || !card) return;
+    const revealChoices = () =>
+      card.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+    revealChoices();
+    let resizeTimer = 0;
+    const onResize = () => {
+      window.clearTimeout(resizeTimer);
+      // Mobile browsers restore their scroll position as orientation changes settle.
+      resizeTimer = window.setTimeout(() => {
+        if (card.contains(document.activeElement)) revealChoices();
+      }, 120);
+    };
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.clearTimeout(resizeTimer);
+      window.removeEventListener('resize', onResize);
+    };
   }, [isFlipped]);
 
   useEffect(() => {
-    if (!moveFocus.current) return;
+    if (!isFlipped && !moveFocus.current) return;
     moveFocus.current = false;
     (isFlipped ? backButton.current : frontButton.current)?.focus({ preventScroll: true });
   }, [isFlipped]);
