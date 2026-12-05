@@ -35,10 +35,18 @@ export interface MenuItem {
   description?: LocalizedString;
   price: number; // shekels
   image?: string; // optional dish photo (front face of 3D card)
+  imageIllustrative?: boolean;
   drinkForm?: 'can' | 'bottle' | 'keg' | 'glass';
-  imageCredit?: { author: string; url: string; license: string };
+  imageCredit?: MenuImageCredit;
   variants?: Variant[];
   badges?: BadgeKey[];
+}
+
+export interface MenuImageCredit {
+  author: string;
+  url: string;
+  license: string;
+  licenseUrl?: string;
 }
 
 export interface MenuAddon {
@@ -521,11 +529,13 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'water',
         drinkForm: 'bottle',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/4/4b/Plastic_Water_Bottle.jpg',
+        image: '/beverages/transparent/water-mei-eden-500ml.webp',
+        imageIllustrative: true,
         imageCredit: {
-          author: 'Kykywinks',
-          url: 'https://commons.wikimedia.org/wiki/File:Plastic_Water_Bottle.jpg',
-          license: 'CC BY-SA 4.0',
+          author: 'lanskaya / Open Food Facts',
+          url: 'https://world.openfoodfacts.org/product/7290000688077',
+          license: 'CC BY-SA 3.0 · background removed',
+          licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
         },
         name: {
           en: 'Mineral Water',
@@ -552,7 +562,14 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'beer',
         drinkForm: 'glass',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/4/45/Glass_of_Beer.jpg',
+        image: '/beverages/transparent/beer-pils.webp',
+        imageIllustrative: true,
+        imageCredit: {
+          author: 'Csar-Fotografie / Pixabay',
+          url: 'https://pixabay.com/photos/beer-glass-isolated-beer-pils-food-2766590/',
+          license: 'Pixabay Content License',
+          licenseUrl: 'https://pixabay.com/service/license-summary/',
+        },
         name: {
           en: 'Beer — ⅓ L',
           he: 'בירה שליש',
@@ -565,7 +582,14 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'beer-half',
         drinkForm: 'glass',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/4/45/Glass_of_Beer.jpg',
+        image: '/beverages/transparent/beer-mug.webp',
+        imageIllustrative: true,
+        imageCredit: {
+          author: 'AlLes / Pixabay',
+          url: 'https://pixabay.com/photos/beer-beer-mug-foam-thirst-binge-1669298/',
+          license: 'Pixabay Content License',
+          licenseUrl: 'https://pixabay.com/service/license-summary/',
+        },
         name: {
           en: 'Beer — ½ L',
           he: 'בירה חצי',
@@ -577,7 +601,14 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'beer-murphys',
-        drinkForm: 'bottle',
+        drinkForm: 'glass',
+        image: '/beverages/transparent/murphys-glass.webp',
+        imageIllustrative: true,
+        imageCredit: {
+          author: 'Les Zitounes',
+          url: 'https://www.leszitounes.com/verre-a-biere/verre-murphy-s/verre-a-biere-murphy-s-0-25-cl.html',
+          license: 'Product photo',
+        },
         name: {
           en: 'Murphy’s beer',
           he: 'בירה מרפיס',
@@ -602,6 +633,13 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'beer-malt',
         drinkForm: 'bottle',
+        image: '/beverages/transparent/nesher-malt.webp',
+        imageIllustrative: true,
+        imageCredit: {
+          author: 'Pricez',
+          url: 'https://m.pricez.co.il/ProductPictures/7290006764478.jpg',
+          license: 'Product photo · background removed',
+        },
         name: {
           en: 'Malt beer',
           he: 'בירה מאלט',
@@ -614,8 +652,13 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'wine-glass',
         drinkForm: 'glass',
-        image:
-          'https://upload.wikimedia.org/wikipedia/commons/6/67/Glass_wine_white_background.jpg',
+        image: '/beverages/transparent/wine-glass.webp',
+        imageIllustrative: true,
+        imageCredit: {
+          author: 'Paolo Neo',
+          url: 'https://commons.wikimedia.org/wiki/File:Glass_wine_white_background.jpg',
+          license: 'Public domain · background removed',
+        },
         name: {
           en: 'Wine — Glass',
           he: 'יין בכוס',
@@ -635,6 +678,14 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'wine-bottle',
         drinkForm: 'bottle',
+        image: '/beverages/transparent/wine-bottle.webp',
+        imageIllustrative: true,
+        imageCredit: {
+          author: 'Viña Pedrosa – Bodegas Hnos. Pérez Pascuas',
+          url: 'https://commons.wikimedia.org/wiki/File:Cepa_Gavil%C3%A1n_Crianza.jpg',
+          license: 'CC BY-SA 4.0 · front label and background removed',
+          licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        },
         name: {
           en: 'Wine — Bottle',
           he: 'בקבוק יין',
@@ -654,7 +705,14 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'whiskey',
         drinkForm: 'glass',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/b/be/Glass_of_whisky.jpg',
+        image: '/beverages/transparent/whisky-glass.webp',
+        imageIllustrative: true,
+        imageCredit: {
+          author: 'Benjamin Thompson',
+          url: 'https://commons.wikimedia.org/wiki/File:A_Glass_of_Whiskey_on_the_Rocks.jpg',
+          license: 'CC BY 3.0 · background removed',
+          licenseUrl: 'https://creativecommons.org/licenses/by/3.0/',
+        },
         name: {
           en: 'Black Label Whisky — Glass',
           he: 'וויסקי בלאק ליבל – כוס',
@@ -667,6 +725,14 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'ouzo',
         drinkForm: 'bottle',
+        image: '/beverages/transparent/ouzo-700ml.webp',
+        imageIllustrative: true,
+        imageCredit: {
+          author: 'prepperapp / Open Food Facts',
+          url: 'https://world.openfoodfacts.org/product/5202413007019',
+          license: 'CC BY-SA 3.0 · background removed',
+          licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+        },
         name: {
           en: 'Ouzo — 700 ml',
           he: 'בקבוק אוזו (700 מ״ל)',
@@ -679,6 +745,13 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'ouzo-bottle',
         drinkForm: 'bottle',
+        image: '/beverages/transparent/ouzo-1l.webp',
+        imageIllustrative: true,
+        imageCredit: {
+          author: 'Weinundbar',
+          url: 'https://www.weinundbar.de/de/product/402102',
+          license: 'Product photo · background removed',
+        },
         name: {
           en: 'Ouzo — Large Bottle',
           he: 'בקבוק אוזו גדול',
@@ -691,6 +764,12 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'black-label-700',
         drinkForm: 'bottle',
+        image: '/beverages/transparent/black-label-700ml.webp',
+        imageCredit: {
+          author: 'CBC Israel',
+          url: 'https://cbcsales.co.il/wp-content/uploads/2025/03/5000267024202.png',
+          license: 'Product photo',
+        },
         name: {
           en: 'Black Label — 700 ml',
           he: 'בלאק ליבל (700 מ״ל)',
@@ -703,6 +782,12 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'black-label-bottle',
         drinkForm: 'bottle',
+        image: '/beverages/transparent/black-label-1l.webp',
+        imageCredit: {
+          author: 'CBC Israel',
+          url: 'https://cbcsales.co.il/wp-content/uploads/2025/03/5000267023601.png',
+          license: 'Product photo',
+        },
         name: {
           en: 'Black Label — 1 L',
           he: 'בלאק ליבל (ליטר)',

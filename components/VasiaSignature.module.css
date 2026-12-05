@@ -3,9 +3,9 @@
   position: relative;
   display: block;
   flex: 0 0 auto;
-  width: 373px;
-  max-width: calc(100% - 32px);
-  margin: 24px auto;
+  width: 216px;
+  max-width: 100%;
+  margin: 0 auto;
   padding: 0;
   border: 0;
   background: transparent;
