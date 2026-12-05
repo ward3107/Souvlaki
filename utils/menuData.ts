@@ -510,6 +510,13 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'soft-drinks',
         drinkForm: 'can',
+        image: '/beverages/transparent/cola-can.webp',
+        imageIllustrative: true,
+        imageCredit: {
+          author: 'Rusfood',
+          url: 'https://rusfood.co.il/wp-content/uploads/2023/06/7290001594056-optimized.png',
+          license: 'Product photo',
+        },
         name: {
           en: 'Soft Drinks',
           he: 'משקאות קלים',
@@ -621,6 +628,13 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'beer-paulaner',
         drinkForm: 'keg',
+        image: '/beverages/transparent/paulaner-glass.webp',
+        imageIllustrative: true,
+        imageCredit: {
+          author: 'Taberna Belga',
+          url: 'https://www.tabernabelga.pt/files/paulaner-presso50cl.png',
+          license: 'Product photo',
+        },
         name: {
           en: 'Paulaner beer',
           he: 'בירה פאולנר',

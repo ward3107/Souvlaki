@@ -353,6 +353,7 @@ export default function Menu({ language, id = 'menu' }: MenuProps) {
         key={key}
         item={item}
         categoryIcon={category.Icon}
+        addons={category.addons}
         lang={lang}
         onAdd={handleAdd}
         onView={handleView}
