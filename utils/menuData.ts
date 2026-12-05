@@ -601,7 +601,14 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'beer-murphys',
-        drinkForm: 'bottle',
+        drinkForm: 'glass',
+        image: '/beverages/transparent/murphys-glass.webp',
+        imageIllustrative: true,
+        imageCredit: {
+          author: 'Les Zitounes',
+          url: 'https://www.leszitounes.com/verre-a-biere/verre-murphy-s/verre-a-biere-murphy-s-0-25-cl.html',
+          license: 'Product photo',
+        },
         name: {
           en: 'Murphy’s beer',
           he: 'בירה מרפיס',
@@ -626,6 +633,13 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'beer-malt',
         drinkForm: 'bottle',
+        image: '/beverages/transparent/nesher-malt.webp',
+        imageIllustrative: true,
+        imageCredit: {
+          author: 'Pricez',
+          url: 'https://m.pricez.co.il/ProductPictures/7290006764478.jpg',
+          license: 'Product photo · background removed',
+        },
         name: {
           en: 'Malt beer',
           he: 'בירה מאלט',
@@ -731,6 +745,13 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'ouzo-bottle',
         drinkForm: 'bottle',
+        image: '/beverages/transparent/ouzo-1l.webp',
+        imageIllustrative: true,
+        imageCredit: {
+          author: 'Weinundbar',
+          url: 'https://www.weinundbar.de/de/product/402102',
+          license: 'Product photo · background removed',
+        },
         name: {
           en: 'Ouzo — Large Bottle',
           he: 'בקבוק אוזו גדול',
@@ -743,6 +764,12 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'black-label-700',
         drinkForm: 'bottle',
+        image: '/beverages/transparent/black-label-700ml.webp',
+        imageCredit: {
+          author: 'CBC Israel',
+          url: 'https://cbcsales.co.il/wp-content/uploads/2025/03/5000267024202.png',
+          license: 'Product photo',
+        },
         name: {
           en: 'Black Label — 700 ml',
           he: 'בלאק ליבל (700 מ״ל)',
@@ -755,6 +782,12 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'black-label-bottle',
         drinkForm: 'bottle',
+        image: '/beverages/transparent/black-label-1l.webp',
+        imageCredit: {
+          author: 'CBC Israel',
+          url: 'https://cbcsales.co.il/wp-content/uploads/2025/03/5000267023601.png',
+          license: 'Product photo',
+        },
         name: {
           en: 'Black Label — 1 L',
           he: 'בלאק ליבל (ליטר)',
