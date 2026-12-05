@@ -746,8 +746,7 @@ html[data-effects='lite'] .gpu-stable {
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   overflow: hidden;
-  background: #fff;
-  border-block-end: 1px solid #dfe9e1;
+  background: var(--menu-background);
 }
 .menu-dish-product-image {
   display: block;
@@ -756,6 +755,7 @@ html[data-effects='lite'] .gpu-stable {
   padding: clamp(0.65rem, 1.7vw, 1.25rem);
   object-fit: contain;
   object-position: center;
+  filter: drop-shadow(0 6px 7px rgb(21 58 43 / 14%));
 }
 .menu-drink-grid .menu-dish-packshot {
   flex-basis: 64%;

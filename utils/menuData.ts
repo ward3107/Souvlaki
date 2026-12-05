@@ -529,12 +529,12 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'water',
         drinkForm: 'bottle',
-        image: '/beverages/water-mei-eden-500.webp',
+        image: '/beverages/transparent/water-mei-eden-500ml.webp',
         imageIllustrative: true,
         imageCredit: {
           author: 'lanskaya / Open Food Facts',
           url: 'https://world.openfoodfacts.org/product/7290000688077',
-          license: 'CC BY-SA 3.0 · background edited',
+          license: 'CC BY-SA 3.0 · background removed',
           licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
         },
         name: {
@@ -562,7 +562,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'beer',
         drinkForm: 'glass',
-        image: '/beverages/beer-pils-studio.webp',
+        image: '/beverages/transparent/beer-pils.webp',
         imageIllustrative: true,
         imageCredit: {
           author: 'Csar-Fotografie / Pixabay',
@@ -582,7 +582,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'beer-half',
         drinkForm: 'glass',
-        image: '/beverages/beer-mug-studio.webp',
+        image: '/beverages/transparent/beer-mug.webp',
         imageIllustrative: true,
         imageCredit: {
           author: 'AlLes / Pixabay',
@@ -638,12 +638,12 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'wine-glass',
         drinkForm: 'glass',
-        image: '/beverages/wine-glass-studio.webp',
+        image: '/beverages/transparent/wine-glass.webp',
         imageIllustrative: true,
         imageCredit: {
           author: 'Paolo Neo',
           url: 'https://commons.wikimedia.org/wiki/File:Glass_wine_white_background.jpg',
-          license: 'Public domain',
+          license: 'Public domain · background removed',
         },
         name: {
           en: 'Wine — Glass',
@@ -664,12 +664,12 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'wine-bottle',
         drinkForm: 'bottle',
-        image: '/beverages/wine-bottle-no-label.webp',
+        image: '/beverages/transparent/wine-bottle.webp',
         imageIllustrative: true,
         imageCredit: {
           author: 'Viña Pedrosa – Bodegas Hnos. Pérez Pascuas',
           url: 'https://commons.wikimedia.org/wiki/File:Cepa_Gavil%C3%A1n_Crianza.jpg',
-          license: 'CC BY-SA 4.0 · front label removed',
+          license: 'CC BY-SA 4.0 · front label and background removed',
           licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
         },
         name: {
@@ -691,12 +691,12 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'whiskey',
         drinkForm: 'glass',
-        image: '/beverages/whisky-studio.webp',
+        image: '/beverages/transparent/whisky-glass.webp',
         imageIllustrative: true,
         imageCredit: {
           author: 'Benjamin Thompson',
           url: 'https://commons.wikimedia.org/wiki/File:A_Glass_of_Whiskey_on_the_Rocks.jpg',
-          license: 'CC BY 3.0',
+          license: 'CC BY 3.0 · background removed',
           licenseUrl: 'https://creativecommons.org/licenses/by/3.0/',
         },
         name: {
@@ -711,12 +711,12 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'ouzo',
         drinkForm: 'bottle',
-        image: '/beverages/ouzo-plomari-studio-700.webp',
+        image: '/beverages/transparent/ouzo-700ml.webp',
         imageIllustrative: true,
         imageCredit: {
           author: 'prepperapp / Open Food Facts',
           url: 'https://world.openfoodfacts.org/product/5202413007019',
-          license: 'CC BY-SA 3.0',
+          license: 'CC BY-SA 3.0 · background removed',
           licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
         },
         name: {

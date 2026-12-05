@@ -1,6 +1,6 @@
 # Beverage photography
 
-Use one real photo per item, with the entire product centered on white or a transparent
+Use one real photo per item, with the entire product centered on a transparent
 background. Use a filled bottle or a poured glass. Exclude hands, room backgrounds, and
 other props. A photo may include the bottle and its own carton. Show credit and license in
 the enlarged view. Mark example servings and unconfirmed brands as illustrative.
@@ -14,7 +14,11 @@ the enlarged view. Mark example servings and unconfirmed brands as illustrative.
 - Wine bottle: [Cepa Gavilán Crianza](https://commons.wikimedia.org/wiki/File:Cepa_Gavil%C3%A1n_Crianza.jpg), Viña Pedrosa – Bodegas Hnos. Pérez Pascuas, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The front label was removed with ImageGen for the illustrative house wine photo. The adapted photo uses the same license.
 - Water: [Mei Eden 500 mL](https://world.openfoodfacts.org/product/7290000688077), [product photo 7](https://images.openfoodfacts.org/images/products/729/000/068/8077/7.jpg), lanskaya / Open Food Facts, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The background of the illustrative photo was edited with ImageGen. The adapted photo uses the same license.
 
-Local copies in `public/beverages` were resized and encoded as WebP.
+The active beverage cutouts in `public/beverages/transparent` use WebP with an alpha
+channel. The beer photos already had transparency. ImageGen removed the backgrounds
+from the whisky glass, wine glass, wine bottle, water and 700 mL ouzo photos. Original
+credits and licenses apply to the adaptations. The wine bottle's front label remains
+removed. Glass highlights and partial transparency are retained.
 
 The Black Label products are shown as text while studio photos are pending. The distributor's
 [700 mL photo](https://cbcsales.co.il/wp-content/uploads/2025/03/5000267024202.png) and
