@@ -1,9 +1,16 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ChevronRight, Plus, RotateCcw, ZoomIn, type LucideIcon } from 'lucide-react';
 import MenuImageLightbox from './MenuImageLightbox';
 import { IMAGE_VIEW_LABEL } from './imageLightboxLabels';
 import { motion, useReducedMotion } from 'framer-motion';
-import { getLocalized, formatPrice, type Lang, type MenuItem } from '../../utils/menuData';
+import {
+  getLocalized,
+  formatPrice,
+  type Lang,
+  type MenuItem,
+  type MenuAddon,
+} from '../../utils/menuData';
+import AddOnsList from './AddOnsList';
 import Badge from './Badge';
 import {
   DETAILS_HINT,
@@ -22,6 +29,7 @@ export default function MenuCard({
   onView,
   soldOut,
   priceOverride,
+  addons,
 }: {
   item: MenuItem;
   categoryIcon: LucideIcon;
@@ -30,6 +38,7 @@ export default function MenuCard({
   onView: (itemId: string) => void;
   soldOut: boolean;
   priceOverride?: number;
+  addons?: MenuAddon[];
 }) {
   const [isFlipped, setIsFlipped] = useState(false);
   const [imageOpen, setImageOpen] = useState(false);
@@ -55,6 +64,11 @@ export default function MenuCard({
     ru: 'Фото для иллюстрации',
     el: 'Ενδεικτική φωτογραφία',
   }[lang];
+
+  useLayoutEffect(() => {
+    if (isFlipped)
+      cardRef.current?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+  }, [isFlipped]);
 
   useEffect(() => {
     if (!moveFocus.current) return;
@@ -89,6 +103,7 @@ export default function MenuCard({
   return (
     <div
       ref={cardRef}
+      data-flipped={isFlipped}
       data-testid={`menu-item-${item.id}`}
       className={`menu-dish${textOnly ? ' menu-dish-text-only' : ''}`}
     >
@@ -234,7 +249,7 @@ export default function MenuCard({
                   <div className="text-xs uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-1.5">
                     {getLocalized(CHOOSE_HINT, lang)}
                   </div>
-                  <div className="grid grid-cols-2 gap-1.5">
+                  <div className="menu-dish-options">
                     {item.variants!.map((v) => (
                       <button
                         key={v.id}
@@ -263,6 +278,7 @@ export default function MenuCard({
                   <span>{getLocalized(ADD_LABEL, lang)}</span>
                 </button>
               )}
+              {!!addons?.length && <AddOnsList addons={addons} lang={lang} compact />}
             </div>
           </div>
         </motion.div>

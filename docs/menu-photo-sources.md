@@ -29,10 +29,10 @@ claimed for those photos.
 
 ## Approved shot list
 
-- Soft drinks: can.
+- Soft drinks: illustrative [Coca-Cola Classic can](https://rusfood.co.il/wp-content/uploads/2023/06/7290001594056-optimized.png), Rusfood. Background removed with ImageGen.
 - Water: small bottle.
 - Murphy's: a single branded glass, marked illustrative.
-- Paulaner: keg.
+- Paulaner: draught beer shown in a [filled Paulaner glass](https://www.tabernabelga.pt/files/paulaner-presso50cl.png), Taberna Belga. Illustrative serving photo with the original transparency.
 - Malt beer: bottle.
 - Beer third / half: separate unbranded glass photos, marked illustrative.
 - Wine bottle: generic bottle, no specific brand required.
@@ -40,6 +40,4 @@ claimed for those photos.
 - Black Label: whisky in glass; 700 ml bottle; 1 L bottle.
 - Wine glass: generic wine glass.
 
-Do not use the previous cola-in-glass, Paulaner bottle, or wine-with-glass images for
-the can, keg, or wine bottle. Leave these cards without a photo until a suitable
-licensed real photo is available. Do not assume the larger Ouzo bottle is 1 L.
+The larger Ouzo bottle has no confirmed serving volume.
