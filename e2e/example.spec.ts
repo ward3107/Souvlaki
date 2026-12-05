@@ -115,7 +115,8 @@ test.describe('Greek Souvlaki Website', () => {
       await expect(card).toHaveAttribute('data-flipped', 'true');
       await expect(page.getByRole('dialog')).toHaveCount(0);
       await expect(back.locator('.menu-dish-variant')).toHaveCount(7);
-      await expect(back.getByText('תוספת שיפוד נוסף')).toBeInViewport({ ratio: 1 });
+      // WebKit rounds the intersection of transformed text to fractional device pixels.
+      await expect(back.getByText('תוספת שיפוד נוסף')).toBeInViewport({ ratio: 0.999 });
       await expect
         .poll(() =>
           back.evaluate((el) => {
