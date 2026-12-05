@@ -47,13 +47,13 @@
 .home-hero h1,
 .home-featured h2,
 .home-dish h3 {
-  font-family: Heebo, Rubik, Arial, sans-serif;
+  font-family: Heebo, Rubik, system-ui, Arial, sans-serif;
+  font-weight: 700;
 }
 
 .home-hero h1 {
   font-size: clamp(2.5625rem, 5.2vw, 5rem);
   line-height: 1.04;
-  font-weight: 800;
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
@@ -116,7 +116,6 @@
   margin-bottom: clamp(0.7rem, 1.65vw, 1.15rem);
   font-size: clamp(1.625rem, 3.25vw, 2.75rem);
   line-height: 1.14;
-  font-weight: 800;
   letter-spacing: -0.025em;
 }
 
@@ -169,7 +168,6 @@
 .home-dish h3 {
   font-size: clamp(1rem, 2vw, 1.525rem);
   line-height: 1.15;
-  font-weight: 780;
 }
 
 .home-dish-price {

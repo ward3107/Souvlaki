@@ -25,7 +25,7 @@
 }
 
 .menu-page.menu-page--aegean .font-display {
-  font-family: Heebo, Rubik, Arial, sans-serif;
+  font-family: Heebo, Rubik, system-ui, Arial, sans-serif;
 }
 
 .menu-page--aegean .menu-hero-heading::before {
@@ -34,7 +34,7 @@
 
 .menu-page--aegean .menu-hero-title {
   font-size: clamp(2.25rem, 5.4vw, 4.25rem);
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .menu-page--aegean .menu-search {
