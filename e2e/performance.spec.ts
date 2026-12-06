@@ -109,9 +109,7 @@ test('section navigation from the menu aligns contact below the sticky header', 
     localStorage.setItem('cookieConsent', 'essential');
   });
   await page.goto('/menu');
-  if ((page.viewportSize()?.width ?? 1024) < 768) {
-    await page.getByRole('button', { name: 'Open menu' }).click();
-  }
+  await page.getByRole('button', { name: 'Open menu' }).click();
   await page.getByRole('button', { name: 'Contact', exact: true }).click();
   await expect(page).toHaveURL(/\/$/);
   await expect
@@ -125,7 +123,7 @@ test('section navigation from the menu aligns contact below the sticky header', 
     .toBeLessThan(8);
 });
 
-test('capable desktops retain cinematic video and can switch to reduced motion', async ({
+test('the restored hero photo loads and capable desktops keep the optional scroll story', async ({
   page,
   isMobile,
 }) => {
@@ -137,11 +135,24 @@ test('capable desktops retain cinematic video and can switch to reduced motion',
   });
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('data-effects', 'full');
-  const hero = page.locator('#home video');
-  await expect(hero).toHaveAttribute('src', '/gallery/hero-bg.mp4');
-  await page.locator('footer').scrollIntoViewIfNeeded();
-  await expect.poll(() => hero.evaluate((element: HTMLVideoElement) => element.paused)).toBe(true);
+  const hero = page.locator('#home img');
+  await expect(hero).toHaveAttribute('src', '/gallery/souvlaki-pita.webp');
+  await expect
+    .poll(() => hero.evaluate((element: HTMLImageElement) => element.naturalWidth))
+    .toBeGreaterThan(0);
+  await expect(page.locator('#home video')).toHaveCount(0);
+  await expect(page.locator('[data-journey="static"]')).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(page.locator('[data-journey="static"]')).toBeAttached();
   await expect(page.locator('video')).toHaveCount(0);
+});
+
+test('a featured dish opens its category in the localized menu', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('cookieConsent', 'essential'));
+  await page.goto('/he');
+  await page.getByRole('link', { name: /צלחת גירוס/ }).click();
+  await expect(page).toHaveURL(/\/he\/menu\?category=plates$/);
+  const gyros = page.getByTestId('menu-item-plate-gyros');
+  await expect(gyros).toBeVisible();
+  await expect(gyros.locator('img')).toHaveAttribute('src', '/gallery/gyros-plate.webp');
 });

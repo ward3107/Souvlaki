@@ -70,9 +70,8 @@ describe('customer-facing content quality', () => {
       'pizza-small': 50,
       'pizza-medium': 90,
       'pizza-large': 110,
-      'greek-salad': 45,
+      'greek-salad': 50,
       'laffa-kebab': 55,
-      'laffa-gf': 55,
       'pita-pack': 25,
       'soft-drinks': 10,
       water: 5,
@@ -80,17 +79,25 @@ describe('customer-facing content quality', () => {
       'beer-half': 25,
       'beer-murphys': 30,
       'beer-paulaner': 25,
-      'beer-malt': 16,
+      'beer-malt': 15,
+      'wine-glass': 20,
+      whiskey: 35,
       'wine-bottle': 100,
-      ouzo: 70,
-      'ouzo-bottle': 250,
-      'black-label-700': 100,
-      'black-label-bottle': 350,
+      'ouzo-200': 70,
+      ouzo: 250,
+      'black-label-200': 100,
+      'black-label-700': 350,
     };
 
     for (const [id, price] of Object.entries(prices)) {
       expect(byId(id)?.price, id).toBe(price);
     }
+
+    expect(byId('laffa-gf')).toBeUndefined();
+    expect(byId('pita-gf')).toBeUndefined();
+    expect(MENU_CATEGORIES.find((category) => category.id === 'plates')?.items).toContainEqual(
+      byId('laffa-kebab')
+    );
 
     const variantPrices = (id: string) => {
       const item = byId(id);
@@ -109,10 +116,10 @@ describe('customer-facing content quality', () => {
     });
     expect(variantPrices('plate-souvlaki')).toEqual({
       chicken: 50,
-      kebab: 65,
-      'white-meat': 65,
-      vegan: 65,
-      sausage: 65,
+      kebab: 60,
+      'white-meat': 60,
+      vegan: 55,
+      sausage: 50,
     });
   });
 
@@ -123,22 +130,29 @@ describe('customer-facing content quality', () => {
     const byId = (id: string) => drinks.find((item) => item.id === id);
     expect(drinks.every((item) => item.drinkForm)).toBe(true);
     expect(byId('soft-drinks')?.drinkForm).toBe('can');
-    expect(byId('beer-paulaner')?.drinkForm).toBe('keg');
+    expect(byId('beer-paulaner')?.drinkForm).toBe('bottle');
+    expect(byId('beer-paulaner')?.name.he).toBe('בירה פאולנר');
     expect(byId('whiskey')?.drinkForm).toBe('glass');
     expect(byId('whiskey')?.name.en).toContain('Black Label');
-    expect(byId('black-label-bottle')?.name.en).toContain('1 L');
-    expect(byId('ouzo-bottle')?.name.en).toContain('Large Bottle');
+    for (const [id, size] of [
+      ['black-label-200', '200'],
+      ['black-label-700', '700'],
+      ['ouzo-200', '200'],
+      ['ouzo', '700'],
+    ]) {
+      expect(byId(id)?.name.en).toContain(size + ' ml');
+      expect(byId(id)?.image).toContain(size + 'ml');
+    }
   });
 
   it('does not attach misleading dish photos', () => {
     const items = MENU_CATEGORIES.flatMap((category) => category.items);
     const byId = (id: string) => items.find((item) => item.id === id);
 
-    expect(byId('pita-gf')?.image).toBeUndefined();
     expect(byId('pizza-small')?.image).toBeUndefined();
     expect(byId('pizza-large')?.image).toBeUndefined();
     expect(byId('greek-salad')?.image).toBeUndefined();
-    expect(byId('fries')?.image).toBe('/gallery/IMG-20251205-WA0048-400.webp');
+    expect(byId('fries')?.image).toBe('/gallery/fries-detail.webp');
   });
 
   it('keeps navigation, FAQ, and SEO copy complete in all five languages', () => {

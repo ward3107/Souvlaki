@@ -35,10 +35,18 @@ export interface MenuItem {
   description?: LocalizedString;
   price: number; // shekels
   image?: string; // optional dish photo (front face of 3D card)
+  imageIllustrative?: boolean;
   drinkForm?: 'can' | 'bottle' | 'keg' | 'glass';
-  imageCredit?: { author: string; url: string; license: string };
+  imageCredit?: MenuImageCredit;
   variants?: Variant[];
   badges?: BadgeKey[];
+}
+
+export interface MenuImageCredit {
+  author: string;
+  url: string;
+  license: string;
+  licenseUrl?: string;
 }
 
 export interface MenuAddon {
@@ -133,7 +141,7 @@ const PLATE_VARIANTS: Variant[] = [
   {
     id: 'kebab',
     label: { en: 'Kebab', he: 'קבב', ar: 'كباب', ru: 'Кебаб', el: 'Κεμπάπ' },
-    extra: 15,
+    extra: 10,
   },
   {
     id: 'white-meat',
@@ -144,56 +152,16 @@ const PLATE_VARIANTS: Variant[] = [
       ru: 'Шашлык из белого мяса',
       el: 'Σουβλάκια λευκού κρέατος',
     },
-    extra: 15,
+    extra: 10,
   },
   {
     id: 'vegan',
     label: { en: 'Vegan', he: 'טבעוני', ar: 'نباتي بالكامل', ru: 'Веган', el: 'Βίγκαν' },
-    extra: 15,
+    extra: 5,
   },
   {
     id: 'sausage',
     label: { en: 'Sausage', he: 'נקניקיות', ar: 'نقانق', ru: 'Сосиски', el: 'Λουκάνικα' },
-    extra: 15,
-  },
-];
-
-const GLUTEN_FREE_PITA_VARIANTS: Variant[] = [
-  {
-    id: 'chicken',
-    label: { en: 'Chicken', he: 'עוף', ar: 'دجاج', ru: 'Курица', el: 'Κοτόπουλο' },
-  },
-  {
-    id: 'white-meat',
-    label: { en: 'White meat', he: 'בשר לבן', ar: 'لحم أبيض', ru: 'Белое мясо', el: 'Λευκό κρέας' },
-  },
-  {
-    id: 'kebab',
-    label: {
-      en: 'Lamb kebab',
-      he: 'קבב טלה',
-      ar: 'كباب لحم ضأن',
-      ru: 'Кебаб из ягнёнка',
-      el: 'Κεμπάπ αρνί',
-    },
-  },
-  {
-    id: 'sausage',
-    label: { en: 'Sausage', he: 'נקניקיות', ar: 'سجق', ru: 'Сосиски', el: 'Λουκάνικα' },
-  },
-  {
-    id: 'vegan',
-    label: { en: 'Vegan', he: 'טבעוני', ar: 'نباتي بالكامل', ru: 'Веган', el: 'Βίγκαν' },
-  },
-  {
-    id: 'gyros',
-    label: { en: 'Gyros', he: 'גירוס', ar: 'غيروس', ru: 'Гирос', el: 'Γύρος' },
-    extra: 5,
-  },
-  {
-    id: 'steak',
-    label: { en: 'Steak', he: 'סטייק', ar: 'ستيك', ru: 'Стейк', el: 'Μπριζόλα' },
-    extra: 5,
   },
 ];
 
@@ -205,7 +173,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
     items: [
       {
         id: 'pita-souvlaki',
-        image: '/gallery/IMG-20251205-WA0032-400.webp',
+        image: '/gallery/souvlaki-pita.webp',
         name: {
           en: 'Souvlaki Pita',
           he: 'פיתה סובלאקי',
@@ -223,49 +191,6 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         price: 30,
         badges: ['popular'],
         variants: PITA_VARIANTS,
-      },
-      {
-        id: 'pita-gf',
-        name: {
-          en: 'Souvlaki Pita — Gluten-Free',
-          he: 'פיתה סובלאקי ללא גלוטן',
-          ar: 'بيتا سوفلاكي خالية من الغلوتين',
-          ru: 'Пита сувлаки без глютена',
-          el: 'Πίτα σουβλάκι χωρίς γλουτένη',
-        },
-        description: {
-          en: 'Gluten-free pita with skewer of choice, house tzatziki or spicy, fresh vegetables and chips.',
-          he: 'פיתה ללא גלוטן עם שיפוד לבחירה, צזיקי או חריף, ירקות טריים וצ׳יפס.',
-          ar: 'بيتا خالية من الغلوتين مع سيخ حسب الاختيار، تزاتزيكي أو حار، خضروات طازجة وبطاطس.',
-          ru: 'Пита без глютена с шашлыком на выбор, дзадзики или острый соус, свежие овощи и чипсы.',
-          el: 'Πίτα χωρίς γλουτένη με σουβλάκι επιλογής, τζατζίκι ή καυτερό, φρέσκα λαχανικά και πατάτες.',
-        },
-        price: 40,
-        badges: ['gf'],
-        variants: GLUTEN_FREE_PITA_VARIANTS,
-      },
-      {
-        id: 'laffa-kebab',
-        name: {
-          en: 'Kebab laffa',
-          he: 'לפה קבב',
-          ar: 'كباب بخبز لافا',
-          ru: 'Кебаб в лаффе',
-          el: 'Κεμπάπ σε λάφα',
-        },
-        price: 55,
-      },
-      {
-        id: 'laffa-gf',
-        name: {
-          en: 'Gluten-free laffa',
-          he: 'לפה ללא גלוטן',
-          ar: 'خبز لافا خالٍ من الغلوتين',
-          ru: 'Лаффа без глютена',
-          el: 'Λάφα χωρίς γλουτένη',
-        },
-        price: 55,
-        badges: ['gf'],
       },
     ],
     addons: [
@@ -289,7 +214,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
     items: [
       {
         id: 'plate-souvlaki',
-        image: '/gallery/IMG-20251205-WA0034-400.webp',
+        image: '/gallery/souvlaki-plate.webp',
         name: {
           en: 'Souvlaki Plate',
           he: 'צלחת סובלאקי',
@@ -309,7 +234,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'plate-gyros',
-        image: '/gallery/IMG-20251205-WA0035-400.webp',
+        image: '/gallery/gyros-plate.webp',
         name: {
           en: 'Gyros Plate',
           he: 'צלחת גירוס',
@@ -326,6 +251,17 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         },
         price: 70,
       },
+      {
+        id: 'laffa-kebab',
+        name: {
+          en: 'Kebab laffa',
+          he: 'לאפה קבב',
+          ar: 'كباب بخبز لافا',
+          ru: 'Кебаб в лаффе',
+          el: 'Κεμπάπ σε λάφα',
+        },
+        price: 55,
+      },
     ],
   },
   {
@@ -335,7 +271,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
     items: [
       {
         id: 'platter-couple',
-        image: '/gallery/IMG-20251205-WA0037-400.webp',
+        image: '/gallery/small-platter.webp',
         name: {
           en: 'Small platter',
           he: 'פלטה קטנה',
@@ -348,7 +284,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'platter-family',
-        image: '/gallery/IMG-20251205-WA0038-400.webp',
+        image: '/gallery/large-platter.webp',
         name: {
           en: 'Large platter',
           he: 'פלטה גדולה',
@@ -441,7 +377,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
           ru: 'Помидоры, огурец, перец, лук, оливки каламата и фета — с лимоном и оливковым маслом.',
           el: 'Ντομάτα, αγγούρι, πιπεριά, κρεμμύδι, ελιές Καλαμών και φέτα — με λεμόνι και ελαιόλαδο.',
         },
-        price: 45,
+        price: 50,
       },
     ],
   },
@@ -458,13 +394,13 @@ export const MENU_CATEGORIES: MenuCategory[] = [
     items: [
       {
         id: 'fries',
-        image: '/gallery/IMG-20251205-WA0048-400.webp',
+        image: '/gallery/fries-detail.webp',
         name: {
-          en: 'Fries',
-          he: 'צ׳יפס',
-          ar: 'بطاطا مقلية',
-          ru: 'Картофель фри',
-          el: 'Τηγανητές πατάτες',
+          en: 'Plate of fries',
+          he: 'צלחת צ׳יפס',
+          ar: 'صحن بطاطا مقلية',
+          ru: 'Тарелка картофеля фри',
+          el: 'Μερίδα τηγανητές πατάτες',
         },
         description: {
           en: 'Golden, crispy fries, salted just right.',
@@ -477,6 +413,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'pita-pack',
+        image: '/gallery/pita-pack.webp',
         name: {
           en: 'Pack of pitas',
           he: 'חבילת פיתות',
@@ -502,6 +439,13 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'soft-drinks',
         drinkForm: 'can',
+        image: '/beverages/transparent/cola-can.webp',
+        imageIllustrative: true,
+        imageCredit: {
+          author: 'Rusfood',
+          url: 'https://rusfood.co.il/wp-content/uploads/2023/06/7290001594056-optimized.png',
+          license: 'Product photo',
+        },
         name: {
           en: 'Soft Drinks',
           he: 'משקאות קלים',
@@ -521,11 +465,13 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'water',
         drinkForm: 'bottle',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/4/4b/Plastic_Water_Bottle.jpg',
+        image: '/beverages/transparent/water-mei-eden-500ml.webp',
+        imageIllustrative: true,
         imageCredit: {
-          author: 'Kykywinks',
-          url: 'https://commons.wikimedia.org/wiki/File:Plastic_Water_Bottle.jpg',
-          license: 'CC BY-SA 4.0',
+          author: 'lanskaya / Open Food Facts',
+          url: 'https://world.openfoodfacts.org/product/7290000688077',
+          license: 'CC BY-SA 3.0 · background removed',
+          licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
         },
         name: {
           en: 'Mineral Water',
@@ -552,7 +498,14 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'beer',
         drinkForm: 'glass',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/4/45/Glass_of_Beer.jpg',
+        image: '/beverages/transparent/beer-pils.webp',
+        imageIllustrative: true,
+        imageCredit: {
+          author: 'Csar-Fotografie / Pixabay',
+          url: 'https://pixabay.com/photos/beer-glass-isolated-beer-pils-food-2766590/',
+          license: 'Pixabay Content License',
+          licenseUrl: 'https://pixabay.com/service/license-summary/',
+        },
         name: {
           en: 'Beer — ⅓ L',
           he: 'בירה שליש',
@@ -565,7 +518,14 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'beer-half',
         drinkForm: 'glass',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/4/45/Glass_of_Beer.jpg',
+        image: '/beverages/transparent/beer-mug.webp',
+        imageIllustrative: true,
+        imageCredit: {
+          author: 'AlLes / Pixabay',
+          url: 'https://pixabay.com/photos/beer-beer-mug-foam-thirst-binge-1669298/',
+          license: 'Pixabay Content License',
+          licenseUrl: 'https://pixabay.com/service/license-summary/',
+        },
         name: {
           en: 'Beer — ½ L',
           he: 'בירה חצי',
@@ -577,7 +537,14 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'beer-murphys',
-        drinkForm: 'bottle',
+        drinkForm: 'glass',
+        image: '/beverages/transparent/murphys-glass.webp',
+        imageIllustrative: true,
+        imageCredit: {
+          author: 'Les Zitounes',
+          url: 'https://www.leszitounes.com/verre-a-biere/verre-murphy-s/verre-a-biere-murphy-s-0-25-cl.html',
+          license: 'Product photo',
+        },
         name: {
           en: 'Murphy’s beer',
           he: 'בירה מרפיס',
@@ -589,7 +556,14 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'beer-paulaner',
-        drinkForm: 'keg',
+        drinkForm: 'bottle',
+        image: '/beverages/transparent/paulaner-bottle.webp',
+        imageIllustrative: true,
+        imageCredit: {
+          author: 'Paulaner Brauerei München',
+          url: 'https://www.paulaner.com/our-products/weissbier/',
+          license: 'Product photo',
+        },
         name: {
           en: 'Paulaner beer',
           he: 'בירה פאולנר',
@@ -602,6 +576,13 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'beer-malt',
         drinkForm: 'bottle',
+        image: '/beverages/transparent/nesher-malt.webp',
+        imageIllustrative: true,
+        imageCredit: {
+          author: 'Pricez',
+          url: 'https://m.pricez.co.il/ProductPictures/7290006764478.jpg',
+          license: 'Product photo · background removed',
+        },
         name: {
           en: 'Malt beer',
           he: 'בירה מאלט',
@@ -609,13 +590,18 @@ export const MENU_CATEGORIES: MenuCategory[] = [
           ru: 'Солодовое пиво',
           el: 'Μπίρα βύνης',
         },
-        price: 16,
+        price: 15,
       },
       {
         id: 'wine-glass',
         drinkForm: 'glass',
-        image:
-          'https://upload.wikimedia.org/wikipedia/commons/6/67/Glass_wine_white_background.jpg',
+        image: '/beverages/transparent/wine-glass.webp',
+        imageIllustrative: true,
+        imageCredit: {
+          author: 'Paolo Neo',
+          url: 'https://commons.wikimedia.org/wiki/File:Glass_wine_white_background.jpg',
+          license: 'Public domain · background removed',
+        },
         name: {
           en: 'Wine — Glass',
           he: 'יין בכוס',
@@ -630,11 +616,19 @@ export const MENU_CATEGORIES: MenuCategory[] = [
           ru: 'Красное, белое или розовое.',
           el: 'Κόκκινο, λευκό, ή ροζέ.',
         },
-        price: 15,
+        price: 20,
       },
       {
         id: 'wine-bottle',
         drinkForm: 'bottle',
+        image: '/beverages/transparent/wine-bottle.webp',
+        imageIllustrative: true,
+        imageCredit: {
+          author: 'Viña Pedrosa – Bodegas Hnos. Pérez Pascuas',
+          url: 'https://commons.wikimedia.org/wiki/File:Cepa_Gavil%C3%A1n_Crianza.jpg',
+          license: 'CC BY-SA 4.0 · front label and background removed',
+          licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        },
         name: {
           en: 'Wine — Bottle',
           he: 'בקבוק יין',
@@ -654,7 +648,14 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         id: 'whiskey',
         drinkForm: 'glass',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/b/be/Glass_of_whisky.jpg',
+        image: '/beverages/transparent/whisky-glass.webp',
+        imageIllustrative: true,
+        imageCredit: {
+          author: 'Benjamin Thompson',
+          url: 'https://commons.wikimedia.org/wiki/File:A_Glass_of_Whiskey_on_the_Rocks.jpg',
+          license: 'CC BY 3.0 · background removed',
+          licenseUrl: 'https://creativecommons.org/licenses/by/3.0/',
+        },
         name: {
           en: 'Black Label Whisky — Glass',
           he: 'וויסקי בלאק ליבל – כוס',
@@ -662,11 +663,38 @@ export const MENU_CATEGORIES: MenuCategory[] = [
           ru: 'Black Label — бокал',
           el: 'Black Label — ποτήρι',
         },
-        price: 30,
+        price: 35,
+      },
+      {
+        id: 'ouzo-200',
+        drinkForm: 'bottle',
+        image: '/beverages/transparent/ouzo-200ml.webp',
+        imageIllustrative: true,
+        imageCredit: {
+          author: 'Greek Flavours',
+          url: 'https://www.greekflavours.com/products/ouzo-plomari-40-vol-200ml-arvanitis',
+          license: 'Product photo · background removed',
+        },
+        name: {
+          en: 'Ouzo — 200 ml',
+          he: 'בקבוק אוזו (200 מ״ל)',
+          ar: 'زجاجة أوزو (200 مل)',
+          ru: 'Узо (200 мл)',
+          el: 'Ούζο (200 ml)',
+        },
+        price: 70,
       },
       {
         id: 'ouzo',
         drinkForm: 'bottle',
+        image: '/beverages/transparent/ouzo-700ml.webp',
+        imageIllustrative: true,
+        imageCredit: {
+          author: 'prepperapp / Open Food Facts',
+          url: 'https://world.openfoodfacts.org/product/5202413007019',
+          license: 'CC BY-SA 3.0 · background removed',
+          licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+        },
         name: {
           en: 'Ouzo — 700 ml',
           he: 'בקבוק אוזו (700 מ״ל)',
@@ -674,41 +702,41 @@ export const MENU_CATEGORIES: MenuCategory[] = [
           ru: 'Узо (700 мл)',
           el: 'Ούζο (700 ml)',
         },
-        price: 70,
+        price: 250,
       },
       {
-        id: 'ouzo-bottle',
+        id: 'black-label-200',
         drinkForm: 'bottle',
-        name: {
-          en: 'Ouzo — Large Bottle',
-          he: 'בקבוק אוזו גדול',
-          ar: 'زجاجة أوزو كبيرة',
-          ru: 'Узо — большая бутылка',
-          el: 'Ούζο — μεγάλο μπουκάλι',
+        image: '/beverages/transparent/black-label-200ml.webp',
+        imageCredit: {
+          author: 'Gopuff',
+          url: 'https://www.gopuff.com/p/johnnie-walker-black-label-200ml-80-proof/p11970',
+          license: 'Product photo',
         },
-        price: 250,
+        name: {
+          en: 'Black Label — 200 ml',
+          he: 'בלאק ליבל (200 מ״ל)',
+          ar: 'بلاك ليبل (200 مل)',
+          ru: 'Black Label (200 мл)',
+          el: 'Black Label (200 ml)',
+        },
+        price: 100,
       },
       {
         id: 'black-label-700',
         drinkForm: 'bottle',
+        image: '/beverages/transparent/black-label-700ml.webp',
+        imageCredit: {
+          author: 'CBC Israel',
+          url: 'https://cbcsales.co.il/wp-content/uploads/2025/03/5000267024202.png',
+          license: 'Product photo',
+        },
         name: {
           en: 'Black Label — 700 ml',
           he: 'בלאק ליבל (700 מ״ל)',
           ar: 'بلاك ليبل (700 مل)',
           ru: 'Black Label (700 мл)',
           el: 'Black Label (700 ml)',
-        },
-        price: 100,
-      },
-      {
-        id: 'black-label-bottle',
-        drinkForm: 'bottle',
-        name: {
-          en: 'Black Label — 1 L',
-          he: 'בלאק ליבל (ליטר)',
-          ar: 'بلاك ليبل (لتر)',
-          ru: 'Black Label (1 л)',
-          el: 'Black Label (1 L)',
         },
         price: 350,
       },

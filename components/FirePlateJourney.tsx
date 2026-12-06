@@ -50,7 +50,7 @@ const STAGES: Stage[] = [
   },
   {
     kind: 'image',
-    src: '/gallery/IMG-20251205-WA0055-400.webp',
+    src: '/gallery/terrace-diners.jpg',
     he: 'עטוף בפיתה חמה וטרייה.',
     en: 'Wrapped in warm, fresh pita.',
     ar: 'ملفوف في خبز بيتا دافئ وطازج.',

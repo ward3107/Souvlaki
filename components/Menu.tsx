@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Search } from 'lucide-react';
 import { Language } from '../types';
-import Reveal from './Reveal';
 import { track, type AnalyticsItem } from '../utils/analytics';
 import {
   MENU_CATEGORIES,
@@ -18,7 +17,6 @@ import { recordOrder } from '../utils/orders';
 import { fetchMenuItems, buildMergedCategories, dbAvailabilityOverrides } from '../utils/menuStore';
 import {
   SECTION_TITLES,
-  SCROLL_HINT,
   SEARCH_PLACEHOLDER,
   NO_RESULTS,
   RESULTS_LABEL,
@@ -40,6 +38,7 @@ import MenuCard from './menu/MenuCard';
 import CartBar from './menu/CartBar';
 import CartSheet from './menu/CartSheet';
 import AddOnsList from './menu/AddOnsList';
+import './menu/aegean-menu.css';
 
 interface MenuProps {
   language: Language;
@@ -47,7 +46,12 @@ interface MenuProps {
 }
 
 export default function Menu({ language, id = 'menu' }: MenuProps) {
-  const [activeId, setActiveId] = useState<string>(MENU_CATEGORIES[0].id);
+  const [activeId, setActiveId] = useState(() => {
+    const requested = new URLSearchParams(window.location.search).get('category');
+    return (
+      MENU_CATEGORIES.find((category) => category.id === requested)?.id ?? MENU_CATEGORIES[0].id
+    );
+  });
   const [cart, setCart] = useState<CartLine[]>(() => loadCart());
   const [cartOpen, setCartOpen] = useState(false);
   const [customerName, setCustomerName] = useState('');
@@ -146,7 +150,7 @@ export default function Menu({ language, id = 'menu' }: MenuProps) {
   const filteredItems = useMemo(() => {
     if (!isFiltering) return [];
     const q = query.trim().toLowerCase();
-    const results: MenuItem[] = [];
+    const results: Array<{ item: MenuItem; category: MenuCategory }> = [];
     for (const cat of categories) {
       for (const item of cat.items) {
         if (activeBadges.length > 0 && !activeBadges.every((b) => item.badges?.includes(b))) {
@@ -159,7 +163,7 @@ export default function Menu({ language, id = 'menu' }: MenuProps) {
           )} ${getLocalized(item.name, 'en')}`.toLowerCase();
           if (!haystack.includes(q)) continue;
         }
-        results.push(item);
+        results.push({ item, category: cat });
       }
     }
     return results;
@@ -348,154 +352,112 @@ export default function Menu({ language, id = 'menu' }: MenuProps) {
     return () => document.body.classList.remove('cart-active');
   }, [itemCount]);
 
-  const renderCard = (item: MenuItem, key: string, delay: number) => {
+  const renderCard = (item: MenuItem, category: MenuCategory, key: string) => {
     const ov = overrides[item.id] ?? {};
     return (
-      <Reveal key={key} delay={delay} y={20}>
-        <MenuCard
-          item={item}
-          lang={lang}
-          onAdd={handleAdd}
-          onView={handleView}
-          soldOut={!!ov.soldOut}
-          priceOverride={ov.price}
-        />
-      </Reveal>
+      <MenuCard
+        key={key}
+        item={item}
+        categoryIcon={category.Icon}
+        addons={category.addons}
+        lang={lang}
+        onAdd={handleAdd}
+        onView={handleView}
+        soldOut={!!ov.soldOut}
+        priceOverride={ov.price}
+      />
     );
   };
+  const CategoryIcon = active.Icon;
+  const isDrinkCategory = !isFiltering && (active.id === 'alcohol' || active.id === 'drinks');
+  const visibleItems = isFiltering
+    ? filteredItems
+    : active.items.map((item) => ({ item, category: active }));
 
   return (
-    <section
-      id={id}
-      className="menu-aegean-surface relative px-4 pb-20 pt-12 md:pb-24 md:pt-16 overflow-hidden"
-      dir={isRtl ? 'rtl' : 'ltr'}
-    >
-      <div className="relative max-w-6xl mx-auto">
-        {/* Header */}
-        <Reveal>
-          <div className="menu-aegean-heading text-center mb-7">
-            <h2 className="font-display text-4xl md:text-5xl font-semibold text-brand-blue-800 dark:text-white mb-2 tracking-tight">
-              {titles.title}
-            </h2>
-            <p className="text-base md:text-lg text-gray-600 dark:text-gray-300">
-              {titles.subtitle}
-            </p>
+    <section id={id} className="menu-page menu-page--aegean" dir={isRtl ? 'rtl' : 'ltr'}>
+      <div className="menu-page-inner">
+        <div className="menu-hero">
+          <div className="menu-hero-heading">
+            <h2 className="menu-hero-title font-display">{titles.title}</h2>
+            <p>{titles.subtitle}</p>
           </div>
-        </Reveal>
-
-        {/* Search + dietary filters */}
-        <div className="mb-4 max-w-2xl mx-auto">
-          <div className="relative">
-            <Search
-              className="absolute top-1/2 -translate-y-1/2 start-4 w-4 h-4 text-gray-400"
-              aria-hidden="true"
-            />
+          <div className="menu-search">
+            <Search aria-hidden="true" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={SEARCH_PLACEHOLDER[lang]}
               aria-label={SEARCH_PLACEHOLDER[lang]}
-              className="w-full min-h-12 ps-11 pe-4 py-3 rounded-2xl border border-brand-blue-900/10 dark:border-white/10 bg-white dark:bg-slate-800 text-gray-900 dark:text-white text-base shadow-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-terracotta-300"
             />
-          </div>
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-            {FILTERABLE_BADGES.map((b) => {
-              const on = activeBadges.includes(b);
-              return (
-                <button
-                  key={b}
-                  type="button"
-                  onClick={() => toggleBadge(b)}
-                  aria-pressed={on}
-                  className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
-                    on
-                      ? 'bg-brand-blue-500 text-white'
-                      : 'bg-white dark:bg-slate-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-slate-700 hover:bg-brand-blue-50 dark:hover:bg-slate-700'
-                  }`}
-                >
-                  {BADGE_LABELS[b][lang]}
-                </button>
-              );
-            })}
-            {isFiltering && (
-              <button
-                type="button"
-                onClick={clearFilters}
-                className="px-3 py-1.5 rounded-full text-xs font-medium text-brand-terracotta-500 hover:underline"
-              >
-                {CLEAR_FILTERS_LABEL[lang]} ✕
-              </button>
-            )}
           </div>
         </div>
 
-        {isFiltering ? (
-          /* Flat, cross-category results */
-          <div className="mt-4 pb-24">
-            <p className="text-center text-sm text-gray-500 dark:text-gray-400 mb-5">
-              {filteredItems.length} {RESULTS_LABEL[lang]}
-            </p>
-            {filteredItems.length === 0 ? (
-              <p className="text-center text-gray-500 dark:text-gray-400 py-16">
-                {NO_RESULTS[lang]}
-              </p>
-            ) : (
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
-                {filteredItems.map((item, idx) =>
-                  renderCard(item, `search-${item.id}`, idx * 0.03)
-                )}
-              </div>
-            )}
-          </div>
-        ) : (
-          <>
-            {/* Category tabs (sticky) */}
-            <div className="menu-aegean-tabs mb-2 sticky top-16 md:top-20 z-20 -mx-4 border-y border-brand-blue-900/10 px-4 py-3 backdrop-blur-xl dark:border-white/10">
-              <div className="flex overflow-x-auto gap-1.5 pb-1 scrollbar-hide">
+        <div className="menu-workspace">
+          {!isFiltering && (
+            <nav className="menu-categories" aria-label={titles.title}>
+              <div className="menu-category-list">
                 {categories.map((cat) => {
                   const Icon = cat.Icon;
-                  const activeTab = activeId === cat.id;
                   return (
                     <button
                       key={cat.id}
+                      type="button"
+                      aria-pressed={active.id === cat.id}
                       onClick={() => setActiveId(cat.id)}
-                      aria-pressed={activeTab}
-                      className={`
-                        flex min-h-11 items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-colors
-                        ${
-                          activeTab
-                            ? 'bg-brand-blue-700 text-white'
-                            : 'bg-transparent text-gray-700 dark:text-gray-300 hover:bg-white/80 dark:hover:bg-slate-800'
-                        }
-                      `}
                     >
-                      <Icon className="w-4 h-4" aria-hidden="true" />
+                      <Icon size={19} aria-hidden="true" />
                       <span>{getLocalized(cat.name, lang)}</span>
                     </button>
                   );
                 })}
               </div>
-              <div className="md:hidden text-center text-[11px] text-gray-400 dark:text-gray-500 mt-1.5">
-                {SCROLL_HINT[lang]}
-              </div>
-            </div>
+            </nav>
+          )}
 
-            {/* Items grid — calm editorial flip cards */}
-            <div className="mt-6 pb-24">
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
-                {active.items.map((item, idx) =>
-                  renderCard(item, `${active.id}-${item.id}`, idx * 0.05)
-                )}
-              </div>
-              {active.addons && active.addons.length > 0 && (
-                <div className="mt-8 bg-white dark:bg-slate-800 rounded-2xl border border-gray-200/70 dark:border-slate-700 px-6 md:px-8 py-2 shadow-sm">
-                  <AddOnsList addons={active.addons} lang={lang} />
-                </div>
+          <div className="menu-food-list">
+            <div className="menu-filters">
+              {FILTERABLE_BADGES.map((b) => {
+                const on = activeBadges.includes(b);
+                return (
+                  <button key={b} type="button" onClick={() => toggleBadge(b)} aria-pressed={on}>
+                    {BADGE_LABELS[b][lang]}
+                  </button>
+                );
+              })}
+              {isFiltering && (
+                <button type="button" onClick={clearFilters} className="menu-filter-clear">
+                  {CLEAR_FILTERS_LABEL[lang]}
+                </button>
               )}
             </div>
-          </>
-        )}
+            {isFiltering ? (
+              <p className="menu-result-count" role="status">
+                {visibleItems.length} {RESULTS_LABEL[lang]}
+              </p>
+            ) : (
+              <h3 className="menu-category-title font-display">
+                <CategoryIcon size={23} aria-hidden="true" />
+                {getLocalized(active.name, lang)}
+              </h3>
+            )}
+            {visibleItems.length === 0 && isFiltering ? (
+              <p className="menu-empty-results">{NO_RESULTS[lang]}</p>
+            ) : (
+              <div className={`menu-dish-grid${isDrinkCategory ? ' menu-drink-grid' : ''}`}>
+                {visibleItems.map(({ item, category }) =>
+                  renderCard(item, category, `${isFiltering ? 'search' : category.id}-${item.id}`)
+                )}
+              </div>
+            )}
+            {!isFiltering && !!active.addons?.length && (
+              <div className="menu-addons px-5 py-2">
+                <AddOnsList addons={active.addons} lang={lang} />
+              </div>
+            )}
+          </div>
+        </div>
       </div>
 
       {itemCount > 0 && !cartOpen && (
@@ -523,7 +485,7 @@ export default function Menu({ language, id = 'menu' }: MenuProps) {
 
       <div
         data-testid="cart-announcement"
-        className={`pointer-events-none fixed left-1/2 z-[65] w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-full bg-emerald-700 px-4 py-2 text-center text-sm font-semibold text-white shadow-lift transition-all duration-200 bottom-[calc(max(1rem,env(safe-area-inset-bottom))+4.5rem)] ${
+        className={`menu-order-announcement pointer-events-none fixed left-1/2 z-[65] w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-full px-4 py-2 text-center text-sm font-semibold text-white shadow-lift transition-all duration-200 bottom-[calc(max(1rem,env(safe-area-inset-bottom))+4.5rem)] ${
           cartAnnouncement ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'
         }`}
         role="status"

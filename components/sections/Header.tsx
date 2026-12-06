@@ -1,149 +1,163 @@
 import { useEffect, useRef, useState } from 'react';
 import { Globe, Menu as MenuIcon, Moon, Sun, X } from 'lucide-react';
 import { Language, type TranslationKey } from '../../types';
-import { t } from '../../utils/i18n';
+import { track } from '../../utils/analytics';
+import { BUSINESS_INFO } from '../../utils/businessInfo';
+import { t, tx } from '../../utils/i18n';
 import { scrollToSection, scrollToSectionWhenReady } from '../../utils/scroll';
 import { navigate } from '../../utils/router';
 import { localizedPublicPath } from '../../utils/seo';
 import { useBackClose } from '../hooks/useBackClose';
 import OpenStatusPill from '../OpenStatusPill';
+import WhatsAppGlyph from '../menu/WhatsAppGlyph';
+import './Header.css';
 
 interface HeaderProps {
   lang: Language;
   setLang: (lang: Language) => void;
   theme: 'light' | 'dark';
   setTheme: (theme: 'light' | 'dark') => void;
+  isMenuPage: boolean;
 }
 
-const NAV_LINKS: { id: string; labelKey: TranslationKey }[] = [
+const PRIMARY_LINKS: { id: string; labelKey: TranslationKey }[] = [
   { id: 'home', labelKey: 'nav_home' },
   { id: 'menu', labelKey: 'nav_menu' },
+];
+
+const SECTION_LINKS: { id: string; labelKey: TranslationKey }[] = [
   { id: 'about', labelKey: 'nav_about' },
   { id: 'reviews', labelKey: 'nav_reviews' },
   { id: 'faq', labelKey: 'nav_faq' },
   { id: 'contact', labelKey: 'nav_contact' },
 ];
 
-export default function Header({ lang, setLang, theme, setTheme }: HeaderProps) {
+export default function Header({ lang, setLang, theme, setTheme, isMenuPage }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isLangDropdownOpen, setIsLangDropdownOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const langDropdownRef = useRef<HTMLDivElement>(null);
   const langButtonRef = useRef<HTMLButtonElement>(null);
+  const activePage = isMenuPage ? 'menu' : 'home';
+  const whatsAppLabel = tx(
+    lang,
+    'הזמנה בוואטסאפ',
+    'Order via WhatsApp',
+    'اطلب عبر واتساب',
+    'Заказать в WhatsApp',
+    'Παραγγελία στο WhatsApp'
+  );
 
   // Mobile Back button closes the open nav menu instead of navigating away.
-  useBackClose(isMenuOpen, () => setIsMenuOpen(false));
+  useBackClose(isMenuOpen, () => {
+    setIsMenuOpen(false);
+    menuButtonRef.current?.focus();
+  });
 
   useEffect(() => {
-    if (!isLangDropdownOpen) return;
-    const handleClickOutside = (event: MouseEvent) => {
-      if (langDropdownRef.current && !langDropdownRef.current.contains(event.target as Node)) {
+    if (!isLangDropdownOpen && !isMenuOpen) return;
+    const handleClickOutside = (event: PointerEvent) => {
+      if (!(event.target instanceof Node)) return;
+      if (!langDropdownRef.current?.contains(event.target)) {
         setIsLangDropdownOpen(false);
+      }
+      if (!headerRef.current?.contains(event.target)) {
+        setIsMenuOpen(false);
       }
     };
     // Keyboard users need Escape to dismiss the dropdown and get focus back.
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (event.key !== 'Escape') return;
+      if (isLangDropdownOpen) {
         setIsLangDropdownOpen(false);
         langButtonRef.current?.focus();
+      } else {
+        setIsMenuOpen(false);
+        menuButtonRef.current?.focus();
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('pointerdown', handleClickOutside);
     document.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('pointerdown', handleClickOutside);
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isLangDropdownOpen]);
+  }, [isLangDropdownOpen, isMenuOpen]);
 
   const handleNav = (id: string) => {
     setIsMenuOpen(false);
-    if (id === 'menu') {
-      navigate(localizedPublicPath(lang, '/menu'));
-      return;
-    }
-    if (id === 'home') {
-      navigate(localizedPublicPath(lang, '/'));
-      return;
-    }
-    // Section links: make sure we're on the homepage, then scroll to the section.
-    if (window.location.pathname !== localizedPublicPath(lang, '/')) {
-      navigate(localizedPublicPath(lang, '/'));
-      // The homepage tree needs a few frames to mount before the target exists.
-      scrollToSectionWhenReady(id);
-    } else {
+    setIsLangDropdownOpen(false);
+    const isSection = id !== 'home' && id !== 'menu';
+    const nextPath = localizedPublicPath(lang, id === 'menu' ? '/menu' : '/');
+    if (isSection && window.location.pathname === nextPath) {
       scrollToSection(id);
+      return;
+    }
+    // Replace the temporary drawer entry when opening a different page.
+    if (isMenuOpen && window.history.state?.overlay && window.location.pathname !== nextPath) {
+      window.history.replaceState({}, '', nextPath);
+    }
+    navigate(nextPath);
+    if (isSection) {
+      scrollToSectionWhenReady(id);
     }
   };
 
   return (
-    <header className="gpu-stable sticky top-0 z-40 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border-b border-black/5 dark:border-white/10 transition-colors duration-300">
-      <div className="container mx-auto px-4 h-20 grid grid-cols-3 items-center">
+    <header className="site-header restaurant-header" ref={headerRef}>
+      <div className="restaurant-header-surface">
         <button
-          className="justify-self-start flex items-center gap-2 bg-transparent border-0 p-0 cursor-pointer hover:opacity-80 transition-opacity"
+          className="restaurant-header-brand"
           onClick={() => handleNav('home')}
           aria-label="Go to home"
         >
-          <img
-            src="/favicon.png"
-            alt="Greek Souvlaki Logo"
-            className="w-14 h-14 rounded-full object-cover"
-          />
-          <span className="font-display text-xl font-semibold text-brand-blue-700 dark:text-brand-blue-100 hidden sm:block tracking-tight">
-            Greek Souvlaki
-          </span>
+          <img src="/favicon.png" alt="" width="48" height="48" />
+          <span dir="ltr">Greek Souvlaki</span>
         </button>
 
-        <nav className="hidden md:flex justify-self-center items-center gap-1 rtl:space-x-reverse">
-          {NAV_LINKS.map((link) =>
-            link.id === 'menu' ? (
-              <button
-                key={link.id}
-                onClick={() => handleNav(link.id)}
-                className="menu-heartbeat mx-1.5 rounded-full bg-brand-terracotta-400 hover:bg-brand-terracotta-500 px-6 py-2.5 text-base font-bold tracking-tight text-white transition-colors"
-              >
-                {t(lang, link.labelKey)}
-              </button>
-            ) : (
-              <button
-                key={link.id}
-                onClick={() => handleNav(link.id)}
-                className="nav-3d text-gray-600 dark:text-gray-300 hover:text-brand-blue-500 dark:hover:text-brand-blue-300 font-medium"
-              >
-                {t(lang, link.labelKey)}
-              </button>
-            )
-          )}
+        <nav className="restaurant-header-primary">
+          {PRIMARY_LINKS.map((link) => (
+            <button
+              key={link.id}
+              type="button"
+              onClick={() => handleNav(link.id)}
+              aria-current={activePage === link.id ? 'page' : undefined}
+            >
+              {t(lang, link.labelKey)}
+            </button>
+          ))}
         </nav>
 
-        <div className="justify-self-end flex items-center gap-2 sm:gap-3">
-          {/* Live open/closed status — the #1 thing visitors want to know */}
-          <OpenStatusPill lang={lang} className="hidden sm:inline-flex" />
+        <div className="restaurant-header-actions">
+          <OpenStatusPill lang={lang} className="restaurant-header-inline-hours" />
 
           <div className="relative" ref={langDropdownRef}>
             <button
+              type="button"
               ref={langButtonRef}
-              onClick={() => setIsLangDropdownOpen(!isLangDropdownOpen)}
-              className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-slate-800 text-gray-600 dark:text-gray-300"
+              onClick={() => {
+                setIsMenuOpen(false);
+                setIsLangDropdownOpen(!isLangDropdownOpen);
+              }}
+              className="restaurant-header-icon"
               aria-label="Select language"
               aria-expanded={isLangDropdownOpen}
-              aria-haspopup="true"
             >
-              <Globe className="w-5 h-5" aria-hidden="true" />
+              <Globe aria-hidden="true" />
             </button>
             {isLangDropdownOpen && (
-              <div className="absolute top-full end-0 mt-2 w-32 bg-white dark:bg-slate-800 rounded-lg shadow-xl border border-gray-100 dark:border-slate-700 py-2 z-50">
+              <div className="restaurant-header-panel restaurant-header-language">
                 {Object.values(Language).map((l) => (
                   <button
                     key={l}
+                    type="button"
                     onClick={() => {
                       setLang(l);
                       setIsLangDropdownOpen(false);
+                      langButtonRef.current?.focus();
                     }}
-                    className={`block w-full text-start px-4 py-2 text-sm hover:bg-brand-blue-50 dark:hover:bg-slate-700 ${
-                      lang === l
-                        ? 'text-brand-blue-500 font-bold'
-                        : 'text-gray-700 dark:text-gray-300'
-                    }`}
+                    aria-current={lang === l ? 'true' : undefined}
                   >
                     {l.toUpperCase()}
                   </button>
@@ -153,8 +167,9 @@ export default function Header({ lang, setLang, theme, setTheme }: HeaderProps) 
           </div>
 
           <button
+            type="button"
             onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
-            className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-slate-800 text-yellow-500 dark:text-yellow-300"
+            className="restaurant-header-icon"
             aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
           >
             {theme === 'light' ? (
@@ -165,41 +180,60 @@ export default function Header({ lang, setLang, theme, setTheme }: HeaderProps) 
           </button>
 
           <button
-            className="md:hidden p-2 text-gray-600 dark:text-gray-300"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            type="button"
+            ref={menuButtonRef}
+            className="restaurant-header-icon"
+            onClick={() => {
+              setIsLangDropdownOpen(false);
+              setIsMenuOpen(!isMenuOpen);
+            }}
             aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isMenuOpen}
           >
             {isMenuOpen ? <X aria-hidden="true" /> : <MenuIcon aria-hidden="true" />}
           </button>
-        </div>
-      </div>
 
-      {isMenuOpen && (
-        <div className="md:hidden border-t border-gray-100 dark:border-slate-800 bg-white dark:bg-slate-900">
-          <div className="container mx-auto px-4 py-4 space-y-2">
-            {NAV_LINKS.map((link) =>
-              link.id === 'menu' ? (
-                <button
-                  key={link.id}
-                  onClick={() => handleNav(link.id)}
-                  className="menu-heartbeat block w-full text-center py-3.5 px-4 rounded-full bg-brand-terracotta-400 hover:bg-brand-terracotta-500 text-white text-lg font-bold tracking-tight"
-                >
-                  {t(lang, link.labelKey)}
-                </button>
-              ) : (
-                <button
-                  key={link.id}
-                  onClick={() => handleNav(link.id)}
-                  className="block w-full text-center py-3 px-4 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-800 text-gray-700 dark:text-gray-200 font-medium"
-                >
-                  {t(lang, link.labelKey)}
-                </button>
-              )
-            )}
-          </div>
+          <a
+            className="restaurant-header-order"
+            href={BUSINESS_INFO.whatsapp.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={whatsAppLabel}
+            onClick={() => track('click_whatsapp', { location: 'header' })}
+          >
+            <span>{whatsAppLabel}</span>
+            <WhatsAppGlyph />
+          </a>
         </div>
-      )}
+
+        {isMenuOpen && (
+          <nav
+            className="restaurant-header-panel restaurant-header-drawer"
+            aria-label={t(lang, 'nav_menu')}
+          >
+            <div className="restaurant-header-drawer-hours">
+              <OpenStatusPill lang={lang} />
+            </div>
+            <div className="restaurant-header-drawer-primary">
+              {PRIMARY_LINKS.map((link) => (
+                <button
+                  key={link.id}
+                  type="button"
+                  onClick={() => handleNav(link.id)}
+                  aria-current={activePage === link.id ? 'page' : undefined}
+                >
+                  {t(lang, link.labelKey)}
+                </button>
+              ))}
+            </div>
+            {SECTION_LINKS.map((link) => (
+              <button key={link.id} type="button" onClick={() => handleNav(link.id)}>
+                {t(lang, link.labelKey)}
+              </button>
+            ))}
+          </nav>
+        )}
+      </div>
     </header>
   );
 }

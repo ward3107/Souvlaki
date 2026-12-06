@@ -14,7 +14,7 @@ import {
 // Sections
 import Header from './components/sections/Header';
 import Hero from './components/sections/Hero';
-import MarqueeStrip from './components/sections/MarqueeStrip';
+import FeaturedDishes from './components/sections/FeaturedDishes';
 import InstagramCTA from './components/sections/InstagramCTA';
 import InstagramGrid from './components/sections/InstagramGrid';
 import About from './components/sections/About';
@@ -30,7 +30,6 @@ import FirePlateJourney from './components/FirePlateJourney';
 import FreshIngredients from './components/FreshIngredients';
 import FamilyHeritage from './components/FamilyHeritage';
 import SignatureShowpiece from './components/SignatureShowpiece';
-import MenuCTA from './components/MenuCTA';
 import QuickVisitStrip from './components/QuickVisitStrip';
 import InstallPrompt from './components/InstallPrompt';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -79,7 +78,7 @@ const GALLERY_IMAGES = [
   '/gallery/IMG-20251205-WA0052-400.webp',
   '/gallery/IMG-20251205-WA0053-400.webp',
   '/gallery/IMG-20251205-WA0054-400.webp',
-  '/gallery/IMG-20251205-WA0055-400.webp',
+  '/gallery/terrace-diners.jpg',
   '/gallery/IMG-20251205-WA0056-400.webp',
   '/gallery/IMG-20251205-WA0057-400.webp',
   '/gallery/IMG-20251205-WA0058-400.webp',
@@ -320,11 +319,17 @@ const App: React.FC = () => {
   }
 
   return (
-    <div className={`min-h-screen ${isRtl ? 'font-heebo' : 'font-rubik'}`}>
-      <Header lang={lang} setLang={changeLanguage} theme={theme} setTheme={setTheme} />
+    <div className={`souvlaki-site ${isRtl ? 'font-heebo' : 'font-rubik'}`}>
+      <Header
+        lang={lang}
+        setLang={changeLanguage}
+        theme={theme}
+        setTheme={setTheme}
+        isMenuPage={isMenuPage}
+      />
 
       {isMenuPage ? (
-        <main id="main-content" role="main" className="bg-brand-cream-100 dark:bg-slate-900">
+        <main id="main-content" role="main">
           <ErrorBoundary region="menu">
             <Suspense fallback={null}>
               <Menu language={lang} />
@@ -333,20 +338,17 @@ const App: React.FC = () => {
         </main>
       ) : (
         <main id="main-content" role="main">
-          <Hero lang={lang} />
-          {/* Consistent page surface beneath the hero and translucent sections. */}
-          <div className="relative z-10 bg-slate-50 dark:bg-slate-900">
-            {/* Story, top to bottom: welcome band -> menu prompt -> watch it made
-                -> made fresh -> meet the family -> our world -> proof -> visit. */}
-            <MarqueeStrip lang={lang} />
-
+          <div className="souvlaki-home-intro">
+            <Hero lang={lang} />
+            <FeaturedDishes lang={lang} />
+          </div>
+          <div className="relative z-10">
             {/* Owner's weekly special on an interactive 3D plate. Renders
                 nothing until a special is published, so no layout shift. */}
             <Suspense fallback={null}>
               <BoardOfTheWeek lang={lang} />
             </Suspense>
 
-            <MenuCTA lang={lang} />
             <QuickVisitStrip lang={lang} />
 
             {/* Dramatic full-screen signature showpiece */}
@@ -377,7 +379,7 @@ const App: React.FC = () => {
         <CookieBanner language={lang} />
         <RatingWidget language={lang} isRtl={isRtl} />
       </Suspense>
-      <FloatingActions lang={lang} />
+      <FloatingActions lang={lang} showOnDesktopAfterHomeIntro={!isMenuPage} />
       <BackToTopButton />
       <InstallPrompt lang={lang} />
 

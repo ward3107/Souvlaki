@@ -106,7 +106,7 @@ export default function FreshIngredients({ lang }: { lang: Language }) {
   });
 
   return (
-    <section className="relative overflow-hidden bg-brand-cream-100 dark:bg-slate-900 py-20 md:py-28">
+    <section className="relative overflow-hidden bg-brand-blue-50/45 dark:bg-slate-900 py-20 md:py-28">
       <div className="container mx-auto px-6 text-center">
         <motion.p
           {...reveal(0)}

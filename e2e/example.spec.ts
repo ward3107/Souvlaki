@@ -64,7 +64,7 @@ test.describe('Greek Souvlaki Website', () => {
 
     await page.getByRole('button', { name: 'Sides', exact: true }).click();
     const friesCard = page.getByTestId('menu-item-fries');
-    await friesCard.getByRole('button', { name: /Fries — Tap for details/ }).click();
+    await friesCard.getByRole('button', { name: /Plate of fries — Tap for details/ }).click();
     await friesCard.getByRole('button', { name: 'Add', exact: true }).click();
     await expect(page.getByTestId('cart-announcement')).toContainText('Added to your order');
 
@@ -89,6 +89,60 @@ test.describe('Greek Souvlaki Website', () => {
         page.evaluate(() => JSON.parse(localStorage.getItem('souvlaki-cart-v1') ?? '[]').length)
       )
       .toBe(1);
+  });
+
+  test('the pita card flips in place and shows every choice without scrolling', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem('cookieConsent', 'essential');
+      localStorage.setItem('souvlaki-cart-v1', JSON.stringify([{ itemId: 'fries', qty: 1 }]));
+    });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/he/menu');
+    const card = page.getByTestId('menu-item-pita-souvlaki');
+    const front = card.locator('.menu-dish-open');
+    const back = card.locator('.menu-dish-back');
+    await page.setViewportSize({ width: 390, height: 667 });
+    await front.click();
+    for (const viewport of [
+      { width: 320, height: 480 },
+      { width: 390, height: 667 },
+      { width: 667, height: 320 },
+      { width: 1280, height: 720 },
+    ]) {
+      await page.setViewportSize(viewport);
+      await expect(card).toHaveAttribute('data-flipped', 'true');
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+      await expect(back.locator('.menu-dish-variant')).toHaveCount(6);
+      // WebKit rounds the intersection of transformed text to fractional device pixels.
+      await expect(back.getByText('תוספת שיפוד נוסף')).toBeInViewport({ ratio: 0.999 });
+      await expect
+        .poll(() =>
+          back.evaluate((el) => {
+            const controls = el.querySelectorAll<HTMLElement>('button, li');
+            return (
+              el.scrollHeight <= el.clientHeight + 1 &&
+              Array.from(controls).every((control) => {
+                const rect = control.getBoundingClientRect();
+                return (
+                  rect.top >= 0 &&
+                  rect.bottom <= window.innerHeight + 1 &&
+                  control.contains(
+                    document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2)
+                  )
+                );
+              })
+            );
+          })
+        )
+        .toBe(true);
+    }
+    await back.locator('.menu-dish-return').click();
+    await expect(card).toHaveAttribute('data-flipped', 'false');
+    await front.press('Enter');
+    await back.locator('.menu-dish-variant').last().click();
+    await expect(page.getByTestId('cart-announcement')).toContainText('נקניקיות');
   });
 
   test('localized menu routes keep their language and page identity', async ({ page }) => {
