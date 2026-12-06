@@ -35,7 +35,6 @@ export interface MenuItem {
   description?: LocalizedString;
   price: number; // shekels
   image?: string; // optional dish photo (front face of 3D card)
-  imageIllustrative?: boolean;
   drinkForm?: 'can' | 'bottle' | 'keg' | 'glass';
   imageCredit?: MenuImageCredit;
   variants?: Variant[];
@@ -440,7 +439,6 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         id: 'soft-drinks',
         drinkForm: 'can',
         image: '/beverages/transparent/cola-can.webp',
-        imageIllustrative: true,
         imageCredit: {
           author: 'Rusfood',
           url: 'https://rusfood.co.il/wp-content/uploads/2023/06/7290001594056-optimized.png',
@@ -466,7 +464,6 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         id: 'water',
         drinkForm: 'bottle',
         image: '/beverages/transparent/water-mei-eden-500ml.webp',
-        imageIllustrative: true,
         imageCredit: {
           author: 'lanskaya / Open Food Facts',
           url: 'https://world.openfoodfacts.org/product/7290000688077',
@@ -499,7 +496,6 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         id: 'beer',
         drinkForm: 'glass',
         image: '/beverages/transparent/beer-pils.webp',
-        imageIllustrative: true,
         imageCredit: {
           author: 'Csar-Fotografie / Pixabay',
           url: 'https://pixabay.com/photos/beer-glass-isolated-beer-pils-food-2766590/',
@@ -519,7 +515,6 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         id: 'beer-half',
         drinkForm: 'glass',
         image: '/beverages/transparent/beer-mug.webp',
-        imageIllustrative: true,
         imageCredit: {
           author: 'AlLes / Pixabay',
           url: 'https://pixabay.com/photos/beer-beer-mug-foam-thirst-binge-1669298/',
@@ -539,7 +534,6 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         id: 'beer-murphys',
         drinkForm: 'glass',
         image: '/beverages/transparent/murphys-glass.webp',
-        imageIllustrative: true,
         imageCredit: {
           author: 'Les Zitounes',
           url: 'https://www.leszitounes.com/verre-a-biere/verre-murphy-s/verre-a-biere-murphy-s-0-25-cl.html',
@@ -558,7 +552,6 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         id: 'beer-paulaner',
         drinkForm: 'bottle',
         image: '/beverages/transparent/paulaner-bottle.webp',
-        imageIllustrative: true,
         imageCredit: {
           author: 'Paulaner Brauerei München',
           url: 'https://www.paulaner.com/our-products/weissbier/',
@@ -577,7 +570,6 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         id: 'beer-malt',
         drinkForm: 'bottle',
         image: '/beverages/transparent/nesher-malt.webp',
-        imageIllustrative: true,
         imageCredit: {
           author: 'Pricez',
           url: 'https://m.pricez.co.il/ProductPictures/7290006764478.jpg',
@@ -596,7 +588,6 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         id: 'wine-glass',
         drinkForm: 'glass',
         image: '/beverages/transparent/wine-glass.webp',
-        imageIllustrative: true,
         imageCredit: {
           author: 'Paolo Neo',
           url: 'https://commons.wikimedia.org/wiki/File:Glass_wine_white_background.jpg',
@@ -622,7 +613,6 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         id: 'wine-bottle',
         drinkForm: 'bottle',
         image: '/beverages/transparent/wine-bottle.webp',
-        imageIllustrative: true,
         imageCredit: {
           author: 'Viña Pedrosa – Bodegas Hnos. Pérez Pascuas',
           url: 'https://commons.wikimedia.org/wiki/File:Cepa_Gavil%C3%A1n_Crianza.jpg',
@@ -649,7 +639,6 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         id: 'whiskey',
         drinkForm: 'glass',
         image: '/beverages/transparent/whisky-glass.webp',
-        imageIllustrative: true,
         imageCredit: {
           author: 'Benjamin Thompson',
           url: 'https://commons.wikimedia.org/wiki/File:A_Glass_of_Whiskey_on_the_Rocks.jpg',
@@ -669,7 +658,6 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         id: 'ouzo-200',
         drinkForm: 'bottle',
         image: '/beverages/transparent/ouzo-200ml.webp',
-        imageIllustrative: true,
         imageCredit: {
           author: 'Greek Flavours',
           url: 'https://www.greekflavours.com/products/ouzo-plomari-40-vol-200ml-arvanitis',
@@ -688,7 +676,6 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         id: 'ouzo',
         drinkForm: 'bottle',
         image: '/beverages/transparent/ouzo-700ml.webp',
-        imageIllustrative: true,
         imageCredit: {
           author: 'prepperapp / Open Food Facts',
           url: 'https://world.openfoodfacts.org/product/5202413007019',
