@@ -152,7 +152,7 @@ describe('customer-facing content quality', () => {
     expect(byId('pizza-small')?.image).toBeUndefined();
     expect(byId('pizza-large')?.image).toBeUndefined();
     expect(byId('greek-salad')?.image).toBeUndefined();
-    expect(byId('fries')?.image).toBe('/gallery/IMG-20251205-WA0048-400.webp');
+    expect(byId('fries')?.image).toBe('/gallery/fries-detail.webp');
   });
 
   it('keeps navigation, FAQ, and SEO copy complete in all five languages', () => {

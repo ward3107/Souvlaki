@@ -67,11 +67,6 @@
   box-shadow: var(--menu-shadow);
 }
 
-.menu-page--aegean
-  .menu-dish-food-image:not(.grayscale, [src$='/souvlaki-pita.webp'], [src$='/gyros-plate.webp']) {
-  filter: contrast(1.03) saturate(1.05);
-}
-
 .menu-page--aegean .menu-dish-product-image {
   filter: drop-shadow(0 6px 7px rgb(12 33 64 / 14%));
 }
