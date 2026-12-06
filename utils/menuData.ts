@@ -164,6 +164,8 @@ const PLATE_VARIANTS: Variant[] = [
   },
 ];
 
+const PIZZA_GYROS_IMAGE = '/gallery/gyros-pizza.webp';
+
 export const MENU_CATEGORIES: MenuCategory[] = [
   {
     id: 'pita',
@@ -308,6 +310,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
     items: [
       {
         id: 'pizza-small',
+        image: PIZZA_GYROS_IMAGE,
         name: {
           en: 'Pizza Gyros — Small',
           he: 'פיצה גירוס קטנה',
@@ -326,6 +329,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'pizza-medium',
+        image: PIZZA_GYROS_IMAGE,
         name: {
           en: 'Pizza Gyros — Medium',
           he: 'פיצה גירוס בינונית',
@@ -337,6 +341,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'pizza-large',
+        image: PIZZA_GYROS_IMAGE,
         name: {
           en: 'Pizza Gyros — Large',
           he: 'פיצה גירוס גדולה',
