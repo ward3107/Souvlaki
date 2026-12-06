@@ -3,7 +3,7 @@
 Use one real photo per item, with the entire product centered on a transparent
 background. Use a filled bottle or a poured glass. Exclude hands, room backgrounds, and
 other props. A photo may include the bottle and its own carton. Show credit and license in
-the enlarged view. Mark example servings and unconfirmed brands as illustrative.
+the enlarged view. Document example servings and unconfirmed brands in the source notes.
 
 ## Current sources
 

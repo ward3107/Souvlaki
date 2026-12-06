@@ -51,19 +51,10 @@ export default function MenuCard({
   const desc = getLocalized(item.description, lang);
   const hasVariants = !!item.variants?.length;
   const basePrice = priceOverride ?? item.price;
-  const illustrative =
-    item.imageIllustrative ?? item.image?.startsWith('https://upload.wikimedia.org/');
   const packshot = !!item.drinkForm;
   const [failedImage, setFailedImage] = useState<string>();
   const image = item.image !== failedImage ? item.image : undefined;
   const textOnly = packshot && !image;
-  const illustrationLabel = {
-    en: 'Illustrative photo',
-    he: 'תמונה להמחשה',
-    ar: 'صورة توضيحية',
-    ru: 'Фото для иллюстрации',
-    el: 'Ενδεικτική φωτογραφία',
-  }[lang];
 
   useLayoutEffect(() => {
     const card = cardRef.current;
@@ -195,11 +186,6 @@ export default function MenuCard({
                     <ZoomIn className="h-4 w-4" aria-hidden="true" />
                   </button>
                 )}
-                {illustrative && image && (
-                  <span className="absolute bottom-2 start-2 rounded-md bg-slate-950/80 px-2 py-1 text-[10px] text-white">
-                    {illustrationLabel}
-                  </span>
-                )}
               </div>
             )}
             <div className="menu-dish-caption">
@@ -304,7 +290,7 @@ export default function MenuCard({
         src={image}
         packshot={packshot}
         credit={item.imageCredit}
-        name={illustrative ? `${name} — ${illustrationLabel}` : name}
+        name={name}
         lang={lang}
         onClose={() => setImageOpen(false)}
       />

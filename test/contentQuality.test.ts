@@ -149,8 +149,9 @@ describe('customer-facing content quality', () => {
     const items = MENU_CATEGORIES.flatMap((category) => category.items);
     const byId = (id: string) => items.find((item) => item.id === id);
 
-    expect(byId('pizza-small')?.image).toBeUndefined();
-    expect(byId('pizza-large')?.image).toBeUndefined();
+    for (const id of ['pizza-small', 'pizza-medium', 'pizza-large']) {
+      expect(byId(id)?.image).toBe('/gallery/gyros-pizza.webp');
+    }
     expect(byId('greek-salad')?.image).toBeUndefined();
     expect(byId('fries')?.image).toBe('/gallery/fries-detail.webp');
   });
