@@ -214,7 +214,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
     items: [
       {
         id: 'plate-souvlaki',
-        image: '/gallery/IMG-20251205-WA0034-400.webp',
+        image: '/gallery/souvlaki-plate.webp',
         name: {
           en: 'Souvlaki Plate',
           he: 'צלחת סובלאקי',
@@ -271,7 +271,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
     items: [
       {
         id: 'platter-couple',
-        image: '/gallery/IMG-20251205-WA0037-400.webp',
+        image: '/gallery/small-platter.webp',
         name: {
           en: 'Small platter',
           he: 'פלטה קטנה',
@@ -284,7 +284,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'platter-family',
-        image: '/gallery/IMG-20251205-WA0038-400.webp',
+        image: '/gallery/large-platter.webp',
         name: {
           en: 'Large platter',
           he: 'פלטה גדולה',
@@ -394,7 +394,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
     items: [
       {
         id: 'fries',
-        image: '/gallery/IMG-20251205-WA0048-400.webp',
+        image: '/gallery/fries-detail.webp',
         name: {
           en: 'Plate of fries',
           he: 'צלחת צ׳יפס',
@@ -413,7 +413,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       },
       {
         id: 'pita-pack',
-        image: '/gallery/pita-stack.webp',
+        image: '/gallery/pita-pack.webp',
         name: {
           en: 'Pack of pitas',
           he: 'חבילת פיתות',
