@@ -22,7 +22,7 @@
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
-    "framer-motion": "^13.4.4",
+    "framer-motion": "^14.14.0",
     "lenis": "^1.3.30",
     "lucide-react": "^1.87.0",
     "qrcode": "^1.5.4",
