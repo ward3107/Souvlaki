@@ -33,3 +33,10 @@ export const BUSINESS_INFO = {
     facebookUrl: 'https://www.facebook.com/profile.php?id=100089667506328',
   },
 } as const;
+
+export function getOrderWhatsAppHref(): string {
+  const configured = import.meta.env.VITE_ORDER_WHATSAPP_NUMBER?.trim();
+  const number =
+    configured && /^9725\d{8}$/.test(configured) ? configured : BUSINESS_INFO.whatsapp.international;
+  return `https://wa.me/${number}`;
+}
