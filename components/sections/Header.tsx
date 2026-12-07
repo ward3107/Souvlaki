@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Globe, Menu as MenuIcon, Moon, Sun, X } from 'lucide-react';
 import { Language, type TranslationKey } from '../../types';
 import { track } from '../../utils/analytics';
-import { BUSINESS_INFO, getOrderWhatsAppHref } from '../../utils/businessInfo';
+import { getOrderWhatsAppHref } from '../../utils/businessInfo';
 import { t, tx } from '../../utils/i18n';
 import { scrollToSection, scrollToSectionWhenReady } from '../../utils/scroll';
 import { navigate } from '../../utils/router';
