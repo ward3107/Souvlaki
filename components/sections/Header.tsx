@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Globe, Menu as MenuIcon, Moon, Sun, X } from 'lucide-react';
 import { Language, type TranslationKey } from '../../types';
 import { track } from '../../utils/analytics';
-import { BUSINESS_INFO } from '../../utils/businessInfo';
+import { BUSINESS_INFO, getOrderWhatsAppHref } from '../../utils/businessInfo';
 import { t, tx } from '../../utils/i18n';
 import { scrollToSection, scrollToSectionWhenReady } from '../../utils/scroll';
 import { navigate } from '../../utils/router';
@@ -195,7 +195,7 @@ export default function Header({ lang, setLang, theme, setTheme, isMenuPage }: H
 
           <a
             className="restaurant-header-order"
-            href={BUSINESS_INFO.whatsapp.href}
+            href={getOrderWhatsAppHref()}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={whatsAppLabel}
