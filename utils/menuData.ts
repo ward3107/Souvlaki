@@ -9,7 +9,6 @@ import {
   Wine,
   type LucideIcon,
 } from 'lucide-react';
-import { BUSINESS_INFO } from './businessInfo';
 
 // ============================================================================
 // Single source of truth for the menu.
@@ -61,8 +60,6 @@ export interface MenuCategory {
   items: MenuItem[];
   addons?: MenuAddon[];
 }
-
-export const WHATSAPP_NUMBER = BUSINESS_INFO.whatsapp.international;
 
 export const BADGE_LABELS: Record<BadgeKey, LocalizedString> = {
   popular: {
