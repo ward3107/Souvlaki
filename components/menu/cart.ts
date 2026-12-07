@@ -1,13 +1,8 @@
 // Cart model + pure helpers: persistence, line resolution, and building the
 // WhatsApp order + kitchen-ticket URLs.
+import { getOrderWhatsAppHref } from '../../utils/businessInfo';
 import { encodeTicket } from '../../utils/ticket';
-import {
-  WHATSAPP_NUMBER,
-  getLocalized,
-  formatPrice,
-  type Lang,
-  type MenuCategory,
-} from '../../utils/menuData';
+import { getLocalized, formatPrice, type Lang, type MenuCategory } from '../../utils/menuData';
 import type { MenuOverrides } from '../../utils/menuOverrides';
 import { ORDER_INTRO, NAME_LABEL, NOTE_LABEL, TOTAL_LABEL, TICKET_HINT } from './labels';
 
@@ -132,5 +127,5 @@ export function buildCartUrl(
   const noteLine = cleanNote ? `\n\n${NOTE_LABEL[lang]}: ${cleanNote}` : '';
   const ticket = `${TICKET_HINT[lang]}\n${buildTicketUrl(lines, name, cleanNote)}`;
   const text = `${header}\n\n${nameLine}\n\n${body}${noteLine}\n\n${footer}\n\n${ticket}`;
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+  return `${getOrderWhatsAppHref()}?text=${encodeURIComponent(text)}`;
 }

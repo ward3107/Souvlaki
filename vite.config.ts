@@ -22,7 +22,15 @@ function injectPreloads(): Plugin {
   };
 }
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, command }) => {
+  if (
+    command === 'build' &&
+    process.env.VERCEL_ENV === 'production' &&
+    !/^9725\d{8}$/.test(process.env.VITE_ORDER_WHATSAPP_NUMBER?.trim() ?? '')
+  ) {
+    throw new Error('Set VITE_ORDER_WHATSAPP_NUMBER before production deployment.');
+  }
+
   return {
     server: {
       port: 3000,
