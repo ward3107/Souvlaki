@@ -36,7 +36,8 @@ export const BUSINESS_INFO = {
 
 export function getOrderWhatsAppHref(): string {
   const configured = import.meta.env.VITE_ORDER_WHATSAPP_NUMBER?.trim();
-  const number =
-    configured && /^9725\d{8}$/.test(configured) ? configured : BUSINESS_INFO.whatsapp.international;
-  return `https://wa.me/${number}`;
+  if (configured && /^9725\d{8}$/.test(configured)) {
+    return `https://wa.me/${configured}`;
+  }
+  return BUSINESS_INFO.whatsapp.href;
 }
