@@ -66,7 +66,7 @@ const C = {
     hoursLabel: 'Hours',
     hours: 'Wednesday–Saturday, 13:00–00:00 (closed Sunday–Tuesday)',
     phoneLabel: 'Phone',
-    order: 'Order on WhatsApp: 052-892-1454',
+    order: 'Order on WhatsApp',
     menuTitle: 'Greek Souvlaki Menu | Kafr Yasif',
     menuDescription:
       'View the Greek Souvlaki Kafr Yasif menu: pita souvlaki from ₪30, gyros, platters, salads, and vegan options. Order via WhatsApp.',
@@ -96,7 +96,7 @@ const C = {
     hoursLabel: 'שעות פתיחה',
     hours: 'רביעי–שבת, 13:00–00:00 (סגור ראשון–שלישי)',
     phoneLabel: 'טלפון',
-    order: 'הזמנה בוואטסאפ: 052-892-1454',
+    order: 'הזמנה בוואטסאפ',
     menuTitle: 'תפריט סובלאקי יווני | כפר יאסיף',
     menuDescription:
       'צפו בתפריט סובלאקי יווני כפר יאסיף: סובלאקי בפיתה החל מ־30 ₪, גירוס, מגשים, סלטים ואפשרויות טבעוניות. הזמנה בוואטסאפ.',
@@ -126,7 +126,7 @@ const C = {
     hoursLabel: 'ساعات العمل',
     hours: 'الأربعاء–السبت، 13:00–00:00 (مغلق الأحد–الثلاثاء)',
     phoneLabel: 'الهاتف',
-    order: 'اطلب عبر واتساب: 052-892-1454',
+    order: 'اطلب عبر واتساب',
     menuTitle: 'قائمة سوفلاكي يوناني | كفر ياسيف',
     menuDescription:
       'تصفّحوا قائمة سوفلاكي يوناني كفر ياسيف: سوفلاكي في بيتا من 30 شيكل، جيروس، صوانٍ، سلطات وخيارات نباتية. الطلب عبر واتساب.',
@@ -156,7 +156,7 @@ const C = {
     hoursLabel: 'Часы работы',
     hours: 'Среда–суббота, 13:00–00:00 (воскресенье–вторник закрыто)',
     phoneLabel: 'Телефон',
-    order: 'Заказ в WhatsApp: 052-892-1454',
+    order: 'Заказ в WhatsApp',
     menuTitle: 'Меню Greek Souvlaki | Кафр-Ясиф',
     menuDescription:
       'Меню Greek Souvlaki в Кафр-Ясифе: сувлаки в пите от ₪30, гирос, блюда на компанию, салаты и веганские варианты. Заказ в WhatsApp.',
@@ -186,7 +186,7 @@ const C = {
     hoursLabel: 'Ώρες',
     hours: 'Τετάρτη–Σάββατο, 13:00–00:00 (κλειστά Κυριακή–Τρίτη)',
     phoneLabel: 'Τηλέφωνο',
-    order: 'Παραγγελία στο WhatsApp: 052-892-1454',
+    order: 'Παραγγελία στο WhatsApp',
     menuTitle: 'Μενού Greek Souvlaki | Καφρ Γιασίφ',
     menuDescription:
       'Δείτε το μενού του Greek Souvlaki στο Καφρ Γιασίφ: σουβλάκι σε πίτα από ₪30, γύρος, ποικιλίες, σαλάτες και βίγκαν επιλογές. Παραγγελία στο WhatsApp.',

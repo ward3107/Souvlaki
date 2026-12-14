@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { Sandwich } from 'lucide-react';
 import {
   lineKey,
@@ -8,7 +8,8 @@ import {
   CART_STORAGE_KEY,
   type CartLine,
 } from '../components/menu/cart';
-import { WHATSAPP_NUMBER, type MenuCategory, type LocalizedString } from '../utils/menuData';
+import type { MenuCategory, LocalizedString } from '../utils/menuData';
+import { BUSINESS_INFO } from '../utils/businessInfo';
 
 // Fill every language with the same string — enough for these logic tests.
 const L = (s: string): LocalizedString => ({ en: s, he: s, ar: s, ru: s, el: s });
@@ -126,9 +127,16 @@ describe('buildCartUrl', () => {
       {},
       categories
     )!;
-    const url = buildCartUrl('en', [line], 'Sam', 'No onions');
+    vi.stubEnv('VITE_ORDER_WHATSAPP_NUMBER', '972500000000');
+    let url: string;
+    try {
+      url = buildCartUrl('en', [line], 'Sam', 'No onions');
+    } finally {
+      vi.unstubAllEnvs();
+    }
 
-    expect(url.startsWith(`https://wa.me/${WHATSAPP_NUMBER}?text=`)).toBe(true);
+    expect(new URL(url).pathname).toBe('/972500000000');
+    expect(BUSINESS_INFO.whatsapp.href).toBe('https://wa.me/972528921454');
     const text = decodeURIComponent(url.split('text=')[1]);
     expect(text).toContain('Sam'); // customer name
     expect(text).toContain('Souvlaki');
