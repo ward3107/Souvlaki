@@ -6,14 +6,10 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "github": {
-    "silent": true,
-    "enabled": true
+    "silent": true
   },
   "git": {
-    "deploymentEnabled": {
-      "main": true,
-      "*": true
-    }
+    "deploymentEnabled": false
   },
   "rewrites": [
     {
